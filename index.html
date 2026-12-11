@@ -696,6 +696,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 /* ---------- Điều hướng (Stage 8) ---------- */
 .menu-toggle {
   display: none;
+  white-space: nowrap;
   min-height: 44px;
   padding: 8px 14px;
   border-radius: var(--radius-sm);
@@ -711,7 +712,8 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 @media (max-width: 760px) {
   .menu-toggle { display: inline-flex; align-items: center; order: 2; margin-left: auto; }
   .menu { display: none; order: 3; width: 100%; margin-left: 0; flex-direction: column; flex-wrap: nowrap; overflow: visible; padding: 0; }
-  .menu.open { display: flex; }
+  .menu.open { display: flex; flex-basis: 100%; }
+  .topbar:has(.menu.open) { flex-wrap: wrap; }
   .menu button { width: 100%; min-height: 48px; text-align: left; }
   .topbar { flex-wrap: wrap; }
 }
@@ -1631,7 +1633,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   .topbar { flex-wrap: nowrap; gap: 8px; }
   .brand small { display: none; }
   .brand strong { font-size: .92rem; white-space: nowrap; }
-  .menu-toggle { min-height: 44px; padding: 8px 10px; }
+  .menu-toggle { min-height: 44px; padding: 8px 10px; white-space: nowrap; }
   #app { padding-bottom: 80px; }
 }
 .victory-page h1, .zone-done h1 { text-wrap: balance; }
