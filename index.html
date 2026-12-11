@@ -10,18 +10,18 @@
 /* Math Magic Lab – Chặng 1. Thiết kế 3D nhẹ: bóng đổ nhiều lớp, nút có độ nổi, không hiệu ứng gây rối. */
 
 :root {
-  --ink: #183153;
-  --blue: #117a76;
-  --sky: #e8f1fa;
+  --ink: #1b2f28;
+  --blue: #0f4d3a;
+  --sky: #eef6f2;
   --gold: #e7be72;
-  --gold-d: #b8862e;
+  --gold-d: #a8551b;
   --coral: #ff806e;
-  --mint: #dcefeb;
+  --mint: #e3f1ec;
   --green: #17633f;
-  --paper: #faf9f4;
-  --muted: #5f6f82;
+  --paper: #fbf8f1;
+  --muted: #5f6f68;
   --violet: #9b7bd6;
-  --line: #dce6ee;
+  --line: #dfe7e2;
   --radius: 22px;
   --shadow-1: 0 2px 0 #c9dcea, 0 10px 24px #2549671a;
   --shadow-2: 0 4px 0 #b7cfe0, 0 18px 40px #2549672b;
@@ -41,12 +41,12 @@
   /* ===== Design System Stage 10.2 (tài liệu: docs/DESIGN_SYSTEM.md) =====
      Một nguồn cho màu, chữ, khoảng cách, bo góc, bóng, chuyển động. Giá trị cũ ở trên được giữ nguyên;
      các biến dưới đây là tên chuẩn cho mọi thành phần mới. */
-  --c-blue-50: #e8f1fa;  --c-blue-100: #cfe6e3; --c-blue-500: #117a76; --c-blue-700: #183153;
-  --c-gold-100: #f6ecd6; --c-gold-300: #e7be72; --c-gold-600: #b8862e;
+  --c-blue-50: #eef6f2;  --c-blue-100: #d5e9e1; --c-blue-500: #17634f; --c-blue-700: #0f4d3a;
+  --c-gold-100: #f6ecd6; --c-gold-300: #e7be72; --c-gold-600: #a8551b;
   --c-green-100: #e4f7ee; --c-green-500: #2f9e6e; --c-green-700: #17633f;
   --c-violet-100: #efe8fb; --c-violet-500: #9b7bd6;
   --c-coral-100: #ffe9e4; --c-coral-500: #ff806e; --c-coral-700: #9d4438;
-  --c-ink: #183153; --c-muted: #5f6f82; --c-surface: #ffffff; --c-surface-2: #faf9f4; --c-line: #dce6ee;
+  --c-ink: #1b2f28; --c-muted: #5f6f68; --c-surface: #ffffff; --c-surface-2: #fbf8f1; --c-line: #dfe7e2;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   --fs-xs: .8rem; --fs-sm: .9rem; --fs-md: 1rem; --fs-lg: 1.2rem; --fs-xl: 1.6rem; --fs-2xl: 2.2rem;
   --fs-3xl: clamp(2rem, 4.2vw, 3rem);
@@ -58,7 +58,7 @@
   --dur-fast: 150ms; --dur-base: 240ms; --dur-slow: 520ms;
   --touch-min: 44px;
   --c-glass: #ffffff24; --c-glass-line: #ffffff33; --c-glass-strong: #ffffff2e;
-  --c-star: #ffffffbb; --c-sun-text: #ffe49a; --c-castle-shadow: #0d3f6833;
+  --c-star: #ffffffbb; --c-sun-text: #ffe49a; --c-castle-shadow: #0a332833;
   --kid: var(--c-blue-500); /* màu chọn của .kid-chip; trước đây dùng biến chưa khai báo */
 }
 
@@ -142,7 +142,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 var(--btn-shadow, #1f5f9c); }
 .btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
 .btn.primary { background: var(--blue); color: #fff; --btn-shadow: #1d5a9a; }
-.btn.gold { background: var(--gold); color: #63440a; --btn-shadow: var(--gold-d); }
+.btn.gold { background: var(--gold-d); color: #fff; --btn-shadow: #7a3c12; }
 .btn.secondary { background: #eaf3fb; color: var(--blue); --btn-shadow: #c3d8ea; }
 .btn.ghost { background: transparent; color: var(--blue); box-shadow: none; border: 1px solid var(--line); }
 .btn.big { font-size: 1.05rem; padding: 14px 22px; min-height: 52px; }
@@ -190,9 +190,9 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .home .hero {
   position: relative; overflow: hidden;
   display: grid; grid-template-columns: 1.25fr .75fr; gap: 24px; align-items: center;
-  background: linear-gradient(115deg, #176db7, #4ba6d9);
+  background: linear-gradient(115deg, #0f4d3a, #1f7a5c);
   color: #fff; border-radius: 30px; padding: clamp(22px, 5vw, 48px);
-  box-shadow: 0 6px 0 #0f4f82, 0 26px 50px #2d75a340;
+  box-shadow: 0 6px 0 #0a3328, 0 26px 50px #0f4d3a40;
 }
 .home .hero::after {
   content: "½ ¼ ¾"; position: absolute; right: 2%; bottom: -28px;
@@ -202,7 +202,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .home .hero h1 { color: #fff; max-width: 600px; }
 .home .hero p { color: #eaf6ff; max-width: 560px; font-size: 1.04rem; }
 .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-.hero-actions .btn.secondary { background: #ffffff26; color: #fff; --btn-shadow: #0d3f68; }
+.hero-actions .btn.secondary { background: #ffffff26; color: #fff; --btn-shadow: #0a3328; }
 .hero-art { position: relative; min-height: 220px; display: grid; place-items: center; z-index: 1; }
 .hero-char { width: min(170px, 42vw); position: absolute; left: 6%; bottom: 0; animation: bob 3.2s ease-in-out infinite; }
 .hero-char.b2 { width: min(150px, 36vw); left: auto; right: 0; top: 0; animation-delay: -1.2s; }
@@ -219,7 +219,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   background: #fff; border-radius: var(--radius); padding: 16px; text-align: center;
   box-shadow: var(--shadow-2); border-top: 6px solid var(--violet);
 }
-.cast-card.mika { border-top-color: #2e9fd8; }
+.cast-card.mika { border-top-color: #17634f; }
 .cast-card.bop { border-top-color: var(--gold); }
 .cast-card.giaosu { border-top-color: var(--violet); }
 .cast-card.bongmo { border-top-color: #5b4b8a; }
@@ -277,13 +277,13 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .zone-node strong { font-size: 1.12rem; }
 .zone-node .zone-lesson { font-size: .84rem; color: var(--muted); }
 .zone-node .zone-status { margin-top: auto; font-size: .84rem; font-weight: 800; color: var(--blue); }
-.zone-node.z1 { border-top: 8px solid #2e9fd8; }
+.zone-node.z1 { border-top: 8px solid #17634f; }
 .zone-node.z2 { border-top: 8px solid var(--coral); }
 .zone-node.z3 { border-top: 8px solid var(--violet); }
 .zone-node.complete { background: linear-gradient(180deg, #fff, #f1fff7); }
 .zone-node.complete .zone-status { color: var(--green); }
 .mini-bar { display: block; height: 8px; background: #e6eef5; border-radius: 999px; overflow: hidden; margin-top: 6px; }
-.mini-bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), #ff9b68); border-radius: 999px; transition: width .4s ease; }
+.mini-bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), #c8702a); border-radius: 999px; transition: width .4s ease; }
 .mini-bar.wide { height: 12px; margin: 4px 0; min-width: 160px; }
 
 .inventory, .quick { margin-top: 18px; }
@@ -298,11 +298,11 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .zone-banner {
   display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
   background: linear-gradient(115deg, #fff, #f5fbff); border-radius: 26px; padding: 18px 20px; box-shadow: var(--shadow-2);
-  border-left: 10px solid var(--accent, #2e9fd8);
+  border-left: 10px solid var(--accent, #17634f);
 }
 .zone-page.zone-2 .zone-banner { --accent: var(--coral); }
 .zone-page.zone-3 .zone-banner { --accent: var(--violet); }
-.zone-page.zone-1 .zone-banner { --accent: #2e9fd8; }
+.zone-page.zone-1 .zone-banner { --accent: #17634f; }
 .zone-title { display: flex; align-items: center; gap: 14px; }
 .zone-title h1 { font-size: clamp(1.4rem, 3.6vw, 2rem); margin: 0; }
 .zone-title .eyebrow { margin: 0; }
@@ -404,7 +404,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .bar-track { display: flex; gap: 3px; height: 54px; }
 .bar-track.machine { height: 40px; }
 .bar-track .seg { flex: 1; border-radius: 8px; background: #e2ebf2; border: 1px solid #cfdeea; transition: background .25s; }
-.bar-track .seg.on { background: linear-gradient(145deg, #ffc857, #ff9b68); border-color: #f3b64c; }
+.bar-track .seg.on { background: linear-gradient(145deg, #e7be72, #c8702a); border-color: #b8862e; }
 .machine-compare { display: flex; flex-direction: column; gap: 8px; }
 .trail { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .trail-item { display: inline-flex; align-items: center; gap: 4px; background: #fff; padding: 4px 10px; border-radius: 12px; box-shadow: var(--shadow-1); }
@@ -427,7 +427,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .chip {
   display: inline-flex; align-items: center; justify-content: center; min-width: 64px; min-height: 52px; padding: 8px 14px;
   border-radius: 16px; border: 0; font-size: 1.25rem; font-weight: 900; color: #fff;
-  background: linear-gradient(160deg, #3b92dc, #1f6bb6);
+  background: linear-gradient(160deg, #1f7a5c, #0f4d3a);
   box-shadow: 0 5px 0 #15497e, 0 12px 18px #15497e40;
   cursor: grab; user-select: none; touch-action: none;
   transition: transform .12s, box-shadow .12s;
@@ -1259,7 +1259,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 /* Thanh tiến độ hành trình. */
 .journey { margin: 4px 0 12px; }
 .journey-bar { height: 12px; border-radius: 999px; background: #e3eef8; overflow: hidden; box-shadow: inset 0 1px 2px #25496726; }
-.journey-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2e9fd8, #35b98a, #f5b84a); transition: width .6s ease; }
+.journey-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #17634f, #35b98a, #f5b84a); transition: width .6s ease; }
 .journey-text { margin: 6px 0 0; font-weight: 800; font-size: .92rem; color: var(--ink); }
 
 /* Bốt Bốp đồng hành: khung nhỏ ở góc, có biểu cảm theo sự kiện. */
@@ -1308,7 +1308,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .chart-value { grid-column: 2; font-size: .88rem; color: var(--muted); }
 .col-chart { display: flex; align-items: flex-end; gap: 6px; height: 160px; padding: 8px; border-radius: 14px; background: #f7fbff; overflow-x: auto; }
 .col-chart .col { flex: 1 1 0; min-width: 34px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
-.col-chart .col-bar { width: 100%; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #2e9fd8, #2f9e6e); }
+.col-chart .col-bar { width: 100%; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #17634f, #2f9e6e); }
 .col-chart .col-label { font-size: .72rem; color: var(--muted); margin-top: 4px; white-space: nowrap; }
 .charts-panel .empty-state { margin: 8px 0; }
 
@@ -1474,7 +1474,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 /* Stage 10.3e: ba thế giới bản đồ có cảnh quan riêng. Màu dùng token; không thêm màu cứng rời rạc. */
 :root {
   --w-meadow: #bfe8c2; --w-meadow-2: #d6f2c8; --w-row: #8fd39a; --w-tree: #3f8f5a; --w-tree-2: #2f7a4a;
-  --w-flower: #ff9bb0; --w-gem: #5aa2f0; --w-gold: #ffd166; --w-cake: #ffe08a; --w-cake-2: #ffc857;
+  --w-flower: #ff9bb0; --w-gem: #5aa2f0; --w-gold: #ffd166; --w-cake: #ffe08a; --w-cake-2: #e7be72;
   --w-water: #7ec8f0; --w-wood: #b9854a; --w-wood-d: #7a5230;
   --w-hill-a: #f6d88e; --w-hill-b: #f0a46a; --w-hill-c: #b9a0e8; --w-board: #fff8e8; --w-pole: #7a5230;
   --w-steel: #cfd6e4; --w-steel-d: #5b6a85; --w-brass: #e7b75a; --w-violet: #9b7bd6; --w-lamp: #ffe27a;
@@ -1703,6 +1703,24 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 /* Chặng B: bộ lọc theo bài. */
 .ov-filter { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 10px; }
 .ov-filter select { min-height: 44px; padding: 6px 10px; border-radius: 8px; font: inherit; }
+
+/* Giai đoạn C: thanh nghe bài học (nút do học sinh bấm; dùng token có sẵn). */
+.listen-bar { display: flex; flex-wrap: wrap; gap: var(--space-2, 8px); align-items: center; margin: var(--space-3, 12px) 0; }
+.listen-bar .listen-btn { min-height: 44px; padding: 8px 14px; font-size: var(--text-sm, .9rem); }
+.listen-bar .listen-btn[hidden] { display: none; }
+
+/* Giai đoạn D: pháo hoa ở mốc lớn; lớp phủ không chặn thao tác, chỉ nút bỏ qua nhận chuột. */
+.fx-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 95; }
+.fx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fx-skip { position: absolute; right: 16px; bottom: 16px; pointer-events: auto; min-height: 44px; }
+
+/* Giai đoạn D2: bảng thành tích trong Nhật ký (dùng token có sẵn). */
+.achv-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm, .9rem); }
+.achv-table caption { text-align: left; color: var(--muted); padding-bottom: var(--space-2, 8px); font-size: var(--text-sm, .9rem); }
+.achv-table th, .achv-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.achv-table th { color: var(--c-muted, #5f6f68); font-weight: 700; }
+.achv-table tr.achv-done td:last-child { color: var(--success, #17633f); font-weight: 800; }
+.achv-table th:nth-child(3), .achv-table td:nth-child(3), .achv-table th:nth-child(4), .achv-table td:nth-child(4) { white-space: nowrap; }
 
 </style>
 </head>
@@ -4423,11 +4441,77 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
     };
   }
 
+  /* ---------- Huy hiệu tiến bộ và kiên trì (Giai đoạn D2): thưởng cho sự bền bỉ, không chỉ tốc độ ----------
+     Tính từ nhật ký thật (state.log). Không cộng điểm khi chỉ mở trang; chỉ đạt khi có hoạt động thật. */
+  const PROGRESS_BADGES = [
+    { id: 'chu-rua-ben-bi', icon: '🐢', name: 'Chú rùa bền bỉ', desc: 'Thử lại đến khi đúng ở 3 câu khác nhau.', need: 3 },
+    { id: 'ong-cham-chi', icon: '🐝', name: 'Chú ong chăm chỉ', desc: 'Học ở 3 ngày khác nhau.', need: 3 },
+    { id: 'mam-xanh-tien-bo', icon: '🌱', name: 'Mầm xanh tiến bộ', desc: 'Số câu làm đúng ngay của 10 câu gần nhất cao hơn 10 câu đầu ít nhất 20 điểm phần trăm (cần 20 câu trả lời).', need: 20 },
+    { id: 'dieu-khong-nga', icon: '🪁', name: 'Chú diều không ngã', desc: 'Quay lại học trong 2 phiên khác nhau.', need: 2 },
+    { id: 'soc-nhat-hat', icon: '🐿️', name: 'Sóc nhặt hạt', desc: 'Hoàn thành 10 hoạt động khám phá.', need: 10 }
+  ];
+
+  function dayKey(at) {
+    const d = new Date(at);
+    return isNaN(d.getTime()) ? null : d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+
+  function progressBadges(log) {
+    const entries = Array.isArray(log) ? log : [];
+    const answers = entries.filter(isAnswer).slice().sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
+    const by = {};
+    PROGRESS_BADGES.forEach(function (b) { by[b.id] = b; });
+
+    // Thử lại đến khi đúng: câu đã sai từ 2 lần trở lên rồi cuối cùng làm đúng; đếm theo câu khác nhau.
+    const retried = {};
+    answers.forEach(function (e) { if (e.finalCorrect === true && e.wrong >= 2) retried[e.q] = true; });
+    const retriedCount = Object.keys(retried).length;
+
+    // Ngày học khác nhau.
+    const days = {};
+    entries.forEach(function (e) { const k = dayKey(e.at); if (k) days[k] = true; });
+    const dayCount = Object.keys(days).length;
+
+    // Tiến bộ: tỉ lệ làm đúng ngay ở 10 câu đầu so với 10 câu gần nhất.
+    let improved = false;
+    if (answers.length >= 20) {
+      const first = answers.slice(0, 10), last = answers.slice(-10);
+      const rate = function (arr) { return arr.filter(function (e) { return e.wrong === 0; }).length / arr.length; };
+      improved = rate(last) - rate(first) >= 0.2;
+    }
+    const progressCount = Math.min(answers.length, 20);
+
+    // Quay lại: số phiên khác nhau có ghi nhận.
+    const sessions = {};
+    entries.forEach(function (e) { if (typeof e.sid === 'string' && e.sid) sessions[e.sid] = true; });
+    const sessionCount = Object.keys(sessions).length;
+
+    // Hoạt động khám phá đã hoàn thành.
+    const activitiesDone = entries.filter(function (e) {
+      return !isAnswer(e) && (e.status === 'completed' || e.status === 'completed_assisted');
+    }).length;
+
+    const have = {
+      'chu-rua-ben-bi': retriedCount,
+      'ong-cham-chi': dayCount,
+      'mam-xanh-tien-bo': progressCount,
+      'dieu-khong-nga': sessionCount,
+      'soc-nhat-hat': activitiesDone
+    };
+    return PROGRESS_BADGES.map(function (b) {
+      const h = Math.min(have[b.id] || 0, b.need);
+      const earned = b.id === 'mam-xanh-tien-bo' ? (improved && answers.length >= 20) : h >= b.need;
+      return { id: b.id, icon: b.icon, name: b.name, desc: b.desc, have: h, need: b.need, earned: !!earned };
+    });
+  }
+
   const api = {
     MIN_ANSWERS: MIN_ANSWERS, MIN_TREND_ANSWERS: MIN_TREND_ANSWERS, LOG_CAP: LOG_CAP, LEVELS: LEVELS, PLAN: PLAN,
     appendLog: appendLog, sanitizeLog: sanitizeLog, statsOf: statsOf, isAnswer: isAnswer, answersOnly: answersOnly, classify: classify, bySkill: bySkill,
     errorPatterns: errorPatterns, trend: trend, planFor: planFor, recommend: recommend, summarize: summarize
   };
+
+  api.PROGRESS_BADGES = PROGRESS_BADGES; api.progressBadges = progressBadges;
 
   if (typeof module === 'object' && module.exports) {
     module.exports = api;
@@ -4763,9 +4847,50 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
     return { mood: base.mood, text: text };
   }
 
+  /* ---------- Giai đoạn C: đọc bài bằng giọng nói (hàm thuần, kiểm thử được) ---------- */
+  const VI_NUM = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín', 'mười'];
+  function viNumber(n) { return n >= 0 && n <= 10 ? VI_NUM[n] : String(n); }
+
+  /* Đọc công thức phân số đúng nghĩa: 1/2 -> "một phần hai", 3/4 -> "ba phần tư". Không đọc số thô như "một trên hai". */
+  function speakableMath(text) {
+    if (typeof text !== 'string') return '';
+    return text.replace(/(\d+)\s*\/\s*(\d+)/g, function (m, a, b) {
+      const n = parseInt(a, 10), d = parseInt(b, 10);
+      if (d === 0) return m;
+      if (d === 2) return viNumber(n) + ' phần hai';
+      if (d === 4) return viNumber(n) + ' phần tư';
+      return viNumber(n) + ' phần ' + viNumber(d);
+    });
+  }
+
+  /* Các đoạn văn của bước học để đọc to. Chỉ đọc tiêu đề, mục tiêu, câu hỏi, giải thích và lời thoại;
+     bỏ qua các phương án chọn và vùng tương tác để không đọc lộ đáp án. */
+  function lessonReadText(step) {
+    if (!step || typeof step !== 'object') return [];
+    const out = [];
+    function add(t) { if (typeof t === 'string' && t.trim()) out.push(speakableMath(t.trim())); }
+    add(step.title);
+    add(step.goal);
+    add(step.prompt);
+    add(step.explain);
+    if (Array.isArray(step.lines)) step.lines.forEach(function (l) { if (l && typeof l === 'object') add(l.text); });
+    return out;
+  }
+
+  /* Tùy chọn âm thanh: làm sạch dữ liệu đọc từ bộ nhớ; giá trị lạ đưa về mặc định. */
+  const AUDIO_DEFAULTS = { voice: true, rate: 1 };
+  const RATE_STEPS = [0.8, 1, 1.2];
+  function sanitizeAudioPrefs(raw) {
+    const r = raw && typeof raw === 'object' ? raw : {};
+    const rate = RATE_STEPS.indexOf(r.rate) >= 0 ? r.rate : AUDIO_DEFAULTS.rate;
+    return { voice: typeof r.voice === 'boolean' ? r.voice : AUDIO_DEFAULTS.voice, rate: rate };
+  }
+
   const api = { ACTIVITY_LINES: ACTIVITY_LINES, activityLine: activityLine, REACTIONS: REACTIONS, reaction: reaction, zoneDone: zoneDone, TIERS: TIERS, allowedTiers: allowedTiers, nextHint: nextHint, explainWrong: explainWrong,
     praise: praise, greeting: greeting, nextTask: nextTask, reviewSuggestion: reviewSuggestion,
     LESSONS: LESSONS, STEP_KINDS: STEP_KINDS, ERROR_TAGS: ERROR_TAGS, buildContext: buildContext, repeatedError: repeatedError, contextLine: contextLine, normalizeLessonId: normalizeLessonId, classifyOption: classifyOption, tagsForWrongIndices: tagsForWrongIndices, classifyTyped: classifyTyped, tagsForTyped: tagsForTyped };
+
+  Object.assign(api, { speakableMath: speakableMath, lessonReadText: lessonReadText, sanitizeAudioPrefs: sanitizeAudioPrefs, AUDIO_DEFAULTS: AUDIO_DEFAULTS, RATE_STEPS: RATE_STEPS });
 
   if (typeof module === 'object' && module.exports) {
     module.exports = api;
@@ -6922,7 +7047,8 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
       'Chào em! Hôm nay chúng mình sẽ cùng tìm ra một quy luật mới.'] },
     thinking: { label: 'Đang suy nghĩ', expr: 'think', lines: [
       'Bốp đang nghĩ... em cứ thử từng bước một nhé.',
-      'Em đếm xem có bao nhiêu phần bằng nhau trước đã.'] },
+      'Em đếm xem có bao nhiêu phần bằng nhau trước đã.',
+      'Bình tĩnh suy nghĩ nhé! Bốp tin em sẽ tìm ra câu trả lời.'] },
     hint: { label: 'Đang gợi ý', expr: 'point', lines: [
       'Bốp gợi ý nhé: em hãy bắt đầu từ việc đếm số phần bằng nhau.',
       'Thử nhìn lại hình rồi nói cho Bốp biết em thấy gì nhé.'] },
@@ -6931,7 +7057,8 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
       'Khi các phần bằng nhau, cách đọc phân số luôn theo quy tắc: trên là phần lấy, dưới là tổng phần.'] },
     encourage: { label: 'Khích lệ', expr: 'cheer', lines: [
       'Em đang làm rất tốt. Mỗi lần thử là một lần em hiểu thêm!',
-      'Không sao cả, sai cũng là một manh mối. Bốp tin em sẽ tìm ra.'] },
+      'Không sao cả, sai cũng là một manh mối. Bốp tin em sẽ tìm ra.',
+      'Không sao, cố lên nhé! Chúng mình thử lại nào.'] },
     correct: { label: 'Đã phát hiện đúng', expr: 'happy', lines: [
       'Tuyệt vời! Em đã tìm ra quy luật. Hãy thử một nhiệm vụ khó hơn nhé!',
       'Đúng rồi! Em vừa lập luận rất chắc chắn đấy.'] },
@@ -8393,6 +8520,7 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
   /* Hành trình liền mạch: hoàn thành vùng → màn hình chuyển tiếp với phần thưởng thật và nút sang vùng kế tiếp. */
   const celebrateRotor = {};
   function renderZoneDone(zone) {
+    Fireworks.run(3);
     markNav('map');
     const zs = zoneState(zone.id);
     if (C.zones.every(function (z) { return zoneState(z.id).complete; })) return renderVictory();
@@ -8417,6 +8545,7 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
 
   /* Màn hình chiến thắng: chỉ khi cả ba vùng đã hoàn thành. Mọi con số lấy từ tiến trình đã lưu. */
   function renderVictory() {
+    Fireworks.run(5);
     markNav('map');
     setMika('victory');
     const stepsDone = C.zones.reduce(function (a, z) { return a + zoneState(z.id).done.length; }, 0);
@@ -8600,7 +8729,114 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
     return idx === -1 ? zone.steps.length - 1 : idx;
   }
 
+  /* ---------- Giai đoạn C: đọc bài bằng giọng nói (chỉ khi học sinh bấm; không tự phát) ---------- */
+  const AUDIO_KEY = 'mml-audio-v1';
+  const ASst = global.MML.assistant;
+  let audioPrefs = (function () {
+    try { return ASst.sanitizeAudioPrefs(JSON.parse(global.localStorage.getItem(AUDIO_KEY) || 'null')); }
+    catch (e) { return ASst.sanitizeAudioPrefs(null); }
+  })();
+  function savePrefs() {
+    try { global.localStorage.setItem(AUDIO_KEY, JSON.stringify(audioPrefs)); } catch (e) { /* bộ nhớ đầy hoặc bị chặn: vẫn chạy */ }
+  }
+  const RATE_LABEL = { 0.8: 'Chậm', 1: 'Vừa', 1.2: 'Nhanh' };
+  const Speech = {
+    supported: function () {
+      return typeof global.speechSynthesis !== 'undefined' && typeof global.SpeechSynthesisUtterance !== 'undefined';
+    },
+    viVoice: function () {
+      const list = global.speechSynthesis.getVoices() || [];
+      return list.find(function (v) { return /^vi/i.test(v.lang || ''); }) || null;
+    },
+    queue: [], idx: 0, state: 'idle', onState: null,
+    set: function (st) { this.state = st; if (this.onState) this.onState(st); },
+    play: function (paras) {
+      if (!this.supported()) { toast('Trình duyệt này không hỗ trợ đọc to. Nội dung vẫn hiển thị trên màn hình.'); return; }
+      if (!audioPrefs.voice) { toast('Giọng đọc đang tắt. Bật lại ở nút Giọng đọc.'); return; }
+      const voice = this.viVoice();
+      if (!voice) { toast('Thiết bị này chưa có giọng tiếng Việt. Nội dung vẫn hiển thị trên màn hình.'); return; }
+      this.stop(true);
+      this.queue = paras.slice(); this.idx = 0; this.voice = voice;
+      this.set('playing'); this.next();
+    },
+    next: function () {
+      const self = this;
+      if (this.idx >= this.queue.length) { this.set('done'); return; }
+      const u = new global.SpeechSynthesisUtterance(this.queue[this.idx]);
+      u.lang = 'vi-VN'; u.voice = this.voice; u.rate = audioPrefs.rate;
+      u.onend = function () { self.idx += 1; self.next(); };
+      u.onerror = function () { self.set('error'); };
+      global.speechSynthesis.speak(u);
+    },
+    pause: function () { if (this.state === 'playing') { global.speechSynthesis.pause(); this.set('paused'); } },
+    resume: function () { if (this.state === 'paused') { global.speechSynthesis.resume(); this.set('playing'); } },
+    stop: function (quiet) {
+      if (this.supported()) global.speechSynthesis.cancel();
+      this.queue = []; this.idx = 0;
+      if (!quiet && this.state !== 'idle') this.set('idle');
+    }
+  };
+  /* Dừng đọc khi rời bài hoặc khi chuyển sang tab khác. */
+  global.document.addEventListener('visibilitychange', function () { if (global.document.hidden) Speech.stop(); });
+
+  /* ---------- Giai đoạn D: pháo hoa ở các mốc lớn (hoàn thành vùng, trang chiến thắng) ----------
+     Không bắn khi trả lời từng câu. Có nút bỏ qua; tắt hẳn khi học sinh bật giảm chuyển động. */
+  const FX_COLORS = ['#e7be72', '#fbf8f1', '#c8702a', '#1f7a5c', '#ffe49a', '#8fd3b6'];
+  const Fireworks = {
+    raf: null, overlay: null, timers: [],
+    run: function (bursts) {
+      this.stop();
+      if (global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const canvas = h('canvas', { class: 'fx-canvas', 'aria-hidden': 'true' });
+      const skip = h('button', { class: 'fx-skip btn ghost', type: 'button', on: { click: function () { Fireworks.stop(); } } }, 'Bỏ qua hiệu ứng');
+      this.overlay = h('div', { class: 'fx-overlay' }, canvas, skip);
+      document.body.appendChild(this.overlay);
+      const ctx2d = canvas.getContext ? canvas.getContext('2d') : null;
+      if (!ctx2d) { this.stop(); return; }
+      const W = global.innerWidth, H = global.innerHeight;
+      canvas.width = W; canvas.height = H;
+      let parts = [];
+      const self = this;
+      function burst() {
+        const cx = W * (0.2 + Math.random() * 0.6), cy = H * (0.18 + Math.random() * 0.3);
+        const color = FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)];
+        for (let i = 0; i < 36; i++) {
+          const a = (Math.PI * 2 * i) / 36, sp = 2 + Math.random() * 2.5;
+          parts.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, color: Math.random() < 0.5 ? color : '#fbf8f1' });
+        }
+        if (state.sound) chime('win');
+      }
+      for (let b = 0; b < (bursts || 3); b++) self.timers.push(setTimeout(burst, b * 650));
+      self.timers.push(setTimeout(function () { self.stop(); }, (bursts || 3) * 650 + 2200));
+      function frame() {
+        ctx2d.clearRect(0, 0, W, H);
+        parts = parts.filter(function (q) { return q.life > 0; });
+        parts.forEach(function (q) {
+          q.x += q.vx; q.y += q.vy; q.vy += 0.04; q.vx *= 0.985; q.life -= 0.018;
+          ctx2d.globalAlpha = Math.max(0, q.life);
+          ctx2d.fillStyle = q.color;
+          ctx2d.beginPath(); ctx2d.arc(q.x, q.y, 2.6, 0, Math.PI * 2); ctx2d.fill();
+        });
+        ctx2d.globalAlpha = 1;
+        if (self.overlay) self.raf = global.requestAnimationFrame(frame);
+      }
+      this.raf = global.requestAnimationFrame(frame);
+    },
+    stop: function () {
+      if (this.raf) global.cancelAnimationFrame(this.raf);
+      this.timers.forEach(function (t) { clearTimeout(t); });
+      this.timers = []; this.raf = null;
+      if (this.overlay && this.overlay.parentNode) this.overlay.parentNode.removeChild(this.overlay);
+      this.overlay = null;
+    }
+  };
+
+  /* Lộ hàm để kiểm thử trình duyệt; hai điểm gọi thật là hoàn thành vùng và trang chiến thắng. */
+  global.MML.fireworks = { run: function (n) { Fireworks.run(n); }, stop: function () { Fireworks.stop(); }, isOpen: function () { return !!Fireworks.overlay; } };
+
   function renderZone(zoneId, stepIdx) {
+    Speech.stop(true);
+    Fireworks.stop();
     markNav('map');
     const zone = zoneById(zoneId);
     /* Stage 10.4: mã bài đang mở để trợ lý dựng ngữ cảnh học tập (zone.id dạng 'z53' -> 53). */
@@ -8646,6 +8882,43 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
 
     const body = h('div', { class: 'step-body' });
     const footer = h('div', { class: 'step-footer' });
+    /* Giai đoạn C: thanh nghe bài. Mọi nút đều do học sinh bấm; không tự phát. */
+    const paras = ASst.lessonReadText(step);
+    const playBtn = h('button', { class: 'btn primary listen-btn', type: 'button', 'aria-label': 'Nghe bài học' }, '🔊 Nghe bài học');
+    const pauseBtn = h('button', { class: 'btn secondary listen-btn', type: 'button', text: '⏸ Tạm dừng' });
+    const resumeBtn = h('button', { class: 'btn secondary listen-btn', type: 'button', text: '▶ Tiếp tục' });
+    const stopBtn = h('button', { class: 'btn ghost listen-btn', type: 'button', text: '■ Dừng' });
+    const replayBtn = h('button', { class: 'btn ghost listen-btn', type: 'button', text: '↺ Đọc lại' });
+    const rateBtn = h('button', { class: 'btn ghost listen-btn', type: 'button' });
+    const voiceBtn = h('button', { class: 'btn ghost listen-btn', type: 'button', 'aria-pressed': 'false' });
+    function paintListen(st) {
+      const busy = st === 'playing' || st === 'paused';
+      playBtn.hidden = busy; pauseBtn.hidden = st !== 'playing'; resumeBtn.hidden = st !== 'paused';
+      stopBtn.hidden = !busy; replayBtn.hidden = !(st === 'done' || st === 'error');
+      rateBtn.textContent = 'Tốc độ: ' + RATE_LABEL[audioPrefs.rate];
+      voiceBtn.textContent = audioPrefs.voice ? 'Giọng đọc: Bật' : 'Giọng đọc: Tắt';
+      voiceBtn.setAttribute('aria-pressed', audioPrefs.voice ? 'true' : 'false');
+    }
+    Speech.onState = paintListen;
+    playBtn.addEventListener('click', function () { Speech.play(paras); });
+    replayBtn.addEventListener('click', function () { Speech.play(paras); });
+    pauseBtn.addEventListener('click', function () { Speech.pause(); });
+    resumeBtn.addEventListener('click', function () { Speech.resume(); });
+    stopBtn.addEventListener('click', function () { Speech.stop(); });
+    rateBtn.addEventListener('click', function () {
+      const steps = ASst.RATE_STEPS;
+      audioPrefs.rate = steps[(steps.indexOf(audioPrefs.rate) + 1) % steps.length];
+      savePrefs(); paintListen(Speech.state);
+    });
+    voiceBtn.addEventListener('click', function () {
+      audioPrefs.voice = !audioPrefs.voice;
+      if (!audioPrefs.voice) Speech.stop();
+      savePrefs(); paintListen(Speech.state);
+    });
+    paintListen('idle');
+    const listenBar = paras.length
+      ? h('div', { class: 'listen-bar', role: 'group', 'aria-label': 'Nghe bài học' }, playBtn, pauseBtn, resumeBtn, stopBtn, replayBtn, rateBtn, voiceBtn)
+      : null;
     const stepHead = h('div', { class: 'step-head' },
       h('span', { class: 'kind', text: KIND_LABEL[step.kind] + (step.mode ? ' · ' + step.mode : '') }),
       h('span', { class: 'src ' + (step.src === 'SGK' ? 'sgk' : 'cre'), text: step.src === 'SGK' ? 'Nội dung SGK' : 'Tình huống sáng tạo' }),
@@ -8840,7 +9113,7 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
           h('button', { class: 'btn ghost', type: 'button', text: '← Bản đồ', on: { click: renderMap } }))),
       h('div', { class: 'zone-layout' },
         sideList,
-        h('article', { class: 'step-card' }, stepHead, body, footer))));
+        h('article', { class: 'step-card' }, stepHead, listenBar, body, footer))));
 
   }
 
@@ -9133,6 +9406,25 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
 
   function renderJournal() {
     markNav('journal');
+    /* Giai đoạn D2: cấp huy hiệu tiến bộ khi đủ điều kiện (chỉ thêm, không bao giờ gỡ). */
+    const achv = AD.progressBadges(state.log);
+    const newly = [];
+    achv.forEach(function (a) {
+      if (a.earned && state.badges.indexOf(a.id) < 0) { state.badges.push(a.id); newly.push(a.name); }
+    });
+    if (newly.length) { save(); toast('Huy hiệu mới: ' + newly.join(', ') + '!'); }
+    const achvTable = h('table', { class: 'achv-table' },
+      h('caption', { text: 'Bảng thành tích: thưởng cho sự bền bỉ và tiến bộ của em.' }),
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col', text: 'Huy hiệu' }), h('th', { scope: 'col', text: 'Cách đạt' }),
+        h('th', { scope: 'col', text: 'Tiến độ' }), h('th', { scope: 'col', text: 'Trạng thái' }))),
+      h('tbody', {}, achv.map(function (a) {
+        return h('tr', { class: a.earned ? 'achv-done' : '' },
+          h('td', {}, h('span', { 'aria-hidden': 'true', text: a.icon + ' ' }), h('b', { text: a.name })),
+          h('td', { text: a.desc }),
+          h('td', { text: a.have + '/' + a.need }),
+          h('td', { text: a.earned ? 'Đã đạt ✓' : 'Đang học' }));
+      })));
+
     const zonesInfo = C.zones.map(function (z) {
       const zs = zoneState(z.id);
       return h('div', { class: 'journal-zone' },
@@ -9154,6 +9446,7 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
       h('div', { class: 'journal-grid' },
         h('div', { class: 'panel' }, h('h2', { class: 'section-title', text: 'Tiến trình' }), zonesInfo),
         h('div', { class: 'panel' }, h('h2', { class: 'section-title', text: 'Vật phẩm & huy hiệu' }), renderItems())),
+      h('div', { class: 'panel' }, h('h2', { class: 'section-title', text: 'Bảng thành tích' }), achvTable),
       h('div', { class: 'panel' },
         h('h2', { class: 'section-title', text: 'Những điều cần luyện thêm' }),
         h('p', { class: 'muted', text: 'Các câu em từng trả lời sai và chưa làm lại đúng. Đây chỉ là gợi ý để ôn tập, không phải điểm số.' }),
