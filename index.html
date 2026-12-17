@@ -1977,6 +1977,20 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   .surprise-pop, .chest-card, .toast, .bop-dock, #toast { display: none !important; }
 }
 
+/* Quà bất ngờ: thẻ lớn ở giữa màn hình, nảy nhẹ, tự biến mất sau vài giây */
+.surprise-pop { top: 50%; bottom: auto; transform: translate(-50%, -50%); width: min(90vw, 380px); flex-direction: column; text-align: center;
+  padding: 18px 22px 16px; gap: 6px; border-width: 3px; border-radius: 22px; background: linear-gradient(170deg, #fffdf6, #f9edcf);
+  animation: sp-big .55s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes sp-big { from { opacity: 0; transform: translate(-50%, -50%) scale(.6); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.surprise-pop .sp-title { font-weight: 900; color: #9a4c1a; letter-spacing: .04em; font-size: 1.15rem; }
+.surprise-pop .sp-icon { font-size: 4.2rem; animation: sp-bounce 1s ease-in-out infinite; }
+@keyframes sp-bounce { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-10px) scale(1.08); } }
+.surprise-pop .sp-body { align-items: center; }
+.surprise-pop .sp-count { color: #12594a; font-weight: 700; font-size: .9rem; }
+.gift-list { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.gift-chip { background: #fff; border: 1px solid #e6c27f; border-radius: 999px; padding: 4px 12px; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .surprise-pop, .surprise-pop .sp-icon { animation: none; } }
+
 </style>
 </head>
 <body>
@@ -9761,19 +9775,21 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
     if (zs.done.includes(stepId)) return false;
     zs.done.push(stepId);
     save();
-    giveSurprise();
     checkZoneComplete(zone);
+    /* Khi vừa hoàn thành cả vùng, rương quà đã hiện: quà vẫn được cộng vào kho nhưng không hiện popup để khỏi chồng lên rương. */
+    giveSurprise({ silent: zs.complete === true });
     return true;
   }
 
   /* ---------- Quà bất ngờ: mỗi bước hoàn thành lần đầu (khám phá hoặc nhiệm vụ) ---------- */
-  function giveSurprise() {
+  function giveSurprise(opts) {
     if (!state) return;
     if (!Array.isArray(state.surprises)) state.surprises = [];
     const p = SU.pick(Math.random, state.surprises.slice(-3));
     state.surprises.push(p.id);
     if (state.surprises.length > SU.MAX_KEPT) state.surprises.splice(0, state.surprises.length - SU.MAX_KEPT);
     save();
+    if (opts && opts.silent) return;
     showSurprise(p, state.surprises.length);
     chime('win');
   }
@@ -9782,22 +9798,24 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
   function showSurprise(p, total) {
     const reduce = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const box = h('div', { class: 'surprise-pop', role: 'status', 'aria-live': 'polite' },
+      h('div', { class: 'sp-title', text: '🎁 QUÀ BẤT NGỜ!' }),
       h('div', { class: 'sp-icon', 'aria-hidden': 'true', text: p.icon }),
       h('div', { class: 'sp-body' },
-        h('strong', { text: 'Quà bất ngờ: ' + p.name }),
-        h('span', { text: p.msg + ' Em đã có ' + total + ' quà.' })));
+        h('strong', { text: p.name }),
+        h('span', { text: p.msg })),
+      h('div', { class: 'sp-count', text: 'Em đã có ' + total + ' quà' }));
     document.body.append(box);
     if (!reduce) {
       const colors = ['#e6c27f', '#12594a', '#be123c', '#1f8a8a', '#8a5cc2', '#2e9fd8'];
-      for (let k = 0; k < 14; k++) {
+      for (let k = 0; k < 28; k++) {
         const c = h('span', { class: 'confetti', 'aria-hidden': 'true' });
-        c.style.left = (8 + Math.random() * 84).toFixed(1) + '%';
+        c.style.left = (4 + Math.random() * 92).toFixed(1) + '%';
         c.style.background = colors[k % colors.length];
-        c.style.animationDelay = (Math.random() * 0.3).toFixed(2) + 's';
+        c.style.animationDelay = (Math.random() * 0.35).toFixed(2) + 's';
         box.append(c);
       }
     }
-    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 4200);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3600);
   }
 
   /* ---------- Ghi nhận kết quả câu hỏi ---------- */
@@ -10197,6 +10215,15 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
         line.who ? h('div', { class: 'speaker', text: C.characters[line.who].name }) : h('div', { class: 'speaker narr', text: 'Người kể chuyện' }),
         h('p', { class: 'intro-text', text: line.text }),
         h('div', { class: 'intro-actions' },
+          !state.sound ? h('button', { class: 'btn gold sound-enable', type: 'button', text: '🔊 Bật âm thanh và giọng nói', on: { click: function () {
+            state.sound = true;
+            save();
+            const sb = document.getElementById('soundBtn');
+            if (sb) { sb.textContent = '🔊'; sb.setAttribute('aria-pressed', 'true'); sb.setAttribute('aria-label', 'Tắt âm thanh'); }
+            chime('ok');
+            VO.play('BB001');
+            renderIntro(i);
+          } } }) : null,
           h('button', { class: 'btn secondary', type: 'button', text: 'Bỏ qua', on: { click: finishIntro } }),
           h('button', { class: 'btn primary', type: 'button', text: last ? 'Vào hành trình →' : 'Tiếp →', on: { click: function () { last ? finishIntro() : renderIntro(i + 1); } } })),
         h('div', { class: 'dots', 'aria-label': 'Tiến trình câu chuyện' }, C.intro.map(function (_, k) {
@@ -10697,6 +10724,19 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
     const mikaEl = world.querySelector('.map-char.mika');
     if (mikaEl && walkFrom !== null && !startMikaWalk(world, mikaEl, walkFrom, mikaIdx)) mikaEl.classList.add('walk');
     if (mikaEl) lastMikaRest = centreIn(world, mikaEl);
+  }
+
+  function renderGiftBox() {
+    const ids = Array.isArray(state.surprises) ? state.surprises : [];
+    if (!ids.length) return h('p', { class: 'sub', text: 'Kho quà còn trống. Hoàn thành một bước để nhận quà bất ngờ!' });
+    const counts = {};
+    ids.forEach(function (id) { counts[id] = (counts[id] || 0) + 1; });
+    return h('div', { class: 'gift-box' },
+      h('p', { class: 'sub', text: 'Em đã nhận ' + ids.length + ' quà bất ngờ.' }),
+      h('ul', { class: 'gift-list', 'aria-label': 'Kho quà' }, Object.keys(counts).map(function (id) {
+        const info = SU.byId(id);
+        return h('li', { class: 'gift-chip' }, (info ? info.icon + ' ' + info.name : id) + ' × ' + counts[id]);
+      })));
   }
 
   function renderItems() {
@@ -11460,7 +11500,8 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
         'Một số dữ liệu cũ không hợp lệ nên đã được làm sạch. Bản gốc được giữ trên thiết bị để kiểm tra. ' + loadNotices.join(' ')) : null,
       h('div', { class: 'journal-grid' },
         h('div', { class: 'panel' }, h('h2', { class: 'section-title', text: 'Tiến trình' }), zonesInfo),
-        h('div', { class: 'panel' }, h('h2', { class: 'section-title', text: 'Vật phẩm & huy hiệu' }), renderItems())),
+        h('div', { class: 'panel' }, h('h2', { class: 'section-title', text: 'Vật phẩm & huy hiệu' }), renderItems()),
+        h('div', { class: 'panel' }, h('h2', { class: 'section-title', text: 'Kho quà bất ngờ' }), renderGiftBox())),
       h('div', { class: 'panel' }, h('h2', { class: 'section-title', text: 'Bảng thành tích' }), achvTable),
       h('div', { class: 'panel' },
         h('h2', { class: 'section-title', text: 'Những điều cần luyện thêm' }),
