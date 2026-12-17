@@ -10,22 +10,22 @@
 /* Math Magic Lab – Chặng 1. Thiết kế 3D nhẹ: bóng đổ nhiều lớp, nút có độ nổi, không hiệu ứng gây rối. */
 
 :root {
-  --ink: #1b2f28;
-  --blue: #0f4d3a;
+  --ink: #17271f;
+  --blue: #0b3f30;
   --sky: #eef6f2;
-  --gold: #e7be72;
-  --gold-d: #a8551b;
+  --gold: #e6c27f;
+  --gold-d: #9a4c1a;
   --coral: #ff806e;
   --mint: #e3f1ec;
   --green: #17633f;
-  --paper: #fbf8f1;
-  --muted: #5f6f68;
+  --paper: #faf6ec;
+  --muted: #5a6b63;
   --violet: #9b7bd6;
   --line: #dfe7e2;
   --radius: 22px;
   --shadow-1: 0 2px 0 #c9dcea, 0 10px 24px #2549671a;
   --shadow-2: 0 4px 0 #b7cfe0, 0 18px 40px #2549672b;
-  --focus: 0 0 0 4px #e7be72;
+  --focus: 0 0 0 4px #e6c27f;
 
   /* Design tokens (Stage 5): mọi thành phần mới dùng các biến này. */
   --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
@@ -41,12 +41,12 @@
   /* ===== Design System Stage 10.2 (tài liệu: docs/DESIGN_SYSTEM.md) =====
      Một nguồn cho màu, chữ, khoảng cách, bo góc, bóng, chuyển động. Giá trị cũ ở trên được giữ nguyên;
      các biến dưới đây là tên chuẩn cho mọi thành phần mới. */
-  --c-blue-50: #eef6f2;  --c-blue-100: #d5e9e1; --c-blue-500: #17634f; --c-blue-700: #0f4d3a;
-  --c-gold-100: #f6ecd6; --c-gold-300: #e7be72; --c-gold-600: #a8551b;
+  --c-blue-50: #eef6f2;  --c-blue-100: #d5e9e1; --c-blue-500: #12594a; --c-blue-700: #0b3f30;
+  --c-gold-100: #f6ecd6; --c-gold-300: #e6c27f; --c-gold-600: #9a4c1a;
   --c-green-100: #e4f7ee; --c-green-500: #2f9e6e; --c-green-700: #17633f;
   --c-violet-100: #efe8fb; --c-violet-500: #9b7bd6;
   --c-coral-100: #ffe9e4; --c-coral-500: #ff806e; --c-coral-700: #9d4438;
-  --c-ink: #1b2f28; --c-muted: #5f6f68; --c-surface: #ffffff; --c-surface-2: #fbf8f1; --c-line: #dfe7e2;
+  --c-ink: #17271f; --c-muted: #5a6b63; --c-surface: #ffffff; --c-surface-2: #faf6ec; --c-line: #dfe7e2;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   --fs-xs: .8rem; --fs-sm: .9rem; --fs-md: 1rem; --fs-lg: 1.2rem; --fs-xl: 1.6rem; --fs-2xl: 2.2rem;
   --fs-3xl: clamp(2rem, 4.2vw, 3rem);
@@ -190,9 +190,9 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .home .hero {
   position: relative; overflow: hidden;
   display: grid; grid-template-columns: 1.25fr .75fr; gap: 24px; align-items: center;
-  background: linear-gradient(115deg, #0f4d3a, #1f7a5c);
+  background: linear-gradient(115deg, #0b3f30, #1f7a5c);
   color: #fff; border-radius: 30px; padding: clamp(22px, 5vw, 48px);
-  box-shadow: 0 6px 0 #0a3328, 0 26px 50px #0f4d3a40;
+  box-shadow: 0 6px 0 #0a3328, 0 26px 50px #0b3f3040;
 }
 .home .hero::after {
   content: "½ ¼ ¾"; position: absolute; right: 2%; bottom: -28px;
@@ -219,7 +219,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   background: #fff; border-radius: var(--radius); padding: 16px; text-align: center;
   box-shadow: var(--shadow-2); border-top: 6px solid var(--violet);
 }
-.cast-card.mika { border-top-color: #17634f; }
+.cast-card.mika { border-top-color: #12594a; }
 .cast-card.bop { border-top-color: var(--gold); }
 .cast-card.giaosu { border-top-color: var(--violet); }
 .cast-card.bongmo { border-top-color: #5b4b8a; }
@@ -277,9 +277,10 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .zone-node strong { font-size: 1.12rem; }
 .zone-node .zone-lesson { font-size: .84rem; color: var(--muted); }
 .zone-node .zone-status { margin-top: auto; font-size: .84rem; font-weight: 800; color: var(--blue); }
-.zone-node.z1 { border-top: 8px solid #17634f; }
+.zone-node.z1 { border-top: 8px solid #12594a; }
 .zone-node.z2 { border-top: 8px solid var(--coral); }
 .zone-node.z3 { border-top: 8px solid var(--violet); }
+.zone-node.z4 { border-top: 8px solid #2f9e6e; }
 .zone-node.complete { background: linear-gradient(180deg, #fff, #f1fff7); }
 .zone-node.complete .zone-status { color: var(--green); }
 .mini-bar { display: block; height: 8px; background: #e6eef5; border-radius: 999px; overflow: hidden; margin-top: 6px; }
@@ -298,11 +299,12 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .zone-banner {
   display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
   background: linear-gradient(115deg, #fff, #f5fbff); border-radius: 26px; padding: 18px 20px; box-shadow: var(--shadow-2);
-  border-left: 10px solid var(--accent, #17634f);
+  border-left: 10px solid var(--accent, #12594a);
 }
 .zone-page.zone-2 .zone-banner { --accent: var(--coral); }
 .zone-page.zone-3 .zone-banner { --accent: var(--violet); }
-.zone-page.zone-1 .zone-banner { --accent: #17634f; }
+.zone-page.zone-4 .zone-banner { --accent: #2f9e6e; }
+.zone-page.zone-1 .zone-banner { --accent: #12594a; }
 .zone-title { display: flex; align-items: center; gap: 14px; }
 .zone-title h1 { font-size: clamp(1.4rem, 3.6vw, 2rem); margin: 0; }
 .zone-title .eyebrow { margin: 0; }
@@ -371,9 +373,9 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .cake-stage { background: linear-gradient(180deg, #f5fbff, #fff); border-radius: 22px; padding: 16px; box-shadow: var(--shadow-1); min-height: 220px; }
 .cake-grid { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .cake-svg { width: 118px; height: 118px; filter: drop-shadow(0 6px 4px #1c3c5a22); }
-.cake-svg .slice { stroke: #fff; stroke-width: 2.5; transition: opacity .2s; }
+.cake-svg .slice { stroke: #8a5a2b; stroke-width: 2; stroke-linejoin: round; transition: opacity .2s; }
 .cake-svg .slice.dim { opacity: .25; }
-.cake-svg .outline { stroke: #7e97ad; stroke-width: 3; fill: none; }
+.cake-svg .outline { stroke: #8a5a2b; stroke-width: 2; fill: none; }
 .controls-col { background: #fff; border-radius: 18px; padding: 14px; box-shadow: var(--shadow-1); }
 .controls-col .label { font-weight: 800; font-size: .9rem; margin: 10px 0 4px; color: var(--muted); }
 .kid-legend { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -404,7 +406,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .bar-track { display: flex; gap: 3px; height: 54px; }
 .bar-track.machine { height: 40px; }
 .bar-track .seg { flex: 1; border-radius: 8px; background: #e2ebf2; border: 1px solid #cfdeea; transition: background .25s; }
-.bar-track .seg.on { background: linear-gradient(145deg, #e7be72, #c8702a); border-color: #b8862e; }
+.bar-track .seg.on { background: linear-gradient(145deg, #e6c27f, #c8702a); border-color: #b8862e; }
 .machine-compare { display: flex; flex-direction: column; gap: 8px; }
 .trail { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .trail-item { display: inline-flex; align-items: center; gap: 4px; background: #fff; padding: 4px 10px; border-radius: 12px; box-shadow: var(--shadow-1); }
@@ -427,7 +429,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .chip {
   display: inline-flex; align-items: center; justify-content: center; min-width: 64px; min-height: 52px; padding: 8px 14px;
   border-radius: 16px; border: 0; font-size: 1.25rem; font-weight: 900; color: #fff;
-  background: linear-gradient(160deg, #1f7a5c, #0f4d3a);
+  background: linear-gradient(160deg, #1f7a5c, #0b3f30);
   box-shadow: 0 5px 0 #15497e, 0 12px 18px #15497e40;
   cursor: grab; user-select: none; touch-action: none;
   transition: transform .12s, box-shadow .12s;
@@ -519,7 +521,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 
 #toast {
   position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 24px); max-width: min(560px, 92vw);
-  background: #183153; color: #fff; padding: 14px 20px; border-radius: 18px; box-shadow: 0 16px 30px #18315344;
+  background: #0b3f30; color: #fff; padding: 14px 20px; border-radius: 18px; box-shadow: 0 16px 30px #0b3f3044;
   font-weight: 700; z-index: 200; text-align: center;
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: transform .35s ease, opacity .35s ease, visibility .35s;
@@ -641,6 +643,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .world .isle-1 { fill: #bfe8c2; }
 .world .isle-2 { fill: #ffe2a8; }
 .world .isle-3 { fill: #d9ccf5; }
+.world .isle-4 { fill: #cfe9dc; }
 .world .peak { fill: #8fbf9a; }
 .world .hill { fill: #f2c96b; opacity: .8; }
 .world .gear { fill: none; stroke: #9b7bd6; stroke-width: 8; stroke-dasharray: 10 8; }
@@ -657,6 +660,10 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .world .zone-node.z1 { left: 18%; top: 62%; }
 .world .zone-node.z2 { left: 48%; top: 36%; }
 .world .zone-node.z3 { left: 82%; top: 62%; }
+.world .zone-node.z4 { left: 18%; top: 88%; }
+.world .zone-node.z5 { left: 48%; top: 88%; }
+.world .zone-node.z6 { left: 82%; top: 88%; }
+.world .zone-node.z7 { left: 82%; top: 36%; }
 .world .zone-node.next { outline: 3px dashed var(--gold); outline-offset: 4px; }
 .world .zone-node.next:not(:disabled) { animation: next-pulse 1.8s ease-in-out infinite; }
 .zone-next {
@@ -689,7 +696,11 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   .world .zone-node,
   .world .zone-node.z1,
   .world .zone-node.z2,
-  .world .zone-node.z3 { position: relative; translate: none; left: auto; top: auto; width: 100%; min-width: 0; }
+  .world .zone-node.z3,
+  .world .zone-node.z4 { position: relative; translate: none; left: auto; top: auto; width: 100%; min-width: 0; }
+  .world .zone-node.z5 { position: relative; translate: none; left: auto; top: auto; width: 100%; min-width: 0; }
+  .world .zone-node.z6 { position: relative; translate: none; left: auto; top: auto; width: 100%; min-width: 0; }
+  .world .zone-node.z7 { position: relative; translate: none; left: auto; top: auto; width: 100%; min-width: 0; }
 }
 
 
@@ -757,6 +768,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .mini-node.z1 { border-top: 6px solid #5bb36b; }
 .mini-node.z2 { border-top: 6px solid #e8a33d; }
 .mini-node.z3 { border-top: 6px solid #9b7bd6; }
+.mini-node.z4 { border-top: 6px solid #2f9e6e; }
 .mini-node.complete { border-color: var(--success); }
 .mini-node.locked { opacity: .85; cursor: pointer; }
 .mini-node:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
@@ -851,6 +863,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .chapter.z1 { border-top-color: #5bb36b; }
 .chapter.z2 { border-top-color: #e8a33d; }
 .chapter.z3 { border-top-color: #9b7bd6; }
+.chapter.z4 { border-top-color: #2f9e6e; }
 .chapter.complete { box-shadow: var(--shadow-2); }
 .chapter h3 { margin: 0 0 var(--space-2); font-size: var(--text-md); }
 .chapter p { margin: 0 0 var(--space-2); line-height: 1.55; }
@@ -889,6 +902,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .map-char.bop.at-z1 { left: 18%; top: 79%; }
 .map-char.bop.at-z2 { left: 48%; top: 53%; }
 .map-char.bop.at-z3 { left: 82%; top: 79%; }
+.map-char.bop.at-z4 { left: 92%; top: 92%; }
 .map-char-badge { position: absolute; top: -6px; right: -18px; background: #fff; border-radius: 999px; padding: 0 6px; font-size: .75rem; font-weight: 800; white-space: nowrap; box-shadow: var(--shadow-1); }
 .map-char-say { position: absolute; left: 50%; top: -28px; translate: -50% 0; background: #fff; border-radius: 10px; padding: 2px 8px; font-size: .75rem; font-weight: 700; white-space: nowrap; box-shadow: var(--shadow-1); }
 .map-key { position: absolute; z-index: 3; left: 86%; top: 40%; font-size: 1.6rem; translate: -50% -50%; }
@@ -920,7 +934,32 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   .world .zone-node,
   .world .zone-node.z1,
   .world .zone-node.z2,
-  .world .zone-node.z3 {
+  .world .zone-node.z3,
+  .world .zone-node.z4 {
+    position: absolute;
+    left: 50%;
+    width: 78%;
+    min-width: 0;
+    min-height: 96px;
+    translate: -50% -50%;
+  }
+  .world .zone-node.z5 {
+    position: absolute;
+    left: 50%;
+    width: 78%;
+    min-width: 0;
+    min-height: 96px;
+    translate: -50% -50%;
+  }
+  .world .zone-node.z6 {
+    position: absolute;
+    left: 50%;
+    width: 78%;
+    min-width: 0;
+    min-height: 96px;
+    translate: -50% -50%;
+  }
+  .world .zone-node.z7 {
     position: absolute;
     left: 50%;
     width: 78%;
@@ -931,6 +970,10 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   .world .zone-node.z1 { top: 17%; }
   .world .zone-node.z2 { top: 50%; }
   .world .zone-node.z3 { top: 83%; }
+  .world .zone-node.z4 { top: 93%; }
+  .world .zone-node.z5 { top: 93%; }
+  .world .zone-node.z6 { top: 93%; }
+  .world .zone-node.z7 { top: 93%; }
   .map-char { width: 52px; }
   .map-char-svg { width: 52px; height: 61px; }
   .map-char.mika { left: 6%; top: 2%; translate: 0 0; }
@@ -938,6 +981,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   .map-char.bop.at-z1 { left: 1%; top: 35%; }
   .map-char.bop.at-z2 { left: 2%; top: 58%; }
   .map-char.bop.at-z3 { left: 2%; top: 90%; }
+  .map-char.bop.at-z4 { left: 2%; top: 90%; }
   .map-key { left: 86%; top: 6%; }
   .zone-chips { top: -12px; right: -8px; }
 }
@@ -1053,10 +1097,18 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   .world .zone-node,
   .world .zone-node.z1,
   .world .zone-node.z2,
-  .world .zone-node.z3 { left: 56%; width: 70%; }
+  .world .zone-node.z3,
+  .world .zone-node.z4 { left: 56%; width: 70%; }
+  .world .zone-node.z5 { left: 56%; width: 70%; }
+  .world .zone-node.z6 { left: 56%; width: 70%; }
+  .world .zone-node.z7 { left: 56%; width: 70%; }
   .map-char.mika { left: 2%; top: 2%; }
   .map-char.bop.at-z3 { left: 2%; top: 70%; }
   .world .zone-node.z3 { top: 79%; }
+  .world .zone-node.z4 { top: 92%; }
+  .world .zone-node.z5 { top: 92%; }
+  .world .zone-node.z6 { top: 92%; }
+  .world .zone-node.z7 { top: 92%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .zone-chip.award, .map-key.award, .map-char.bop.hop { animation: none; }
@@ -1238,6 +1290,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .map-char.mika.at-z1 { left: 12%; top: 80%; }
 .map-char.mika.at-z2 { left: 42%; top: 54%; }
 .map-char.mika.at-z3 { left: 76%; top: 80%; }
+.map-char.mika.at-z4 { left: 33%; top: 90%; }
 .map-char.mika.walk { animation: mikaWalk 1100ms ease-in-out 1; }
 @keyframes mikaWalk {
   0% { transform: translateY(0); }
@@ -1259,7 +1312,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 /* Thanh tiến độ hành trình. */
 .journey { margin: 4px 0 12px; }
 .journey-bar { height: 12px; border-radius: 999px; background: #e3eef8; overflow: hidden; box-shadow: inset 0 1px 2px #25496726; }
-.journey-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #17634f, #35b98a, #f5b84a); transition: width .6s ease; }
+.journey-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #12594a, #35b98a, #f5b84a); transition: width .6s ease; }
 .journey-text { margin: 6px 0 0; font-weight: 800; font-size: .92rem; color: var(--ink); }
 
 /* Bốt Bốp đồng hành: khung nhỏ ở góc, có biểu cảm theo sự kiện. */
@@ -1308,7 +1361,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .chart-value { grid-column: 2; font-size: .88rem; color: var(--muted); }
 .col-chart { display: flex; align-items: flex-end; gap: 6px; height: 160px; padding: 8px; border-radius: 14px; background: #f7fbff; overflow-x: auto; }
 .col-chart .col { flex: 1 1 0; min-width: 34px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
-.col-chart .col-bar { width: 100%; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #17634f, #2f9e6e); }
+.col-chart .col-bar { width: 100%; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #12594a, #2f9e6e); }
 .col-chart .col-label { font-size: .72rem; color: var(--muted); margin-top: 4px; white-space: nowrap; }
 .charts-panel .empty-state { margin: 8px 0; }
 
@@ -1335,7 +1388,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 
 /* Điện thoại: MIKA không đổi vị trí (tránh chồng lên các vùng xếp dọc); khung Bốt Bốp gọn lại. */
 @media (max-width: 760px) {
-  .map-char.mika.at-z1, .map-char.mika.at-z2, .map-char.mika.at-z3 { left: 2%; top: 2%; }
+  .map-char.mika.at-z1, .map-char.mika.at-z2, .map-char.mika.at-z3, .map-char.mika.at-z4 { left: 2%; top: 2%; }
   .bop-dock { left: 8px; right: 8px; bottom: 8px; max-width: none; }
   .bop-dock-avatar, .bop-dock-char { width: 44px; height: 52px; }
 }
@@ -1474,7 +1527,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 /* Stage 10.3e: ba thế giới bản đồ có cảnh quan riêng. Màu dùng token; không thêm màu cứng rời rạc. */
 :root {
   --w-meadow: #bfe8c2; --w-meadow-2: #d6f2c8; --w-row: #8fd39a; --w-tree: #3f8f5a; --w-tree-2: #2f7a4a;
-  --w-flower: #ff9bb0; --w-gem: #5aa2f0; --w-gold: #ffd166; --w-cake: #ffe08a; --w-cake-2: #e7be72;
+  --w-flower: #ff9bb0; --w-gem: #5aa2f0; --w-gold: #ffd166; --w-cake: #ffe08a; --w-cake-2: #e6c27f;
   --w-water: #7ec8f0; --w-wood: #b9854a; --w-wood-d: #7a5230;
   --w-hill-a: #f6d88e; --w-hill-b: #f0a46a; --w-hill-c: #b9a0e8; --w-board: #fff8e8; --w-pole: #7a5230;
   --w-steel: #cfd6e4; --w-steel-d: #5b6a85; --w-brass: #e7b75a; --w-violet: #9b7bd6; --w-lamp: #ffe27a;
@@ -1569,7 +1622,41 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   .world .zone-node,
   .world .zone-node.z1,
   .world .zone-node.z2,
-  .world .zone-node.z3 {
+  .world .zone-node.z3,
+  .world .zone-node.z4 {
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
+    width: 100%;
+    max-width: 260px;
+    min-width: 0;
+    justify-self: center;
+    background: rgba(255, 255, 255, .96);
+  }
+  .world .zone-node.z5 {
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
+    width: 100%;
+    max-width: 260px;
+    min-width: 0;
+    justify-self: center;
+    background: rgba(255, 255, 255, .96);
+  }
+  .world .zone-node.z6 {
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
+    width: 100%;
+    max-width: 260px;
+    min-width: 0;
+    justify-self: center;
+    background: rgba(255, 255, 255, .96);
+  }
+  .world .zone-node.z7 {
     position: relative;
     left: auto;
     top: auto;
@@ -1594,7 +1681,44 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   .world .zone-node,
   .world .zone-node.z1,
   .world .zone-node.z2,
-  .world .zone-node.z3 {
+  .world .zone-node.z3,
+  .world .zone-node.z4 {
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    min-height: 0;
+    padding: 10px 14px;
+    justify-self: stretch;
+  }
+  .world .zone-node.z5 {
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    min-height: 0;
+    padding: 10px 14px;
+    justify-self: stretch;
+  }
+  .world .zone-node.z6 {
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    min-height: 0;
+    padding: 10px 14px;
+    justify-self: stretch;
+  }
+  .world .zone-node.z7 {
     position: relative;
     left: auto;
     top: auto;
@@ -1718,9 +1842,55 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .achv-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm, .9rem); }
 .achv-table caption { text-align: left; color: var(--muted); padding-bottom: var(--space-2, 8px); font-size: var(--text-sm, .9rem); }
 .achv-table th, .achv-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.achv-table th { color: var(--c-muted, #5f6f68); font-weight: 700; }
+.achv-table th { color: var(--c-muted, #5a6b63); font-weight: 700; }
 .achv-table tr.achv-done td:last-child { color: var(--success, #17633f); font-weight: 800; }
 .achv-table th:nth-child(3), .achv-table td:nth-child(3), .achv-table th:nth-child(4), .achv-table td:nth-child(4) { white-space: nowrap; }
+
+/* Giai đoạn UI-1: thông báo trên máy tính nằm góc dưới trái, không che tên bài hay lựa chọn trả lời. */
+@media (min-width: 900px) {
+  #toast { left: 20px; bottom: 20px; top: auto; transform: translate(0, 12px); max-width: min(360px, 36vw); text-align: left; }
+  #toast.show { transform: translate(0, 0); }
+}
+/* Thanh nghe bài gọn hơn: nền nhẹ, nút nhỏ hơn. */
+.listen-bar { background: var(--sky, #eef6f2); border-radius: 16px; padding: 8px 10px; margin: var(--space-3, 12px) 0; }
+.listen-bar .listen-btn { min-height: 40px; padding: 6px 12px; font-size: .85rem; }
+
+/* Bánh thật: các phần cắt có viền nâu để nhìn rõ đường cắt; vỏ và kem có màu bánh. */
+.cake-svg .cake-sprinkle { opacity: .9; }
+
+/* Giai đoạn trò chơi: sao nhỏ khi trả lời đúng (nhẹ, tự biến mất, tắt khi giảm chuyển động). */
+.answer { position: relative; }
+.star-pop { position: absolute; left: 50%; top: 50%; pointer-events: none; color: var(--gold, #e6c27f); font-size: 1.25rem; line-height: 1; z-index: 3;
+  transform: translate(-50%, -50%) scale(.4); opacity: 1; transition: transform 1s ease-out, opacity 1s ease-out; }
+@media (prefers-reduced-motion: reduce) { .star-pop { display: none; } }
+
+/* Giai đoạn sang trọng: điểm nhấn vàng champagne, nền kem và ghi công giáo viên (chỉ dùng biến màu). */
+.credit { margin: var(--space-6) auto var(--space-5); max-width: 620px; text-align: center; padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--c-gold-300); border-radius: var(--radius-lg); background: linear-gradient(180deg, #ffffff, var(--c-surface-2)); color: var(--c-ink); box-shadow: var(--elev-1); }
+.credit .credit-kicker { display: block; font-size: var(--fs-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--c-gold-600); font-weight: 700; margin-bottom: var(--space-2); }
+.credit .credit-name { display: block; font-family: Georgia, "Times New Roman", serif; font-size: var(--fs-lg); color: var(--blue); font-weight: 700; }
+.credit .credit-school { display: block; color: var(--c-muted); font-size: var(--fs-sm); margin-top: var(--space-1); }
+
+/* Vùng 4 (Bài 56): các quy tắc trên đã cùng áp dụng cho vùng này; nút được đặt ở hàng dưới trên máy tính. */
+
+.zone-node.z5 { border-top: 8px solid #8a5cc2; }
+.mini-node.z5 { border-top: 6px solid #8a5cc2; }
+.chapter.z5 { border-top-color: #8a5cc2; }
+.zone-page.zone-5 .zone-banner { --accent: #8a5cc2; }
+.map-char.bop.at-z5 { left: 66%; top: 92%; }
+.map-char.mika.at-z5 { left: 66%; top: 80%; }
+.zone-node.z6 { border-top: 8px solid #1f8a8a; }
+.mini-node.z6 { border-top: 6px solid #1f8a8a; }
+.chapter.z6 { border-top-color: #1f8a8a; }
+.zone-page.zone-6 .zone-banner { --accent: #1f8a8a; }
+.map-char.bop.at-z6 { left: 96%; top: 92%; }
+.map-char.mika.at-z6 { left: 66%; top: 88%; }
+.zone-node.z7 { border-top: 8px solid #be123c; }
+.mini-node.z7 { border-top: 6px solid #be123c; }
+.chapter.z7 { border-top-color: #be123c; }
+.zone-page.zone-7 .zone-banner { --accent: #be123c; }
+.map-char.bop.at-z7 { left: 96%; top: 36%; }
+.map-char.mika.at-z7 { left: 66%; top: 36%; }
 
 </style>
 </head>
@@ -1834,7 +2004,18 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <script>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<script>
 /*!
  * Math Magic Lab – lõi toán học (thuần, không phụ thuộc DOM).
  * Mọi hàm ở đây đều được kiểm thử trong tests/math.test.js.
@@ -2111,8 +2292,6 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   }
 })(typeof window !== 'undefined' ? window : globalThis);
 
-</script>
-  <script>
 /*!
  * Math Magic Lab – thành phần giao diện tương tác.
  * Mỗi mô hình phản hồi ngay khi học sinh thao tác (không dùng ảnh tĩnh).
@@ -2909,8 +3088,16 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
       const n = cutsPer[ci];
       const cx = 60, cy = 60, r = 54;
       const svgEl = svg('svg', { viewBox: '0 0 120 120', class: 'cake-svg share-cake', role: 'group', 'aria-label': 'Bánh ' + (ci + 1) });
+      /* Bánh thật: vỏ ngoài, lớp bánh và lớp kem; các phần cắt nằm trong lớp bánh để vỏ luôn hiện. */
+      const rp = r - 7;
+      svgEl.append(svg('circle', { cx: cx, cy: cy, r: r, fill: '#b87333', class: 'cake-crust' }));
+      svgEl.append(svg('circle', { cx: cx, cy: cy, r: r - 5, fill: '#f3d9a8', class: 'cake-sponge' }));
+      svgEl.append(svg('circle', { cx: cx, cy: cy, r: r - 12, fill: '#fff4e2', class: 'cake-frosting' }));
       if (!n) {
-        svgEl.append(svg('circle', { cx: cx, cy: cy, r: r, fill: '#f6efe3', class: 'outline' }));
+        [[-28, -10], [6, -22], [30, 6], [-8, 24], [-30, 12], [18, 30]].forEach(function (c) {
+          svgEl.append(svg('circle', { cx: cx + c[0], cy: cy + c[1], r: 2.2, fill: '#e76f51', class: 'cake-sprinkle' }));
+        });
+        svgEl.append(svg('circle', { cx: cx, cy: cy, r: r, fill: 'none', class: 'outline' }));
         return svgEl;
       }
       for (let pi = 0; pi < n; pi++) {
@@ -2918,12 +3105,12 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
         const a1 = a0 + (2 * Math.PI) / n;
         const large = (2 * Math.PI) / n > Math.PI ? 1 : 0;
         const d = n === 1
-          ? 'M ' + (cx - r) + ' ' + cy + ' A ' + r + ' ' + r + ' 0 1 1 ' + (cx + r) + ' ' + cy + ' A ' + r + ' ' + r + ' 0 1 1 ' + (cx - r) + ' ' + cy + ' Z'
-          : 'M ' + cx + ' ' + cy + ' L ' + (cx + r * Math.cos(a0)) + ' ' + (cy + r * Math.sin(a0)) +
-            ' A ' + r + ' ' + r + ' 0 ' + large + ' 1 ' + (cx + r * Math.cos(a1)) + ' ' + (cy + r * Math.sin(a1)) + ' Z';
+          ? 'M ' + (cx - rp) + ' ' + cy + ' A ' + rp + ' ' + rp + ' 0 1 1 ' + (cx + rp) + ' ' + cy + ' A ' + rp + ' ' + rp + ' 0 1 1 ' + (cx - rp) + ' ' + cy + ' Z'
+          : 'M ' + cx + ' ' + cy + ' L ' + (cx + rp * Math.cos(a0)) + ' ' + (cy + rp * Math.sin(a0)) +
+            ' A ' + rp + ' ' + rp + ' 0 ' + large + ' 1 ' + (cx + rp * Math.cos(a1)) + ' ' + (cy + rp * Math.sin(a1)) + ' Z';
         const idx = pieceIndex(ci, pi);
         const owner = assigned[idx];
-        const fill = owner === undefined || owner < 0 ? '#ffffff' : kidColors[owner % kidColors.length];
+        const fill = owner === undefined || owner < 0 ? 'rgba(255,244,226,0.55)' : kidColors[owner % kidColors.length];
         const piece = svg('path', { d: d, fill: fill, class: 'slice share-piece', 'data-piece': String(idx), 'aria-label': 'Phần ' + (pi + 1) + ' của bánh ' + (ci + 1) });
         piece.addEventListener('click', function () {
           if (done) return;
@@ -3817,8 +4004,6 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   global.MML.ui = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
-</script>
-  <script>
 /*!
  * Math Magic Lab – Quy trình khám phá 12 bước (Stage 9.4), Bài 53, 54, 55.
  * Mỗi bước có một loại (kind) và một điều kiện hoàn thành rõ ràng. Hàm ở đây là thuần túy
@@ -4001,10 +4186,190 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
         { id: 'c55-12', kind: 'rate', title: 'Tự đánh giá và phản tư', src: 'Sáng tạo',
           statements: ['Em nhận ra hai phân số bằng nhau qua mô hình.', 'Em biết nhân hoặc chia cả tử và mẫu với cùng một số.', 'Em cần luyện thêm cách rút gọn phân số.'] }
       ]
+    },
+    z56: {
+      lesson: 'Bài 56. Rút gọn phân số',
+      phases: [
+        { id: 'c56-01', kind: 'goal', title: 'Mục tiêu học tập', src: 'Nhóm biên soạn',
+          items: ['Rút gọn phân số bằng cách chia cả tử số và mẫu số cho cùng một số lớn hơn 1.', 'Nhận biết phân số tối giản và rút gọn đến phân số tối giản.'] },
+        { id: 'c56-02', kind: 'scenario', title: 'Tình huống khám phá', src: 'Sáng tạo',
+          prompt: 'Lớp có 35 bạn, trong đó 20 bạn là nữ. Số bạn nữ bằng 20/35 số học sinh cả lớp. Có phân số nào viết gọn hơn mà vẫn bằng 20/35?',
+          options: opts(0, ['4/7', '5/7', '20/5'], ['Đúng. 20 và 35 cùng chia hết cho 5: 20 : 5 = 4 và 35 : 5 = 7, nên 20/35 = 4/7.', 'Chưa đúng. 5/7 không bằng 20/35. Hãy chia cả tử số và mẫu số cho cùng một số.', 'Chưa đúng. 20/5 đã bỏ mẫu số 35, nên không còn bằng 20/35.']),
+          feedback: '20/35 rút gọn thành 4/7 vì 20 và 35 cùng chia hết cho 5. Bước 2 sẽ cho em thấy điều này.' },
+        { id: 'c56-03', kind: 'predict', title: 'Dự đoán', src: 'Sáng tạo',
+          prompt: 'Rút gọn 6/8, em đoán ta được phân số nào?',
+          options: opts(0, ['3/4', '6/4', '2/8'], ['Đúng. Chia cả tử và mẫu cho 2: 6/8 = 3/4.', 'Chưa đúng. 6/4 lớn hơn 1, còn 6/8 nhỏ hơn 1 nên không thể bằng nhau.', 'Chưa đúng. 2/8 chỉ chia tử số, mẫu số không đổi.']),
+          feedback: 'Chia cả tử và mẫu cho 2 ta được 3/4. Hãy so với dự đoán của em.' },
+        { id: 'c56-04', kind: 'manipulate', title: 'Thao tác với mô hình', src: 'Sáng tạo',
+          prompt: 'Băng giấy chia 8 phần bằng nhau. Tô đúng 6 phần rồi gộp mỗi 2 phần liền nhau để quan sát.',
+          parts: 8, target: 6 },
+        { id: 'c56-05', kind: 'choice', title: 'Quan sát kết quả', src: 'Nhóm biên soạn',
+          prompt: 'Khi gộp mỗi 2 phần liền nhau, 8 phần thành 4 nhóm và 6 phần đã tô thành 3 nhóm. Phân số tương ứng là bao nhiêu?',
+          options: opts(0, ['3/4', '4/3', '6/4'], ['Đúng. Có 3 nhóm đã tô trên tổng số 4 nhóm, nên phân số là 3/4.', 'Chưa đúng. 4/3 đảo số nhóm đã tô và tổng số nhóm.', 'Chưa đúng. 6/4 là đếm phần chưa gộp, không phải số nhóm.']),
+          hint: 'Đếm số nhóm đã tô, rồi đếm tổng số nhóm của cả băng giấy.' },
+        { id: 'c56-06', kind: 'choice', title: 'So sánh và phát hiện quy luật', src: 'Nhóm biên soạn',
+          prompt: 'Từ 12/18 = 2/3 và 20/35 = 4/7, em rút ra cách rút gọn nào?',
+          options: opts(0, ['Chia cả tử số và mẫu số cho cùng một số lớn hơn 1', 'Trừ cùng một số ở cả tử số và mẫu số', 'Chia tử số cho một số và mẫu số cho số khác'], ['Đúng. Trong cả hai ví dụ, tử số và mẫu số đều được chia cho cùng một số: 12 : 6 = 2 và 18 : 6 = 3.', 'Chưa đúng. Trừ cùng một số làm thay đổi giá trị phân số.', 'Chưa đúng. Hai số phải được chia cho cùng một số để giữ nguyên giá trị.']),
+          hint: 'Hãy kiểm tra xem tử số và mẫu số của mỗi phân số được chia cho cùng một số hay không.' },
+        { id: 'c56-07', kind: 'explain', title: 'Giải thích bằng lời', src: 'Sáng tạo',
+          prompt: 'Vì sao 6/9 chưa tối giản còn 5/7 thì đã tối giản? Em hãy giải thích bằng cách tìm số chia chung của tử số và mẫu số.' },
+        { id: 'c56-08', kind: 'choice', title: 'Hình thành kiến thức', src: 'Nhóm biên soạn',
+          prompt: 'Phân số tối giản là phân số có đặc điểm nào?',
+          options: opts(0, ['Tử số và mẫu số không cùng chia hết cho số tự nhiên nào lớn hơn 1', 'Tử số và mẫu số đều là số lẻ', 'Tử số nhỏ hơn mẫu số'], ['Đúng. Đó là định nghĩa phân số tối giản trong SGK.', 'Chưa đúng. 6/8 có cả tử và mẫu đều chẵn nhưng vẫn chưa tối giản.', 'Chưa đúng. 4/6 có tử nhỏ hơn mẫu nhưng vẫn chưa tối giản.']),
+          hint: 'Thử kiểm tra xem tử số và mẫu số có cùng chia hết cho số nào lớn hơn 1 không.' },
+        { id: 'c56-09', kind: 'typein', title: 'Luyện tập có hướng dẫn', src: 'Nhóm biên soạn',
+          prompt: 'Rút gọn 12/16 đến phân số tối giản. Viết tử số của phân số tối giản.', expect: { n: 3, d: 4 },
+          hint1: 'Chia cả tử số và mẫu số cho cùng một số lớn hơn 1, ví dụ 4.', hint2: '12 : 4 = ?' },
+        { id: 'c56-10', kind: 'choice', title: 'Thử thách độc lập', src: 'Sáng tạo',
+          prompt: 'Phân số nào đã tối giản?',
+          options: opts(0, ['5/7', '6/8', '10/15'], ['Đúng. 5 và 7 không cùng chia hết cho số nào lớn hơn 1.', 'Chưa đúng. 6 và 8 cùng chia hết cho 2.', 'Chưa đúng. 10 và 15 cùng chia hết cho 5.']),
+          hint: 'Với mỗi phân số, thử tìm một số lớn hơn 1 chia hết cả tử số và mẫu số.' },
+        { id: 'c56-11', kind: 'choice', title: 'Vận dụng thực tế', src: 'Sáng tạo',
+          prompt: 'Quả cam được chia đều thành 12 múi. Bạn An ăn 9 múi. Phân số tối giản chỉ phần An đã ăn là bao nhiêu?',
+          options: opts(0, ['3/4', '9/12', '9/3'], ['Đúng. 9/12 = 3/4 sau khi chia cả tử và mẫu cho 3.', 'Chưa đúng. 9/12 chưa tối giản, vì 9 và 12 cùng chia hết cho 3.', 'Chưa đúng. 9/3 đã đảo phần và tổng số múi.']),
+          hint: 'Tìm số chia hết cả 9 và 12, rồi chia cả hai số cho số đó.' },
+        { id: 'c56-12', kind: 'rate', title: 'Tự đánh giá và phản tư', src: 'Sáng tạo',
+          statements: ['Em rút gọn được phân số bằng cách chia cả tử và mẫu cho cùng một số.', 'Em nhận ra phân số tối giản.', 'Em cần luyện thêm khi rút gọn đến phân số tối giản.'] }
+      ]
+    },
+    z57: {
+      lesson: 'Bài 57. Quy đồng mẫu số',
+      phases: [
+        { id: 'c57-01', kind: 'goal', title: 'Mục tiêu học tập', src: 'Nhóm biên soạn',
+          items: ['Quy đồng mẫu số hai phân số bằng cách nhân cả tử số và mẫu số với cùng một số.', 'Chọn được mẫu số chung và dùng nó để so sánh hai phân số.'] },
+        { id: 'c57-02', kind: 'scenario', title: 'Tình huống khám phá', src: 'Sáng tạo',
+          prompt: 'Cháu có 1/2 chiếc bánh, bác Giáo sư có 2/3 chiếc bánh cùng loại. Muốn biết ai nhiều hơn, em nên đưa hai phân số về cùng mẫu số nào?',
+          options: opts(0, ['6', '5', '9'], ['Đúng. 2 và 3 đều chia hết cho 6, nên 1/2 = 3/6 và 2/3 = 4/6.', 'Chưa đúng. 5 không chia hết cho 2 và 3, nên không thể quy đồng cả hai phân số về mẫu số 5.', 'Chưa đúng. 9 chia hết cho 3 nhưng không chia hết cho 2, nên không quy đồng được 1/2 về mẫu số 9.']),
+          feedback: 'Mẫu số chung 6 chia hết cho cả 2 và 3. Bước 2 sẽ cho em thấy vì sao.' },
+        { id: 'c57-03', kind: 'predict', title: 'Dự đoán', src: 'Sáng tạo',
+          prompt: 'Muốn đưa 1/2 về mẫu số 6, em phải nhân mẫu số 2 với số nào?',
+          options: opts(0, ['3', '2', '6'], ['Đúng. 2 × 3 = 6, nên nhân cả tử và mẫu của 1/2 với 3 được 3/6.', 'Chưa đúng. 2 × 2 = 4, chưa phải mẫu số 6.', 'Chưa đúng. Nhân mẫu số 2 với 6 được 12, không phải 6.']),
+          feedback: 'Nhân cả tử số và mẫu số với 3 ta được 3/6. Hãy so với dự đoán của em.' },
+        { id: 'c57-04', kind: 'manipulate', title: 'Thao tác với mô hình', src: 'Sáng tạo',
+          prompt: 'Băng giấy chia 6 phần bằng nhau. Tô đúng 3 phần rồi gộp mỗi 2 phần liền nhau để quan sát 1/2.',
+          parts: 6, target: 3 },
+        { id: 'c57-05', kind: 'choice', title: 'Quan sát kết quả', src: 'Nhóm biên soạn',
+          prompt: 'Băng giấy có 6 phần, tô 3 phần thì bằng 1/2 băng. Phân số tương ứng với 3 phần đã tô, mẫu số 6, là bao nhiêu?',
+          options: opts(0, ['3/6', '6/3', '3/2'], ['Đúng. Có 3 phần đã tô trên tổng số 6 phần, nên là 3/6, và 3/6 = 1/2.', 'Chưa đúng. 6/3 đảo tử số và mẫu số.', 'Chưa đúng. 3/2 lớn hơn 1, trong khi băng giấy chỉ có một phần.']),
+          hint: 'Đếm số phần đã tô, rồi đếm tổng số phần của băng giấy.' },
+        { id: 'c57-06', kind: 'choice', title: 'So sánh và phát hiện quy luật', src: 'Nhóm biên soạn',
+          prompt: 'Để quy đồng 2/3 về mẫu số 6, em làm thế nào?',
+          options: opts(0, ['Nhân cả tử số và mẫu số với 2', 'Cộng 2 vào tử số và mẫu số', 'Nhân mẫu số với 2 và giữ nguyên tử số'], ['Đúng. 2 × 2 = 4 và 3 × 2 = 6, nên 2/3 = 4/6.', 'Chưa đúng. Cộng cùng một số làm thay đổi giá trị phân số.', 'Chưa đúng. Chỉ đổi mẫu số làm thay đổi giá trị phân số.']),
+          hint: 'Hãy nhớ: phải nhân cả tử số và mẫu số với cùng một số.' },
+        { id: 'c57-07', kind: 'explain', title: 'Giải thích bằng lời', src: 'Sáng tạo',
+          prompt: 'Vì sao sau khi quy đồng 1/2 và 2/3 về mẫu số 6, ta chỉ cần so sánh tử số 3 và 4? Em hãy giải thích bằng lời.' },
+        { id: 'c57-08', kind: 'choice', title: 'Hình thành kiến thức', src: 'Nhóm biên soạn',
+          prompt: 'Mẫu số chung của hai phân số thường được chọn là số nào?',
+          options: opts(0, ['Số chia hết cho cả hai mẫu số ban đầu', 'Tích của hai mẫu số, luôn luôn bắt buộc', 'Số nhỏ hơn cả hai mẫu số'], ['Đúng. Số đó chia hết cho cả hai mẫu số, như 6 chia hết cho 2 và 3.', 'Chưa đúng. Tích có thể dùng được nhưng không bắt buộc; mẫu số chung nhỏ nhất thường được chọn.', 'Chưa đúng. Mẫu số chung phải lớn hơn hoặc bằng mẫu số của mỗi phân số.']),
+          hint: 'Thử xem số nào chia hết cho cả 2 và 3.' },
+        { id: 'c57-09', kind: 'typein', title: 'Luyện tập có hướng dẫn', src: 'Nhóm biên soạn',
+          prompt: 'Quy đồng 3/5 về mẫu số 10. Viết tử số mới của 3/5.', expect: { n: 6, d: 10 },
+          hint1: 'Mẫu số 5 nhân với số nào thì được 10?', hint2: '3 × 2 = ?' },
+        { id: 'c57-10', kind: 'choice', title: 'Thử thách độc lập', src: 'Sáng tạo',
+          prompt: 'Để quy đồng 3/4 và 5/8, em chọn mẫu số chung là số nào?',
+          options: opts(0, ['8', '6', '12'], ['Đúng. 4 và 8 đều chia hết cho 8, nên 3/4 = 6/8 và 5/8 giữ nguyên.', 'Chưa đúng. 8 chia hết cho 6 không đúng, nên 6 không thể là mẫu số chung của 5/8.', 'Chưa đúng. 12 chia hết cho 4 nhưng không chia hết cho 8, nên không quy đồng được 5/8 về mẫu số 12.']),
+          hint: 'Tìm một số mà cả mẫu số 4 và mẫu số còn lại đều chia hết được.' },
+        { id: 'c57-11', kind: 'choice', title: 'Vận dụng thực tế', src: 'Sáng tạo',
+          prompt: 'Bạn Lan ăn 1/2 chiếc bánh, bạn Nam ăn 3/8 chiếc bánh. Quy đồng 1/2 về mẫu số 8 ta được phân số nào?',
+          options: opts(0, ['4/8', '1/8', '8/4'], ['Đúng. Nhân cả tử và mẫu của 1/2 với 4 được 4/8, lớn hơn 3/8.', 'Chưa đúng. 1/8 chỉ đổi mẫu số, tử số không đổi.', 'Chưa đúng. 8/4 đảo tử số và mẫu số.']),
+          hint: 'Mẫu số 2 nhân với số nào thì được 8?' },
+        { id: 'c57-12', kind: 'rate', title: 'Tự đánh giá và phản tư', src: 'Sáng tạo',
+          statements: ['Em quy đồng được hai phân số bằng cách nhân cả tử và mẫu với cùng một số.', 'Em chọn được mẫu số chung cho hai phân số.', 'Em cần luyện thêm cách so sánh phân số sau khi quy đồng.'] }
+      ]
+    },
+    z58: {
+      lesson: 'Bài 58. So sánh phân số',
+      phases: [
+        { id: 'c58-01', kind: 'goal', title: 'Mục tiêu học tập', src: 'Nhóm biên soạn',
+          items: ['So sánh hai phân số cùng mẫu số bằng cách so sánh tử số.', 'So sánh hai phân số khác mẫu số bằng cách quy đồng mẫu số.'] },
+        { id: 'c58-02', kind: 'scenario', title: 'Tình huống khám phá', src: 'Sáng tạo',
+          prompt: 'Bạn Mai đi được 3/5 quãng đường, bạn Hoa đi được 2/5 quãng đường. Ai đi xa hơn?',
+          options: opts(0, ['Mai', 'Hoa', 'Hai bạn đi bằng nhau'], ['Đúng. Cùng mẫu số 5, tử số 3 lớn hơn 2 nên 3/5 lớn hơn 2/5.', 'Chưa đúng. Tử số 2 bé hơn tử số 3, nên 2/5 bé hơn 3/5.', 'Chưa đúng. Hai phân số có mẫu số giống nhau nhưng tử số khác nhau nên không bằng nhau.']),
+          feedback: 'Khi hai phân số cùng mẫu số, phân số nào có tử số lớn hơn thì lớn hơn. Bước 2 sẽ cho em thấy điều này.' },
+        { id: 'c58-03', kind: 'predict', title: 'Dự đoán', src: 'Sáng tạo',
+          prompt: 'Trong hai phân số 2/3 và 3/4, phân số nào lớn hơn?',
+          options: opts(0, ['3/4', '2/3', 'bằng nhau'], ['Đúng. Quy đồng về 12 ta được 8/12 < 9/12, nên 3/4 lớn hơn.', 'Chưa đúng. So sánh 2 với 3 chưa đúng khi mẫu số khác nhau.', 'Chưa đúng. Hai phân số này có giá trị khác nhau.']),
+          feedback: 'Hãy quy đồng hai phân số về cùng mẫu số để so sánh.' },
+        { id: 'c58-04', kind: 'manipulate', title: 'Thao tác với mô hình', src: 'Sáng tạo',
+          prompt: 'Băng giấy chia 5 phần bằng nhau. Tô đúng 3 phần để biểu diễn 3/5, rồi so với băng 2/5.',
+          parts: 5, target: 3 },
+        { id: 'c58-05', kind: 'choice', title: 'Quan sát kết quả', src: 'Nhóm biên soạn',
+          prompt: 'Trên băng 5 phần, 3 phần được tô và 2 phần thì không. Phân số nào lớn hơn?',
+          options: opts(0, ['3/5', '2/5', 'Không so sánh được'], ['Đúng. 3 phần được tô nhiều hơn 2 phần, nên 3/5 lớn hơn.', 'Chưa đúng. 2/5 là số phần còn lại chưa tô, không phải phần đã tô.', 'Chưa đúng. Cùng mẫu số nên luôn so sánh được tử số.']),
+          hint: 'Đếm số phần được tô trong mỗi băng và so sánh hai số đó.' },
+        { id: 'c58-06', kind: 'choice', title: 'So sánh và phát hiện quy luật', src: 'Nhóm biên soạn',
+          prompt: 'Trong hai phân số 2/5 và 2/3, phân số nào lớn hơn?',
+          options: opts(0, ['2/3', '2/5', 'Bằng nhau'], ['Đúng. Cùng tử số 2 nhưng mẫu số 3 bé hơn mẫu số 5, nên phần một phần ba lớn hơn phần một phần năm.', 'Chưa đúng. Mẫu số 5 lớn hơn 3 nên phần chia ra nhỏ hơn, 2/5 bé hơn 2/3.', 'Chưa đúng. Hai phân số có tử số giống nhau nhưng mẫu số khác nhau nên giá trị khác nhau.']),
+          hint: 'Hãy xem mẫu số nào bé hơn khi tử số đều bằng 2.' },
+        { id: 'c58-07', kind: 'explain', title: 'Giải thích bằng lời', src: 'Sáng tạo',
+          prompt: 'Vì sao khi so sánh 2/3 với 3/4 ta không thể chỉ so sánh tử số 2 và 3? Em hãy giải thích bằng lời.' },
+        { id: 'c58-08', kind: 'choice', title: 'Hình thành kiến thức', src: 'Nhóm biên soạn',
+          prompt: 'Muốn so sánh hai phân số khác mẫu số, bước đầu tiên là gì?',
+          options: opts(0, ['Quy đồng mẫu số của hai phân số', 'Cộng hai tử số với nhau', 'Nhân hai mẫu số với nhau rồi bỏ qua tử số'], ['Đúng. Quy đồng về cùng mẫu số thì mới so sánh trực tiếp được tử số.', 'Chưa đúng. Cộng tử số không cho biết phân số nào lớn hơn.', 'Chưa đúng. Nhân mẫu số làm thay đổi giá trị và bỏ mất tử số.']),
+          hint: 'Hãy nhớ điều kiện để so sánh trực tiếp tử số.' },
+        { id: 'c58-09', kind: 'typein', title: 'Luyện tập có hướng dẫn', src: 'Nhóm biên soạn',
+          prompt: 'Quy đồng 5/6 và 3/4 về mẫu số 12. Viết tử số mới của 5/6.', expect: { n: 10, d: 12 },
+          hint1: 'Mẫu số 6 nhân với số nào thì được 12?', hint2: '5 × 2 = ?' },
+        { id: 'c58-10', kind: 'choice', title: 'Thử thách độc lập', src: 'Sáng tạo',
+          prompt: 'Phân số nào bé hơn 1/2?',
+          options: opts(0, ['2/5', '3/4', '5/8'], ['Đúng. Quy đồng về 10: 2/5 = 4/10 bé hơn 5/10 = 1/2.', 'Chưa đúng. 3/4 lớn hơn 1/2 vì 3/4 = 6/8 và 1/2 = 4/8.', 'Chưa đúng. 5/8 lớn hơn 1/2 vì 5/8 lớn hơn 4/8.']),
+          hint: 'Quy đồng từng phân số với 1/2 về cùng mẫu số để so sánh.' },
+        { id: 'c58-11', kind: 'choice', title: 'Vận dụng thực tế', src: 'Sáng tạo',
+          prompt: 'Hai đoạn dây: 5/12 m và 1/2 m. Đoạn nào dài hơn?',
+          options: opts(0, ['Đoạn 1/2 m', 'Đoạn 5/12 m', 'Hai đoạn bằng nhau'], ['Đúng. 1/2 = 6/12 lớn hơn 5/12, nên đoạn 1/2 m dài hơn.', 'Chưa đúng. 5/12 bé hơn 6/12 nên đoạn này ngắn hơn.', 'Chưa đúng. 1/2 bằng 6/12 chứ không bằng 5/12.']),
+          hint: 'Quy đồng 1/2 về mẫu số 12 để so sánh với 5/12.' },
+        { id: 'c58-12', kind: 'rate', title: 'Tự đánh giá và phản tư', src: 'Sáng tạo',
+          statements: ['Em so sánh được hai phân số cùng mẫu số.', 'Em quy đồng được trước khi so sánh hai phân số khác mẫu số.', 'Em cần luyện thêm khi so sánh phân số với 1/2.'] }
+      ]
+    },
+    z59: {
+      lesson: 'Bài 59. Luyện tập chung',
+      phases: [
+        { id: 'c59-01', kind: 'goal', title: 'Mục tiêu học tập', src: 'Nhóm biên soạn',
+          items: ['Kết hợp rút gọn, quy đồng và so sánh phân số trong một bài.', 'Giải thích được cách làm của mình bằng lời.'] },
+        { id: 'c59-02', kind: 'scenario', title: 'Tình huống tổng hợp', src: 'Sáng tạo',
+          prompt: 'Một lớp có 24 học sinh. Có 6 bạn thích bóng đá. Phân số chỉ số bạn thích bóng đá, rút gọn đến phân số tối giản, là bao nhiêu?',
+          options: opts(0, ['1/4', '6/24', '4/6'], ['Đúng. 6/24 chia cả tử và mẫu cho 6 được 1/4.', 'Chưa đúng. 6/24 chưa tối giản vì 6 và 24 cùng chia hết cho 6.', 'Chưa đúng. 4/6 đảo số bạn thích bóng đá và tổng số bạn của lớp, không đúng.']),
+          feedback: 'Chia cả tử và mẫu cho 6 ta được 1/4. Hãy nhớ lại bước rút gọn trong bài này.' },
+        { id: 'c59-03', kind: 'predict', title: 'Dự đoán', src: 'Sáng tạo',
+          prompt: 'Trong hai phân số 1/3 và 1/4, phân số nào lớn hơn?',
+          options: opts(0, ['1/3', '1/4', 'Bằng nhau'], ['Đúng. Quy đồng về 12: 1/3 = 4/12 lớn hơn 1/4 = 3/12.', 'Chưa đúng. Mẫu số 4 lớn hơn 3 nên phần một phần tư bé hơn.', 'Chưa đúng. Hai phân số có tử số giống nhau nhưng mẫu số khác nên giá trị khác nhau.']),
+          feedback: 'Hãy quy đồng hai phân số về cùng mẫu số để so sánh.' },
+        { id: 'c59-04', kind: 'manipulate', title: 'Thao tác với mô hình', src: 'Sáng tạo',
+          prompt: 'Băng giấy chia 6 phần bằng nhau. Tô đúng 4 phần rồi gộp mỗi 2 phần liền nhau để rút gọn 4/6.',
+          parts: 6, target: 4 },
+        { id: 'c59-05', kind: 'choice', title: 'Quan sát kết quả', src: 'Nhóm biên soạn',
+          prompt: 'Sau khi gộp mỗi 2 phần liền nhau, 4 phần đã tô thành 2 nhóm và 6 phần thành 3 nhóm. Phân số tối giản là bao nhiêu?',
+          options: opts(0, ['2/3', '4/6', '3/2'], ['Đúng. 2 nhóm đã tô trên 3 nhóm, nên 2/3 là phân số tối giản.', 'Chưa đúng. 4/6 là phân số chưa tối giản vì còn gộp được.', 'Chưa đúng. 3/2 lớn hơn 1 trong khi băng chỉ có một phần.']),
+          hint: 'Đếm số nhóm đã tô và tổng số nhóm.' },
+        { id: 'c59-06', kind: 'choice', title: 'So sánh và phát hiện quy luật', src: 'Nhóm biên soạn',
+          prompt: 'Để so sánh 3/4 và 5/8, em làm bước nào trước?',
+          options: opts(0, ['Quy đồng về mẫu số 8', 'Cộng hai tử số', 'Trừ hai mẫu số'], ['Đúng. Quy đồng 3/4 = 6/8, rồi so sánh 6/8 với 5/8.', 'Chưa đúng. Cộng tử số không cho biết phân số nào lớn hơn.', 'Chưa đúng. Trừ mẫu số làm thay đổi giá trị phân số.']),
+          hint: 'Hãy nhớ điều kiện để so sánh trực tiếp tử số.' },
+        { id: 'c59-07', kind: 'explain', title: 'Giải thích bằng lời', src: 'Sáng tạo',
+          prompt: 'Vì sao rút gọn 10/25 và quy đồng 1/3 với 1/4 đều dùng việc nhân hoặc chia cả tử số và mẫu số? Em hãy giải thích bằng lời.' },
+        { id: 'c59-08', kind: 'choice', title: 'Hình thành kiến thức', src: 'Nhóm biên soạn',
+          prompt: 'Khi quy đồng mẫu số, ta thường làm thế nào với mỗi phân số?',
+          options: opts(0, ['Nhân cả tử số và mẫu số với cùng một số', 'Chỉ nhân mẫu số với một số', 'Cộng cùng một số vào tử số và mẫu số'], ['Đúng. Nhân cả tử và mẫu với cùng một số thì giá trị phân số không đổi.', 'Chưa đúng. Chỉ nhân mẫu số làm thay đổi giá trị phân số.', 'Chưa đúng. Cộng cùng một số làm thay đổi giá trị phân số.']),
+          hint: 'Hãy nhớ phân số không đổi khi nhân cả hai số với cùng một số.' },
+        { id: 'c59-09', kind: 'typein', title: 'Luyện tập có hướng dẫn', src: 'Nhóm biên soạn',
+          prompt: 'Rút gọn 14/35 đến phân số tối giản. Viết tử số của phân số tối giản.', expect: { n: 2, d: 5 },
+          hint1: 'Hai số 14 và 35 cùng chia hết cho một số có một chữ số.', hint2: '14 : 7 = ?' },
+        { id: 'c59-10', kind: 'choice', title: 'Thử thách độc lập', src: 'Sáng tạo',
+          prompt: 'Phân số nào là phân số tối giản?',
+          options: opts(0, ['7/10', '6/9', '8/12'], ['Đúng. 7 và 10 không cùng chia hết cho số nào lớn hơn 1.', 'Chưa đúng. 6 và 9 cùng chia hết cho 3.', 'Chưa đúng. 8 và 12 cùng chia hết cho 4.']),
+          hint: 'Với mỗi phân số, thử tìm một số lớn hơn 1 chia hết cả tử số và mẫu số.' },
+        { id: 'c59-11', kind: 'choice', title: 'Vận dụng thực tế', src: 'Sáng tạo',
+          prompt: 'Một hộp có 30 viên bi, trong đó 12 viên màu đỏ. Phân số chỉ số bi đỏ, rút gọn đến tối giản, là bao nhiêu?',
+          options: opts(0, ['2/5', '12/30', '5/2'], ['Đúng. 12/30 chia cả tử và mẫu cho 6 được 2/5.', 'Chưa đúng. 12/30 chưa tối giản vì 12 và 30 cùng chia hết cho 6.', 'Chưa đúng. 5/2 đảo tử số và mẫu số của phân số.']),
+          hint: 'Tìm số chia hết cả 12 và 30.' },
+        { id: 'c59-12', kind: 'rate', title: 'Tự đánh giá và phản tư', src: 'Sáng tạo',
+          statements: ['Em rút gọn, quy đồng và so sánh được phân số trong một bài.', 'Em giải thích được cách làm của mình bằng lời.', 'Em cần luyện thêm một trong ba kỹ năng của chủ đề.'] }
+      ]
     }
   };
 
-  const ZONE_ORDER = ['z53', 'z54', 'z55'];
+  const ZONE_ORDER = ['z53', 'z54', 'z55', 'z56', 'z57', 'z58', 'z59'];
 
   /* ---------- Điều kiện hoàn thành (thuần túy) ---------- */
 
@@ -4183,8 +4548,6 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   }
 })(typeof window !== 'undefined' ? window : globalThis);
 
-</script>
-  <script>
 /*!
  * Math Magic Lab – Học tập thích ứng (Stage 10, mục VI). Hàm thuần túy, không đụng DOM, kiểm thử được bằng Node.
  *
@@ -4521,8 +4884,6 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   }
 })(typeof window !== 'undefined' ? window : globalThis);
 
-</script>
-  <script>
 /*!
  * Math Magic Lab – Trợ lý Bốt Bốp (Stage 10, mục V). Hàm thuần túy, kiểm thử được bằng Node.
  *
@@ -4900,8 +5261,6 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   }
 })(typeof window !== 'undefined' ? window : globalThis);
 
-</script>
-  <script>
 /*!
  * Math Magic Lab – Mô hình dữ liệu cho biểu đồ Góc giáo viên (Stage 10.1). Hàm thuần túy, kiểm thử được bằng Node.
  *
@@ -5023,8 +5382,6 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   }
 })(typeof window !== 'undefined' ? window : globalThis);
 
-</script>
-  <script>
 /*!
  * Math Magic Lab – Kho trò chơi tương tác (Stage 10, mục IV). Lõi thuần túy, kiểm thử được bằng Node.
  *
@@ -5456,8 +5813,6 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   }
 })(typeof window !== 'undefined' ? window : globalThis);
 
-</script>
-  <script>
 /* Xuất và sao lưu dữ liệu: hàm thuần, kiểm thử được bằng Node.
    Không thu thập họ tên học sinh. Dữ liệu chỉ nằm trên thiết bị, trừ khi người dùng tự tải tệp về. */
 (function (global) {
@@ -5875,7 +6230,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   }
 
   /* Stage 11.7 r17: ghi chú của giáo viên theo bài (do giáo viên nhập; không tự sinh). Giới hạn 400 ký tự mỗi bài, chỉ bài Bài 53–55. */
-  const NOTE_LESSONS = ['z53', 'z54', 'z55'];
+  const NOTE_LESSONS = ['z53', 'z54', 'z55', 'z56', 'z57', 'z58', 'z59'];
   function cleanNotes(raw) {
     const out = {};
     if (!isObj(raw)) return out;
@@ -6045,8 +6400,6 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   }
 })(typeof window !== 'undefined' ? window : globalThis);
 
-</script>
-  <script>
 /*!
  * Math Magic Lab – nội dung Chặng 1 (Bài 53, 54, 55).
  * Quy ước: mỗi bước có trường `src`:
@@ -6090,6 +6443,35 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
     { who: 'bongmo', text: 'Hê hê! Ta đã làm mờ những con số rồi. Hãy giải mã từng cánh cổng nếu dám!' },
     { who: 'giaosu', text: 'Hành trình đầu tiên bắt đầu ở Thung lũng Phân số. Đi nào, nhà thám hiểm!' }
   ];
+
+  /* ---------- Lời thoại nhân vật theo từng thời điểm (không chứa nội dung toán mới) ---------- */
+  const SPEECH = {
+    // Lời giới thiệu khi học sinh bước vào vùng lần đầu trong phiên.
+    entry: {
+      z53: { who: 'bop', text: 'Đây là Thung lũng Phân số! Bốp sẽ đi cùng em. Hãy quan sát kỹ từng hình nhé.' },
+      z54: { who: 'giaosu', text: 'Chào mừng đến Đồi Phép Chia. Ở đây, mỗi phép chia là một cách chia đều chiếc bánh. Ta cùng khám phá nào!' },
+      z55: { who: 'mika', text: 'Xưởng Chế Tạo! Cháu sẽ thử biến đổi phân số bằng chiếc máy này. Bác Giáo sư ơi, cháu làm được không?' },
+      z56: { who: 'bop', text: 'Hồ Tối Giản đây! Mặt hồ đầy phân số dài dòng. Bốp sẽ chỉ em cách rút gọn từng cái một.' },
+      z57: { who: 'giaosu', text: 'Đầm Mẫu Chung! Hai phân số khác mẫu số thì khó so sánh. Ta sẽ đưa chúng về cùng mẫu số nhé.' },
+      z58: { who: 'mika', text: 'Núi Cân Bằng! Cháu muốn biết phân số nào lớn hơn. Bác Giáo sư ơi, cân giúp cháu nhé!' },
+      z59: { who: 'bop', text: 'Đỉnh Luyện Tập! Bốp sẽ đếm từng bước em đã học. Cùng luyện tập tổng hợp nào!' }
+    },
+    // Lời khen của Giáo sư khi học sinh hoàn thành vùng.
+    praise: {
+      z53: { who: 'giaosu', text: 'Thật tuyệt! Em đã tự tìm ra cách nhìn phân số bằng mắt mình. Đó là bước khởi đầu vững chắc.' },
+      z54: { who: 'giaosu', text: 'Em đã làm chủ phép chia, và hiểu vì sao mỗi phân số là một phép chia. Ta rất tự hào về em!' },
+      z55: { who: 'giaosu', text: 'Xuất sắc! Em đã biết biến đổi phân số mà vẫn giữ nguyên giá trị. Cả vương quốc đang sáng lên nhờ em.' },
+      z56: { who: 'giaosu', text: 'Hồ đã trong xanh! Em rút gọn phân số đến dạng tối giản rất gọn gàng.' },
+      z57: { who: 'giaosu', text: 'Tuyệt vời! Em đã tìm được mẫu số chung và quy đồng đúng. Đầm lầy đã nhường lối cho em.' },
+      z58: { who: 'giaosu', text: 'Chiếc cân đã cân bằng! Em đã so sánh phân số rất chính xác.' },
+      z59: { who: 'giaosu', text: 'Em đã làm chủ cả ba kỹ năng! Đỉnh núi cuối cùng đã thuộc về em.' }
+    },
+    // Lời chúc mừng ở màn chiến thắng.
+    victory: [
+      { who: 'giaosu', text: 'Em đã đi qua mọi vùng đất đã mở. Trí tuệ và sự kiên nhẫn của em đã giải cứu vương quốc!' },
+      { who: 'bop', text: 'Bíp! Bốp ghi nhận mọi bước em đã đi. Cảm ơn em đã đồng hành. Hẹn gặp lại trong những hành trình mới!' }
+    ]
+  };
 
   /* ---------- Hàm tiện ích tạo câu hỏi ---------- */
 
@@ -6367,7 +6749,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
           reveal: 'Trên mô hình: mỗi bạn được 3/4 cái bánh. Số bánh là tử số, số bạn là mẫu số.'
         },
         explain: ['Vì sao số bánh là tử số và số bạn là mẫu số?', 'Em có thể giải thích bằng cách khác không?'],
-        prompt: 'Chạm tên một bạn để xem phần bánh của bạn ấy.Mỗi bạn được bao nhiêu phần của cái bánh?',
+        prompt: 'Chạm tên một bạn để xem phần bánh của bạn ấy. Mỗi bạn được bao nhiêu phần của cái bánh?',
         render: function (c, interacted) {
           global.MML.ui.divisionModel(c, { cakes: 3, kids: 4 }, interacted);
           global.MML.ui.cakeShare(c, { cakes: 3, kids: 4 }, interacted);
@@ -6848,6 +7230,948 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
     }
   };
 
+  /* ---------- Chặng 1 – Bài 56: Rút gọn phân số (SGK Toán 4 tập hai, trang 59–61) ---------- */
+  const Z4_CHIPS = {
+    t57: { n: 5, d: 7, label: '5/7' },
+    t79: { n: 7, d: 9, label: '7/9' },
+    r69: { n: 6, d: 9, label: '6/9' },
+    r410: { n: 4, d: 10, label: '4/10' }
+  };
+
+  const Z4_DRAG_ZONES = {
+    toi: { label: 'Phân số tối giản' },
+    chua: { label: 'Chưa tối giản' }
+  };
+
+  const Z4 = {
+    id: 'z56',
+    num: 4,
+    lesson: 'Bài 56. Rút gọn phân số',
+    name: 'Hồ Tối Giản',
+    icon: '💧',
+    accent: '#2f9e6e',
+    intro: 'Chia cả tử số và mẫu số cho cùng một số tự nhiên lớn hơn 1 để có phân số bằng phân số đã cho nhưng đơn giản hơn.',
+    objectives: [
+      'Rút gọn phân số bằng cách chia cả tử số và mẫu số cho cùng một số.',
+      'Nhận biết phân số tối giản: tử số và mẫu số không cùng chia hết cho số tự nhiên nào lớn hơn 1.',
+      'Rút gọn một phân số đến phân số tối giản.'
+    ],
+    keyIdea: 'Muốn rút gọn phân số, chia cả tử số và mẫu số cho cùng một số tự nhiên lớn hơn 1. Phải rút gọn đến khi phân số là phân số tối giản.',
+    steps: [
+      {
+        id: 'z56-s1', kind: 'story', src: 'Sáng tạo', title: 'Tình huống khởi động',
+        lines: [
+          { who: 'mika', text: 'Lớp cháu có 35 bạn, trong đó 20 bạn là nữ. Số bạn nữ bằng 20/35 số học sinh cả lớp.' },
+          { who: 'giaosu', text: 'Có thể viết gọn phân số này hơn không? Hãy tìm một phân số bằng 20/35 nhưng có tử số và mẫu số bé hơn nhé!' }
+        ]
+      },
+      {
+        id: 'z56-s2', kind: 'explore', src: 'SGK', title: 'Khám phá: rút gọn 20/35',
+        goal: 'Chia cả tử số và mẫu số cho cùng một số để tìm phân số đơn giản hơn nhưng bằng 20/35.',
+        predict: {
+          q: 'Hai số 20 và 35 cùng chia hết cho số tự nhiên nào lớn hơn 1?',
+          options: ['5', '3', '4'],
+          reveal: '20 và 35 đều chia hết cho 5: 20 : 5 = 4 và 35 : 5 = 7, nên 20/35 = 4/7.'
+        },
+        explain: ['Vì sao chia cả tử số và mẫu số cho 5 thì phân số không đổi?', 'Vì sao không chia được cho 3 khi rút gọn 20/35?'],
+        prompt: 'Thử nhập phân số mới trong phòng thí nghiệm bên dưới: tìm phân số bằng 20/35 nhưng có tử số và mẫu số nhỏ hơn.',
+        render: function (c, interacted) {
+          global.MML.ui.fractionLab(c, { start: { n: 20, d: 35 } }, interacted);
+        }
+      },
+      {
+        id: 'z56-s3', kind: 'explore', src: 'SGK', title: 'Khám phá: rút gọn 6/8',
+        goal: 'Quan sát các bước chia để đến phân số tối giản.',
+        predict: {
+          q: 'Rút gọn 6/8, em đoán ta được phân số nào?',
+          options: ['3/4', '6/4', '2/8'],
+          reveal: 'Chia cả tử số và mẫu số của 6/8 cho 2: 6 : 2 = 3 và 8 : 2 = 4, nên 6/8 = 3/4.'
+        },
+        explain: ['Vì sao 3/4 đã là phân số tối giản?', 'Vì sao không rút gọn được tiếp 3/4?'],
+        prompt: 'Bấm các nút chia để rút gọn 6/8. Dừng lại khi không chia được nữa.',
+        render: function (c, interacted) {
+          global.MML.ui.fractionMachine(c, { start: { n: 6, d: 8 } }, interacted);
+        }
+      },
+      {
+        id: 'z56-s4', kind: 'rule', src: 'SGK', title: 'Hình thành kiến thức',
+        points: [
+          'Muốn rút gọn phân số, ta chia cả tử số và mẫu số cho cùng một số tự nhiên lớn hơn 1. Phân số mới bằng phân số đã cho.',
+          'Phân số tối giản là phân số mà tử số và mẫu số không cùng chia hết cho số tự nhiên nào lớn hơn 1.',
+          'Khi rút gọn phân số, ta phải rút gọn đến phân số tối giản.'
+        ],
+        examples: [
+          { left: '20/35 = (20 : 5)/(35 : 5) =', n: 4, d: 7 },
+          { left: '12/18 = (12 : 6)/(18 : 6) =', n: 2, d: 3 }
+        ]
+      },
+      {
+        id: 'z56-s5', kind: 'drag', src: 'Sáng tạo', title: 'Bàn tay khéo léo: phân loại phân số tối giản',
+        goal: 'Xếp mỗi phân số vào nhóm đúng: đã tối giản hay chưa.',
+        instruction: 'Kéo từng phân số vào nhóm đúng. Hãy kiểm tra xem tử số và mẫu số có cùng chia hết cho số nào lớn hơn 1 không.',
+        visual: null,
+        chips: [
+          { key: 't57', label: '5/7', required: true },
+          { key: 't79', label: '7/9', required: true },
+          { key: 'r69', label: '6/9', required: true },
+          { key: 'r410', label: '4/10', required: true }
+        ],
+        zones: [
+          { key: 'toi', label: 'Phân số tối giản', accepts: ['t57', 't79'], success: 'Đúng! 5 và 7 không cùng chia hết cho số nào lớn hơn 1. 7 và 9 cũng vậy.', target: { n: 1, d: 1 } },
+          { key: 'chua', label: 'Chưa tối giản', accepts: ['r69', 'r410'], success: 'Đúng! 6/9 = 2/3 và 4/10 = 2/5, nên hai phân số này chưa tối giản.', target: { n: 1, d: 1 } }
+        ],
+        successText: 'Hoàn thành! Em đã phân loại đúng các phân số.',
+        diagnose: function (chip, zone) {
+          const c = Z4_CHIPS[chip];
+          const z = Z4_DRAG_ZONES[zone];
+          const s = global.MML.math.simplest(c.n, c.d);
+          return c.label + ' rút gọn được ' + s.n + '/' + s.d + ' nên ' + (s.n === c.n && s.d === c.d ? 'đã là phân số tối giản' : 'chưa tối giản') + '. Em thử xếp lại nhé! (Nhóm đang chọn: ' + z.label + ')';
+        }
+      },
+      {
+        id: 'z56-s6', kind: 'typein', src: 'SGK', mode: 'Luyện tập', title: 'Luyện tập: rút gọn đến phân số tối giản',
+        items: [
+          { id: 'z56-t1', prompt: 'Rút gọn 8/12 đến phân số tối giản. Viết mẫu số của phân số tối giản.', expect: { n: 2, d: 3 }, hint1: 'Chia cả tử số và mẫu số cho cùng một số lớn hơn 1, ví dụ 4.', hint2: '12 : 4 = ?', why: '8/12 = 2/3.' },
+          { id: 'z56-t2', prompt: 'Rút gọn 15/25 đến phân số tối giản. Viết tử số của phân số tối giản.', expect: { n: 3, d: 5 }, hint1: 'Hai số 15 và 25 cùng chia hết cho 5.', hint2: '15 : 5 = ?', why: '15/25 = 3/5.' },
+          { id: 'z56-t3', prompt: 'Rút gọn 14/21 đến phân số tối giản. Viết phân số tối giản đó.', expect: { n: 2, d: 3 }, hint1: 'Hai số 14 và 21 cùng chia hết cho 7.', hint2: '14 : 7 = ?', why: '14/21 = 2/3.' },
+          { id: 'z56-t4', prompt: 'Rút gọn 18/24 đến phân số tối giản. Viết tử số của phân số tối giản.', expect: { n: 3, d: 4 }, hint1: 'Hai số 18 và 24 cùng chia hết cho 6.', hint2: '18 : 6 = ?', why: '18/24 = 3/4.' }
+        ]
+      },
+      {
+        id: 'z56-s7', kind: 'quiz', src: 'Sáng tạo', mode: 'Thử thách', title: 'Thử thách: chọn phân số tối giản',
+        questions: [
+          {
+            id: 'z56-q1', prompt: 'Rút gọn 6/8 đến phân số tối giản, ta được phân số nào?',
+            target: { n: 3, d: 4 },
+            options: [
+              fracOpt(3, 4),
+              fracOpt(6, 4, 'Em đã đổi mẫu số thành 4 nhưng giá trị phân số lớn hơn 1. Phân số rút gọn phải nhỏ hơn hoặc bằng phân số ban đầu.', 'non-equivalent'),
+              fracOpt(2, 8, 'Em chỉ chia tử số cho 3 mà mẫu số không đổi. Tử số và mẫu số phải được chia cùng một số.', 'one-sided-scale'),
+              fracOpt(3, 8, 'Em chỉ chia tử số cho 2 mà mẫu số không đổi. Hai số phải được chia cùng một số.', 'one-sided-scale')
+            ],
+            why: '6/8 = 3/4. Chia cả tử và mẫu cho 2, và 3/4 không rút gọn được nữa.',
+            hints: {
+              l1: 'Hãy chia cả tử số và mẫu số cho cùng một số lớn hơn 1.',
+              l2: '6 và 8 cùng chia hết cho 2.',
+              visual: null,
+              l3: ['Tử số: 6 : 2 = 3.', 'Mẫu số: 8 : 2 = 4.', 'Vậy 6/8 = 3/4.']
+            }
+          },
+          {
+            id: 'z56-q2', prompt: 'Rút gọn 10/15 đến phân số tối giản, ta được phân số nào?',
+            target: { n: 2, d: 3 },
+            options: [
+              fracOpt(2, 3),
+              fracOpt(5, 3, 'Em chia mẫu số 15 cho 5 nhưng tử số 10 lại chia cho 2. Hai số phải được chia cùng một số.', 'non-equivalent'),
+              fracOpt(2, 5, 'Em chia tử số 10 cho 5 nhưng mẫu số 15 lại chia cho 3. Hai số phải được chia cùng một số.', 'divide-one-part'),
+              fracOpt(10, 3, 'Em đã đảo tử số và mẫu số của phân số bằng cách lật lên.', 'swap-num-den')
+            ],
+            why: '10/15 = 2/3. Chia cả tử và mẫu cho 5.',
+            hints: {
+              l1: 'Tìm một số chia hết cả 10 và 15.',
+              l2: '10 và 15 cùng chia hết cho 5.',
+              visual: null,
+              l3: ['10 : 5 = 2.', '15 : 5 = 3.', 'Vậy 10/15 = 2/3.']
+            }
+          },
+          {
+            id: 'z56-q3', prompt: 'Phân số 16/20 rút gọn đến phân số tối giản là:',
+            target: { n: 4, d: 5 },
+            options: [
+              fracOpt(4, 5),
+              fracOpt(8, 20, 'Em chỉ chia tử số 16 cho 2, mẫu số 20 vẫn giữ nguyên. Hai số phải được chia cùng một số.', 'one-sided-scale'),
+              fracOpt(4, 20, 'Em chia mẫu số 20 cho 5 nhưng tử số 16 lại chia cho 4. Hai số phải được chia cùng một số.', 'non-equivalent'),
+              fracOpt(5, 4, 'Em đã đảo tử số và mẫu số.', 'swap-num-den')
+            ],
+            why: '16/20 = 4/5. Chia cả tử và mẫu cho 4.',
+            hints: {
+              l1: 'Hãy chia cả tử số và mẫu số cho cùng một số.',
+              l2: '16 : 4 = ? và 20 : 4 = ?',
+              visual: null,
+              l3: ['16 : 4 = 4.', '20 : 4 = 5.', 'Vậy 16/20 = 4/5.']
+            }
+          }
+        ]
+      },
+      {
+        id: 'z56-s8', kind: 'quiz', src: 'Sáng tạo', mode: 'Vận dụng', title: 'Vận dụng: rút gọn trong đời sống',
+        questions: [
+          {
+            id: 'z56-q4', prompt: 'Lớp 4A có 24 bạn, trong đó 8 bạn thích vẽ. Phân số chỉ số bạn thích vẽ, rút gọn đến phân số tối giản, là:',
+            target: { n: 1, d: 3 },
+            options: [
+              fracOpt(1, 3),
+              fracOpt(8, 3, 'Em đã đảo tử số và mẫu số. Tử số phải là số bạn thích vẽ, mẫu số là cả lớp.', 'swap-num-den'),
+              fracOpt(1, 24, 'Em chỉ chia tử số 8 cho 8 mà mẫu số 24 vẫn giữ nguyên. Hai số phải được chia cùng một số.', 'one-sided-scale'),
+              fracOpt(1, 4, 'Em chia 24 cho 6 nhưng lại chia 8 cho 2. Hai số phải được chia cùng một số.', 'non-equivalent')
+            ],
+            why: '8/24 = 1/3. Chia cả tử và mẫu cho 8.',
+            hints: {
+              l1: 'Cả lớp có 24 bạn nên mẫu số là 24. Hãy rút gọn 8/24.',
+              l2: 'Hai số 8 và 24 cùng chia hết cho 8.',
+              visual: null,
+              l3: ['8 : 8 = 1.', '24 : 8 = 3.', 'Vậy 8/24 = 1/3.']
+            }
+          },
+          {
+            id: 'z56-q5', prompt: 'Quả cam được chia đều thành 12 múi. Bạn An ăn 9 múi. Phân số chỉ phần đã ăn, rút gọn đến phân số tối giản, là:',
+            target: { n: 3, d: 4 },
+            options: [
+              fracOpt(3, 4),
+              fracOpt(12, 9, 'Em đã đảo tử số và mẫu số. Phân số 12/9 lớn hơn 1, không thể là phần An đã ăn.', 'swap-num-den'),
+              fracOpt(9, 3, 'Em đã đảo tử số và mẫu số.', 'swap-num-den'),
+              fracOpt(3, 12, 'Em chỉ chia tử số 9 cho 3, mẫu số 12 vẫn giữ nguyên. Hai số phải được chia cùng một số.', 'one-sided-scale')
+            ],
+            why: '9/12 = 3/4. Chia cả tử và mẫu cho 3.',
+            hints: {
+              l1: 'Hãy tìm số chia hết cả 9 và 12.',
+              l2: '9 và 12 cùng chia hết cho 3.',
+              visual: null,
+              l3: ['9 : 3 = 3.', '12 : 3 = 4.', 'Vậy 9/12 = 3/4.']
+            }
+          }
+        ]
+      },
+      {
+        id: 'z56-s9', kind: 'reflect', src: 'Sáng tạo', title: 'Tự đánh giá',
+        prompts: [
+          'Em có nói được vì sao 20/35 bằng 4/7 không?',
+          'Em có biết khi nào một phân số là phân số tối giản không?',
+          'Em có rút gọn được một phân số đến phân số tối giản mà không bỏ sót bước nào không?'
+        ]
+      }
+    ],
+    badge: { id: 'lam-trong', name: 'Người làm trong hồ', icon: '🌿', desc: 'Hoàn thành Hồ Tối Giản.' },
+    teacher: {
+      expectedErrors: [
+        'Chia tử số nhưng không chia mẫu số (viết 2/9 cho 6/9).',
+        'Dừng lại ở phân số chưa tối giản (viết 6/8 = 3/4 nhưng tiếp tục chia không đúng).',
+        'Chia cả tử số và mẫu số cho hai số khác nhau (viết 2/5 cho 10/15).'
+      ],
+      organize: [
+        'Khởi động: cho học sinh tự tìm số chia chung của hai số 20 và 35.',
+        'Khám phá: học sinh tự rút gọn trước khi nghe quy tắc.',
+        'Kết luận: để học sinh tự nêu điều kiện phân số tối giản rồi mới đọc phần ghi nhớ.'
+      ],
+      questions: [
+        'Vì sao phải chia cả tử số và mẫu số cho cùng một số?',
+        'Làm sao để biết một phân số đã tối giản chưa?',
+        'Vì sao 6/9 chưa tối giản nhưng 5/7 thì đã tối giản?'
+      ],
+      support: [
+        'Dùng hình tròn chia sẵn: học sinh gộp các phần để thấy 6/8 và 3/4 có cùng diện tích.',
+        'Gợi ý từng bước: hỏi "hai số này cùng chia hết cho số nào?" rồi mới chia.'
+      ],
+      extension: [
+        'Yêu cầu học sinh tìm ba cách rút gọn 24/36 và cho biết cách nào nhanh nhất.',
+        'Học sinh tự tạo một phân số có thể rút gọn đến 2/5 rồi đố bạn trong lớp.'
+      ]
+    }
+  };
+
+  /* ---------- Chặng 1 – Bài 57: Quy đồng mẫu số (SGK Toán 4 tập hai, trang 62–63) ---------- */
+  const Z5_CHIPS = {
+    a12: { n: 1, d: 2, label: '1/2' },
+    a23: { n: 2, d: 3, label: '2/3' },
+    a34: { n: 3, d: 4, label: '3/4' },
+    a58: { n: 5, d: 8, label: '5/8' }
+  };
+
+  const Z5_DRAG_ZONES = {
+    mc6: { label: 'Mẫu số chung là 6' },
+    mc8: { label: 'Mẫu số chung là 8' }
+  };
+
+  const Z5 = {
+    id: 'z57',
+    num: 5,
+    lesson: 'Bài 57. Quy đồng mẫu số',
+    name: 'Đầm Mẫu Chung',
+    icon: '🌾',
+    accent: '#8a5cc2',
+    intro: 'Quy đồng mẫu số là đưa hai hay nhiều phân số về cùng một mẫu số, bằng cách nhân cả tử số và mẫu số của mỗi phân số với cùng một số thích hợp.',
+    objectives: [
+      'Nhận biết khi nào hai phân số có mẫu số khác nhau cần quy đồng.',
+      'Quy đồng mẫu số hai phân số bằng cách nhân cả tử số và mẫu số với cùng một số.',
+      'Dùng mẫu số chung để so sánh hai phân số.'
+    ],
+    keyIdea: 'Muốn quy đồng mẫu số, nhân cả tử số và mẫu số của mỗi phân số với cùng một số để mẫu số bằng mẫu số chung. Giá trị mỗi phân số không đổi.',
+    steps: [
+      {
+        id: 'z57-s1', kind: 'story', src: 'Sáng tạo', title: 'Tình huống khởi động',
+        lines: [
+          { who: 'mika', text: 'Cháu có 1/2 chiếc bánh, còn bác Giáo sư có 2/3 chiếc bánh cùng loại. Hai phân số có mẫu số khác nhau, cháu không biết phần nào lớn hơn!' },
+          { who: 'giaosu', text: 'Hãy đưa hai phân số về cùng mẫu số. Khi đó ta chỉ cần so sánh tử số. Ta bắt đầu với 1/2 nhé!' }
+        ]
+      },
+      {
+        id: 'z57-s2', kind: 'explore', src: 'SGK', title: 'Khám phá: đưa 1/2 về mẫu số 6',
+        goal: 'Tìm phân số bằng 1/2 nhưng có mẫu số là 6.',
+        predict: {
+          q: 'Muốn mẫu số 2 thành 6, em phải nhân mẫu số 2 với số nào?',
+          options: ['3', '2', '6'],
+          reveal: '2 × 3 = 6. Nhân cả tử số và mẫu số của 1/2 với 3 ta được 3/6, và 3/6 vẫn bằng 1/2.'
+        },
+        explain: ['Vì sao nhân cả tử số và mẫu số với 3 thì giá trị phân số không đổi?', 'Vì sao không thể chỉ nhân mẫu số với 3?'],
+        prompt: 'Trong phòng thí nghiệm bên dưới, hãy nhân cả tử số và mẫu số của 1/2 với 3, rồi nhân với 2 để kiểm tra lại.',
+        render: function (c, interacted) {
+          global.MML.ui.fractionLab(c, { start: { n: 1, d: 2 } }, interacted);
+        }
+      },
+      {
+        id: 'z57-s3', kind: 'explore', src: 'SGK', title: 'Khám phá: đưa 2/3 về mẫu số 6',
+        goal: 'Tìm phân số bằng 2/3 nhưng có mẫu số là 6.',
+        predict: {
+          q: 'Muốn mẫu số 3 thành 6, em phải nhân mẫu số 3 với số nào?',
+          options: ['2', '3', '6'],
+          reveal: '3 × 2 = 6. Nhân cả tử số và mẫu số của 2/3 với 2 ta được 4/6, và 4/6 bằng 2/3.'
+        },
+        explain: ['Vì sao 4/6 và 2/3 có cùng giá trị?', 'Vì sao hai phân số 3/6 và 4/6 đã có cùng mẫu số?'],
+        prompt: 'Thử đưa 2/3 về mẫu số 6 trong phòng thí nghiệm. Nhân cả tử và mẫu với cùng một số, rồi thử thêm một lần nữa.',
+        render: function (c, interacted) {
+          global.MML.ui.fractionLab(c, { start: { n: 2, d: 3 } }, interacted);
+        }
+      },
+      {
+        id: 'z57-s4', kind: 'rule', src: 'SGK', title: 'Hình thành kiến thức',
+        points: [
+          'Quy đồng mẫu số hai phân số: nhân cả tử số và mẫu số của mỗi phân số với cùng một số để chúng có cùng mẫu số. Giá trị phân số không đổi.',
+          'Mẫu số chung thường chọn là một số chia hết cho cả hai mẫu số ban đầu, ví dụ 6 chia hết cho 2 và 3.',
+          'Khi đã quy đồng, hai phân số có cùng mẫu số nên ta chỉ cần so sánh tử số.'
+        ],
+        examples: [
+          { left: '1/2 và 2/3 quy đồng về mẫu số 6: 1/2 =', n: 3, d: 6 },
+          { left: '1/2 và 2/3 quy đồng về mẫu số 6: 2/3 =', n: 4, d: 6 }
+        ]
+      },
+      {
+        id: 'z57-s5', kind: 'drag', src: 'Sáng tạo', title: 'Bàn tay khéo léo: chọn mẫu số chung',
+        goal: 'Xếp mỗi phân số vào ô có mẫu số chung đúng cho cặp phân số đó.',
+        instruction: 'Kéo từng phân số vào ô đúng. Hãy xem mẫu số của phân số có chia hết cho mẫu số chung không.',
+        visual: null,
+        chips: [
+          { key: 'a12', label: '1/2', required: true },
+          { key: 'a23', label: '2/3', required: true },
+          { key: 'a34', label: '3/4', required: true },
+          { key: 'a58', label: '5/8', required: true }
+        ],
+        zones: [
+          { key: 'mc6', label: 'Mẫu số chung là 6', accepts: ['a12', 'a23'], success: 'Đúng! 2 và 3 đều chia hết được cho 6 nên 1/2 và 2/3 quy đồng về mẫu số 6.', target: { n: 1, d: 1 } },
+          { key: 'mc8', label: 'Mẫu số chung là 8', accepts: ['a34', 'a58'], success: 'Đúng! 4 và 8 đều chia hết cho 8 nên 3/4 và 5/8 quy đồng về mẫu số 8.', target: { n: 1, d: 1 } }
+        ],
+        successText: 'Hoàn thành! Em đã chọn đúng mẫu số chung cho từng cặp phân số.',
+        diagnose: function (chip, zone) {
+          const c = Z5_CHIPS[chip];
+          const z = Z5_DRAG_ZONES[zone];
+          const mc = zone === 'mc6' ? 6 : 8;
+          return c.label + ' có mẫu số ' + c.d + ' ' + (mc % c.d === 0 ? 'chia hết cho' : 'không chia hết cho') + ' ' + mc + ' ' + (mc % c.d === 0 ? 'nên có thể quy đồng về mẫu số ' + mc + '.' : 'nên không thể quy đồng về mẫu số ' + mc + '.') + ' Em thử xếp lại nhé! (Ô đang chọn: ' + z.label + ')';
+        }
+      },
+      {
+        id: 'z57-s6', kind: 'typein', src: 'SGK', mode: 'Luyện tập', title: 'Luyện tập: quy đồng mẫu số',
+        items: [
+          { id: 'z57-t1', prompt: 'Quy đồng 1/2 và 1/3 về mẫu số chung 6. Viết tử số mới của 1/2.', expect: { n: 3, d: 6 }, hint1: 'Mẫu số 2 nhân với số nào thì được 6?', hint2: '1 × 3 = ?', why: '1/2 = 3/6.' },
+          { id: 'z57-t2', prompt: 'Quy đồng 1/3 về mẫu số 6. Viết tử số mới của 1/3.', expect: { n: 2, d: 6 }, hint1: 'Mẫu số 3 nhân với 2 được 6.', hint2: '1 × 2 = ?', why: '1/3 = 2/6.' },
+          { id: 'z57-t3', prompt: 'Quy đồng 3/4 và 1/2 về mẫu số chung 4. Viết tử số mới của 1/2.', expect: { n: 2, d: 4 }, hint1: 'Mẫu số 2 nhân với số nào thì được 4?', hint2: '1 × 2 = ?', why: '1/2 = 2/4.' },
+          { id: 'z57-t4', prompt: 'Quy đồng 2/5 và 1/10 về mẫu số chung 10. Viết tử số mới của 2/5.', expect: { n: 4, d: 10 }, hint1: 'Mẫu số 5 nhân với 2 được 10.', hint2: '2 × 2 = ?', why: '2/5 = 4/10.' }
+        ]
+      },
+      {
+        id: 'z57-s7', kind: 'quiz', src: 'Sáng tạo', mode: 'Thử thách', title: 'Thử thách: chọn phân số đã quy đồng',
+        questions: [
+          {
+            id: 'z57-q1', prompt: 'Quy đồng 1/2 về mẫu số 4, ta được phân số nào?',
+            target: { n: 2, d: 4 },
+            options: [
+              fracOpt(2, 4),
+              fracOpt(1, 4, 'Em chỉ đổi mẫu số thành 4 mà tử số vẫn là 1. Phải nhân cả tử và mẫu với cùng một số.', 'one-sided-scale'),
+              fracOpt(3, 4, 'Em đã cộng thêm 2 vào tử số. Khi quy đồng, ta phải nhân cả tử và mẫu với cùng một số.', 'non-equivalent'),
+              fracOpt(4, 2, 'Em đã đảo tử số và mẫu số của phân số.', 'swap-num-den')
+            ],
+            why: '1/2 = 2/4. Nhân cả tử và mẫu với 2.',
+            hints: {
+              l1: 'Mẫu số 2 nhân với số nào thì được 4?',
+              l2: '2 × 2 = 4.',
+              visual: null,
+              l3: ['Nhân mẫu số 2 với 2 được 4.', 'Nhân tử số 1 với 2 được 2.', 'Vậy 1/2 = 2/4.']
+            }
+          },
+          {
+            id: 'z57-q2', prompt: 'Quy đồng 2/3 về mẫu số 6, ta được phân số nào?',
+            target: { n: 4, d: 6 },
+            options: [
+              fracOpt(4, 6),
+              fracOpt(2, 6, 'Em chỉ đổi mẫu số thành 6 mà tử số vẫn là 2. Phải nhân cả tử và mẫu với cùng một số.', 'one-sided-scale'),
+              fracOpt(3, 6, 'Em đã đổi thành 3/6, giá trị là 1/2, không còn bằng 2/3. Hãy nhân cả tử và mẫu với 2.', 'non-equivalent'),
+              fracOpt(6, 4, 'Em đã đảo tử số và mẫu số của phân số.', 'swap-num-den')
+            ],
+            why: '2/3 = 4/6. Nhân cả tử và mẫu với 2.',
+            hints: {
+              l1: 'Mẫu số 3 nhân với số nào thì được 6?',
+              l2: '3 × 2 = 6.',
+              visual: null,
+              l3: ['Nhân mẫu số 3 với 2 được 6.', 'Nhân tử số 2 với 2 được 4.', 'Vậy 2/3 = 4/6.']
+            }
+          },
+          {
+            id: 'z57-q3', prompt: 'Quy đồng 3/4 về mẫu số 12, ta được phân số nào? (Biết 5/12 đã có mẫu số 12.)',
+            target: { n: 9, d: 12 },
+            options: [
+              fracOpt(9, 12),
+              fracOpt(3, 12, 'Em chỉ đổi mẫu số thành 12 mà tử số vẫn là 3. Phải nhân cả tử và mẫu với cùng một số.', 'one-sided-scale'),
+              fracOpt(12, 9, 'Em đã đảo tử số và mẫu số của phân số.', 'swap-num-den'),
+              fracOpt(7, 12, 'Em đã cộng 4 vào tử số. Khi quy đồng, ta không cộng vào tử số mà nhân cả tử và mẫu với cùng một số.', 'non-equivalent')
+            ],
+            why: '3/4 = 9/12. Nhân cả tử và mẫu với 3.',
+            hints: {
+              l1: 'Mẫu số 4 nhân với số nào thì được 12?',
+              l2: '4 × 3 = 12.',
+              visual: null,
+              l3: ['Nhân mẫu số 4 với 3 được 12.', 'Nhân tử số 3 với 3 được 9.', 'Vậy 3/4 = 9/12.']
+            }
+          }
+        ]
+      },
+      {
+        id: 'z57-s8', kind: 'quiz', src: 'Sáng tạo', mode: 'Vận dụng', title: 'Vận dụng: so sánh bằng mẫu số chung',
+        questions: [
+          {
+            id: 'z57-q4', prompt: 'Bạn Lan ăn 1/2 chiếc bánh. Để so sánh với 3/8 chiếc bánh, phân số 1/2 quy đồng về mẫu số 8 là:',
+            target: { n: 4, d: 8 },
+            options: [
+              fracOpt(4, 8),
+              fracOpt(1, 8, 'Em đã đổi mẫu số thành 8 nhưng tử số vẫn là 1. Phải nhân cả tử và mẫu với cùng một số.', 'one-sided-scale'),
+              fracOpt(8, 4, 'Em đã đảo tử số và mẫu số của phân số.', 'swap-num-den'),
+              fracOpt(2, 8, 'Em đã nhân mẫu số với 4 nhưng tử số lại nhân với 2. Hai số phải được nhân cùng một số.', 'non-equivalent')
+            ],
+            why: '1/2 = 4/8, vì 8 : 2 = 4 nên nhân cả tử và mẫu với 4. Khi đó 4/8 lớn hơn 3/8.',
+            hints: {
+              l1: 'Mẫu số 2 nhân với số nào thì được 8?',
+              l2: '2 × 4 = 8.',
+              visual: null,
+              l3: ['Nhân mẫu số 2 với 4 được 8.', 'Nhân tử số 1 với 4 được 4.', 'Vậy 1/2 = 4/8.']
+            }
+          },
+          {
+            id: 'z57-q5', prompt: 'Một đoạn dây dài 5/6 m và đoạn dây kia dài 1/3 m. Quy đồng 1/3 m về mẫu số 6, ta được:',
+            target: { n: 2, d: 6 },
+            options: [
+              fracOpt(2, 6),
+              fracOpt(1, 6, 'Em chỉ đổi mẫu số thành 6 mà tử số vẫn là 1. Phải nhân cả tử và mẫu với cùng một số.', 'one-sided-scale'),
+              fracOpt(3, 6, 'Em đã cộng 2 vào tử số. Khi quy đồng, ta nhân cả tử và mẫu với cùng một số.', 'non-equivalent'),
+              fracOpt(6, 3, 'Em đã đảo tử số và mẫu số của phân số.', 'swap-num-den')
+            ],
+            why: '1/3 = 2/6. Nhân cả tử và mẫu với 2, rồi so sánh với 5/6.',
+            hints: {
+              l1: 'Mẫu số 4 nhân với số nào thì được 12?',
+              l2: '4 × 3 = 12.',
+              visual: null,
+              l3: ['Nhân mẫu số 4 với 3 được 12.', 'Nhân tử số 3 với 3 được 9.', 'Vậy 3/4 = 9/12.']
+            }
+          }
+        ]
+      },
+      {
+        id: 'z57-s9', kind: 'reflect', src: 'Sáng tạo', title: 'Tự đánh giá',
+        prompts: [
+          'Em có nói được vì sao phải nhân cả tử số và mẫu số với cùng một số khi quy đồng không?',
+          'Em có chọn được mẫu số chung cho hai phân số không?',
+          'Em có dùng mẫu số chung để so sánh hai phân số được không?'
+        ]
+      }
+    ],
+    badge: { id: 'quy-dong', name: 'Người quy đồng', icon: '⚖️', desc: 'Hoàn thành Đầm Mẫu Chung.' },
+    teacher: {
+      expectedErrors: [
+        'Chỉ nhân mẫu số mà không nhân tử số (viết 1/2 = 1/4).',
+        'Cộng cùng một số vào tử số và mẫu số thay vì nhân (viết 2/3 = 4/6 bằng cách cộng 2).',
+        'Nhân tử số và mẫu số với hai số khác nhau (viết 1/2 = 2/6).'
+      ],
+      organize: [
+        'Khởi động: hỏi học sinh vì sao khó so sánh 1/2 với 2/3 khi mẫu số khác nhau.',
+        'Khám phá: để học sinh tự thử nhân với các số khác nhau trước khi nghe quy tắc.',
+        'Kết luận: để học sinh tự nêu cách chọn mẫu số chung rồi mới đọc phần ghi nhớ.'
+      ],
+      questions: [
+        'Vì sao nhân cả tử số và mẫu số với cùng một số thì giá trị phân số không đổi?',
+        'Làm sao chọn được mẫu số chung cho 1/2 và 2/3?',
+        'Vì sao sau khi quy đồng ta chỉ cần so sánh tử số?'
+      ],
+      support: [
+        'Dùng băng giấy chia 6 phần: gấp đôi băng để thấy 1/2 bằng 3/6.',
+        'Gợi ý từng bước: hỏi "mẫu số này nhân với số nào thì được mẫu số chung?" rồi mới nhân.'
+      ],
+      extension: [
+        'Yêu cầu học sinh quy đồng 3/4 và 5/6, tìm mẫu số chung nhỏ nhất và giải thích cách làm.',
+        'Học sinh tự tạo một cặp phân số có mẫu số khác nhau rồi đố bạn quy đồng.'
+      ]
+    }
+  };
+
+  /* ---------- Chặng 1 – Bài 58: So sánh phân số (SGK Toán 4 tập hai, trang 64–67) ---------- */
+  const Z6_CHIPS = {
+    b34: { n: 3, d: 4, label: '3/4' },
+    b25: { n: 2, d: 5, label: '2/5' },
+    b58: { n: 5, d: 8, label: '5/8' },
+    b310: { n: 3, d: 10, label: '3/10' }
+  };
+
+  const Z6_DRAG_ZONES = {
+    big: { label: 'Lớn hơn 1/2' },
+    small: { label: 'Bé hơn 1/2' }
+  };
+
+  const Z6 = {
+    id: 'z58',
+    num: 6,
+    lesson: 'Bài 58. So sánh phân số',
+    name: 'Núi Cân Bằng',
+    icon: '🏔️',
+    accent: '#1f8a8a',
+    intro: 'So sánh hai phân số: nếu cùng mẫu số thì phân số có tử số lớn hơn sẽ lớn hơn; nếu khác mẫu số thì quy đồng mẫu số rồi so sánh.',
+    objectives: [
+      'So sánh hai phân số có cùng mẫu số bằng cách so sánh tử số.',
+      'So sánh hai phân số khác mẫu số bằng cách quy đồng mẫu số.',
+      'Dùng so sánh phân số với 1/2 để phân loại phân số.'
+    ],
+    keyIdea: 'Cùng mẫu số thì so tử số. Khác mẫu số thì quy đồng mẫu số rồi so tử số.',
+    steps: [
+      {
+        id: 'z58-s1', kind: 'story', src: 'Sáng tạo', title: 'Tình huống khởi động',
+        lines: [
+          { who: 'mika', text: 'Cháu có 3/5 quãng đường đã đi, bạn cháu có 2/5 quãng đường. Ai đi xa hơn nhỉ?' },
+          { who: 'giaosu', text: 'Hai phân số cùng mẫu số, nên ta chỉ cần so sánh tử số. Hãy dự đoán trước rồi kiểm tra bằng băng phân số nhé!' }
+        ]
+      },
+      {
+        id: 'z58-s2', kind: 'explore', src: 'SGK', title: 'Khám phá: so sánh 3/5 và 2/5',
+        goal: 'Dùng băng phân số để so sánh hai phân số có cùng mẫu số.',
+        predict: {
+          q: 'Trong hai phân số 3/5 và 2/5, phân số nào lớn hơn?',
+          options: ['3/5', '2/5', 'bằng nhau'],
+          reveal: 'Cùng mẫu số 5, tử số 3 lớn hơn tử số 2 nên 3/5 lớn hơn 2/5.'
+        },
+        explain: ['Vì sao chỉ cần so sánh tử số khi hai phân số cùng mẫu số?', 'Vì sao 3/5 lớn hơn 2/5 nhưng vẫn nhỏ hơn 1?'],
+        prompt: 'Băng của em chia 5 phần bằng nhau. Hãy tô để thấy 3/5 và so với 2/5.',
+        render: function (c, interacted) {
+          global.MML.ui.bars(c, { ref: { n: 2, d: 5 }, startParts: 5 }, interacted);
+        }
+      },
+      {
+        id: 'z58-s3', kind: 'explore', src: 'SGK', title: 'Khám phá: so sánh 2/3 và 3/4',
+        goal: 'Quan sát vì sao cần quy đồng mẫu số khi hai mẫu số khác nhau.',
+        predict: {
+          q: 'Trong hai phân số 2/3 và 3/4, phân số nào lớn hơn?',
+          options: ['3/4', '2/3', 'bằng nhau'],
+          reveal: 'Quy đồng về mẫu số 12: 2/3 = 8/12 và 3/4 = 9/12. Vì 8 < 9 nên 2/3 bé hơn 3/4.'
+        },
+        explain: ['Vì sao không thể so sánh trực tiếp tử số 2 và 3?', 'Vì sao quy đồng về mẫu số 12 giữ nguyên giá trị hai phân số?'],
+        prompt: 'Dùng băng của bạn Việt để so sánh 2/3 với 3/4 sau khi đưa về cùng mẫu số.',
+        render: function (c, interacted) {
+          global.MML.ui.bars(c, { ref: { n: 3, d: 4 }, startParts: 3 }, interacted);
+        }
+      },
+      {
+        id: 'z58-s4', kind: 'rule', src: 'SGK', title: 'Hình thành kiến thức',
+        points: [
+          'Hai phân số có cùng mẫu số: phân số nào có tử số lớn hơn thì lớn hơn.',
+          'Hai phân số có cùng tử số: phân số nào có mẫu số bé hơn thì lớn hơn.',
+          'Hai phân số khác mẫu số: quy đồng mẫu số rồi so sánh tử số.'
+        ],
+        examples: [
+          { left: '3/5 và 2/5: 3/5 lớn hơn 2/5 vì 3 lớn hơn 2', n: 3, d: 5 },
+          { left: '2/3 và 3/4: quy đồng ta được 8/12 và 9/12, nên 2/3 bé hơn 3/4', n: 8, d: 12 }
+        ]
+      },
+      {
+        id: 'z58-s5', kind: 'drag', src: 'Sáng tạo', title: 'Bàn tay khéo léo: phân loại so với 1/2',
+        goal: 'Xếp mỗi phân số vào nhóm đúng: lớn hơn 1/2 hay bé hơn 1/2.',
+        instruction: 'Kéo từng phân số vào nhóm đúng. Hãy quy đồng với 1/2 để so sánh.',
+        visual: null,
+        chips: [
+          { key: 'b34', label: '3/4', required: true },
+          { key: 'b25', label: '2/5', required: true },
+          { key: 'b58', label: '5/8', required: true },
+          { key: 'b310', label: '3/10', required: true }
+        ],
+        zones: [
+          { key: 'big', label: 'Lớn hơn 1/2', accepts: ['b34', 'b58'], success: 'Đúng! 3/4 = 6/8 và 5/8 đều lớn hơn 4/8, tức là lớn hơn 1/2.', target: { n: 1, d: 1 } },
+          { key: 'small', label: 'Bé hơn 1/2', accepts: ['b25', 'b310'], success: 'Đúng! 2/5 = 4/10 và 3/10 đều bé hơn 5/10, tức là bé hơn 1/2.', target: { n: 1, d: 1 } }
+        ],
+        successText: 'Hoàn thành! Em đã phân loại đúng các phân số so với 1/2.',
+        diagnose: function (chip, zone) {
+          const c = Z6_CHIPS[chip];
+          const z = Z6_DRAG_ZONES[zone];
+          const bigger = c.n * 2 > c.d;
+          return c.label + ' ' + (bigger ? 'lớn hơn' : 'bé hơn') + ' 1/2 nên không thuộc nhóm "' + z.label + '". Em thử xếp lại nhé!';
+        }
+      },
+      {
+        id: 'z58-s6', kind: 'typein', src: 'SGK', mode: 'Luyện tập', title: 'Luyện tập: so sánh và quy đồng',
+        items: [
+          { id: 'z58-t1', prompt: 'So sánh 3/5 và 4/5. Viết tử số của phân số lớn hơn.', expect: { n: 4, d: 5 }, hint1: 'Hai phân số cùng mẫu số 5, hãy so sánh tử số 3 và 4.', hint2: 'Tử số lớn hơn là 4.', why: '4/5 lớn hơn 3/5.' },
+          { id: 'z58-t2', prompt: 'Quy đồng 3/4 và 5/8 về mẫu số 8. Viết tử số mới của 3/4.', expect: { n: 6, d: 8 }, hint1: 'Mẫu số 4 nhân với số nào thì được 8?', hint2: '3 × 2 = ?', why: '3/4 = 6/8.' },
+          { id: 'z58-t3', prompt: 'Quy đồng 2/3 và 5/6 về mẫu số 6. Viết tử số mới của 2/3.', expect: { n: 4, d: 6 }, hint1: 'Mẫu số 3 nhân với 2 được 6.', hint2: '2 × 2 = ?', why: '2/3 = 4/6, nhỏ hơn 5/6.' },
+          { id: 'z58-t4', prompt: 'Quy đồng 1/2 và 3/10 về mẫu số 10. Viết tử số mới của 1/2.', expect: { n: 5, d: 10 }, hint1: 'Mẫu số 2 nhân với 5 được 10.', hint2: '1 × 5 = ?', why: '1/2 = 5/10, lớn hơn 3/10.' }
+        ]
+      },
+      {
+        id: 'z58-s7', kind: 'quiz', src: 'Sáng tạo', mode: 'Thử thách', title: 'Thử thách: chọn phân số lớn hơn',
+        questions: [
+          {
+            id: 'z58-q1', prompt: 'Trong các phân số 1/2, 2/5 và 3/10, phân số nào lớn nhất?',
+            target: { n: 1, d: 2 },
+            options: [
+              fracOpt(1, 2),
+              fracOpt(2, 5, 'Em đã quy đồng sai. 2/5 = 4/10, còn 1/2 = 5/10, nên 2/5 bé hơn 1/2.', 'non-equivalent'),
+              fracOpt(3, 10, 'Em chỉ nhìn mẫu số 10 lớn nhất. Phải quy đồng rồi so sánh tử số.', 'non-equivalent'),
+              fracOpt(1, 3, 'Em chỉ so tử số bằng 1. Hai phân số phải được quy đồng về cùng mẫu số trước khi so sánh.', 'non-equivalent')
+            ],
+            why: '1/2 = 5/10, 2/5 = 4/10, 3/10. Vậy 1/2 lớn nhất.',
+            hints: {
+              l1: 'Hãy quy đồng ba phân số về cùng mẫu số 10.',
+              l2: '1/2 = ?/10 và 2/5 = ?/10.',
+              visual: null,
+              l3: ['1/2 = 5/10.', '2/5 = 4/10.', 'Vậy 1/2 lớn nhất.']
+            }
+          },
+          {
+            id: 'z58-q2', prompt: 'Quy đồng 2/3 về mẫu số 12, ta được phân số nào?',
+            target: { n: 8, d: 12 },
+            options: [
+              fracOpt(8, 12),
+              fracOpt(2, 12, 'Em chỉ đổi mẫu số thành 12 mà tử số vẫn là 2. Phải nhân cả tử và mẫu với cùng một số.', 'one-sided-scale'),
+              fracOpt(12, 8, 'Em đã đảo tử số và mẫu số của phân số.', 'swap-num-den'),
+              fracOpt(6, 12, 'Em đã đổi thành 6/12, giá trị là 1/2, không còn bằng 2/3. Hãy nhân cả tử và mẫu với 4.', 'non-equivalent')
+            ],
+            why: '2/3 = 8/12, vì nhân cả tử và mẫu với 4. Khi đó 8/12 bé hơn 9/12 = 3/4.',
+            hints: {
+              l1: 'Mẫu số 3 nhân với số nào thì được 12?',
+              l2: '3 × 4 = 12.',
+              visual: null,
+              l3: ['Nhân mẫu số 3 với 4 được 12.', 'Nhân tử số 2 với 4 được 8.', 'Vậy 2/3 = 8/12.']
+            }
+          },
+          {
+            id: 'z58-q3', prompt: 'Trong hai phân số 4/7 và 5/9, phân số nào lớn hơn?',
+            target: { n: 4, d: 7 },
+            options: [
+              fracOpt(4, 7),
+              fracOpt(5, 9, 'Em chưa quy đồng. 4/7 = 36/63 và 5/9 = 35/63, nên 5/9 bé hơn 4/7.', 'non-equivalent'),
+              fracOpt(4, 9, 'Em đã đổi mẫu số thành 9 nhưng giá trị phân số thay đổi. Phân số đúng là 4/7.', 'non-equivalent'),
+              fracOpt(7, 4, 'Em đã đảo tử số và mẫu số của phân số.', 'swap-num-den')
+            ],
+            why: 'Quy đồng về 63: 4/7 = 36/63 và 5/9 = 35/63. Vậy 4/7 lớn hơn.',
+            hints: {
+              l1: 'Quy đồng hai phân số về mẫu số 63 (7 × 9).',
+              l2: '4 × 9 = ? và 5 × 7 = ?',
+              visual: null,
+              l3: ['4/7 = 36/63.', '5/9 = 35/63.', 'Vậy 4/7 lớn hơn.']
+            }
+          }
+        ]
+      },
+      {
+        id: 'z58-s8', kind: 'quiz', src: 'Sáng tạo', mode: 'Vận dụng', title: 'Vận dụng: so sánh trong đời sống',
+        questions: [
+          {
+            id: 'z58-q4', prompt: 'Bạn An đọc 1/4 quyển sách mỗi ngày. Để so với 3/8 quyển sách, phân số 1/4 quy đồng về mẫu số 8 là:',
+            target: { n: 2, d: 8 },
+            options: [
+              fracOpt(2, 8),
+              fracOpt(1, 8, 'Em đã đổi mẫu số thành 8 nhưng tử số vẫn là 1. Phải nhân cả tử và mẫu với cùng một số.', 'one-sided-scale'),
+              fracOpt(4, 8, 'Em đã nhân tử số với 4 nhưng mẫu số chỉ nhân với 2. Hai số phải được nhân cùng một số.', 'non-equivalent'),
+              fracOpt(8, 2, 'Em đã đảo tử số và mẫu số của phân số.', 'swap-num-den')
+            ],
+            why: '1/4 = 2/8. Khi đó 2/8 bé hơn 3/8, nên An đọc ít hơn trong một ngày.',
+            hints: {
+              l1: 'Mẫu số 4 nhân với số nào thì được 8?',
+              l2: '4 × 2 = 8.',
+              visual: null,
+              l3: ['Nhân mẫu số 4 với 2 được 8.', 'Nhân tử số 1 với 2 được 2.', 'Vậy 1/4 = 2/8.']
+            }
+          },
+          {
+            id: 'z58-q5', prompt: 'Hai đoạn dây: 5/12 m và 1/2 m. Quy đồng 1/2 m về mẫu số 12, ta được:',
+            target: { n: 6, d: 12 },
+            options: [
+              fracOpt(6, 12),
+              fracOpt(5, 12, 'Đây là đoạn dây 5/12 m, bé hơn 1/2 m. Hãy quy đồng 1/2 để so sánh.', 'non-equivalent'),
+              fracOpt(7, 12, 'Em đã cộng 1 vào tử số. Khi quy đồng, ta nhân cả tử và mẫu với cùng một số.', 'non-equivalent'),
+              fracOpt(12, 6, 'Em đã đảo tử số và mẫu số của phân số.', 'swap-num-den')
+            ],
+            why: '1/2 = 6/12 > 5/12, nên đoạn dây 1/2 m dài hơn.',
+            hints: {
+              l1: 'Mẫu số 2 nhân với số nào thì được 12?',
+              l2: '2 × 6 = 12.',
+              visual: null,
+              l3: ['Nhân mẫu số 2 với 6 được 12.', 'Nhân tử số 1 với 6 được 6.', 'Vậy 1/2 = 6/12.']
+            }
+          }
+        ]
+      },
+      {
+        id: 'z58-s9', kind: 'reflect', src: 'Sáng tạo', title: 'Tự đánh giá',
+        prompts: [
+          'Em có nói được cách so sánh hai phân số cùng mẫu số không?',
+          'Em có biết khi nào cần quy đồng trước khi so sánh không?',
+          'Em có giải thích được vì sao 2/3 bé hơn 3/4 không?'
+        ]
+      }
+    ],
+    badge: { id: 'can-bang', name: 'Người cân bằng', icon: '⚖️', desc: 'Hoàn thành Núi Cân Bằng.' },
+    teacher: {
+      expectedErrors: [
+        'So sánh tử số khi mẫu số khác nhau (viết 2/3 lớn hơn 3/4 vì 2 nhỏ hơn 3 nên sai hướng).',
+        'Cho rằng mẫu số lớn hơn thì phân số lớn hơn (viết 1/3 lớn hơn 1/2 vì 3 lớn hơn 2).',
+        'Quy đồng sai bằng cách chỉ nhân một trong hai số (viết 2/3 = 2/6).'
+      ],
+      organize: [
+        'Khởi động: hỏi học sinh vì sao 3/5 lớn hơn 2/5 mà không cần vẽ.',
+        'Khám phá: để học sinh tự dùng băng phân số trước khi nghe quy tắc.',
+        'Kết luận: để học sinh tự nêu cách so sánh khi mẫu số khác nhau rồi mới đọc phần ghi nhớ.'
+      ],
+      questions: [
+        'Vì sao hai phân số cùng mẫu số thì chỉ cần so sánh tử số?',
+        'Vì sao 1/3 bé hơn 1/2 dù mẫu số 3 bé hơn 2?',
+        'Khi nào em cần quy đồng trước khi so sánh?'
+      ],
+      support: [
+        'Dùng băng giấy chia sẵn: đặt hai băng cạnh nhau để so sánh trực quan.',
+        'Gợi ý từng bước: hỏi "hai mẫu số này có giống nhau không?" rồi mới quy đồng.'
+      ],
+      extension: [
+        'Yêu cầu học sinh sắp xếp 1/2, 2/3, 3/4 từ bé đến lớn và giải thích cách làm.',
+        'Học sinh tự tạo hai phân số có cùng tử số rồi so sánh mẫu số.'
+      ]
+    }
+  };
+
+  /* ---------- Chặng 1 – Bài 59: Luyện tập chung (SGK Toán 4 tập hai, trang 69–70) ---------- */
+  const Z7_CHIPS = {
+    c49: { n: 4, d: 9, label: '4/9' },
+    c69: { n: 6, d: 9, label: '6/9' },
+    c710: { n: 7, d: 10, label: '7/10' },
+    c812: { n: 8, d: 12, label: '8/12' }
+  };
+
+  const Z7_DRAG_ZONES = {
+    toi: { label: 'Phân số tối giản' },
+    chua: { label: 'Chưa tối giản' }
+  };
+
+  const Z7 = {
+    id: 'z59',
+    num: 7,
+    lesson: 'Bài 59. Luyện tập chung',
+    name: 'Đỉnh Luyện Tập',
+    icon: '🏁',
+    accent: '#be123c',
+    intro: 'Bài này gom lại các kỹ năng của Chủ đề 10: rút gọn, quy đồng và so sánh phân số.',
+    objectives: [
+      'Rút gọn phân số đến phân số tối giản.',
+      'Quy đồng mẫu số hai phân số.',
+      'So sánh hai phân số và vận dụng vào tình huống thực tế.'
+    ],
+    keyIdea: 'Rút gọn: chia cả tử và mẫu cho cùng một số. Quy đồng: nhân cả tử và mẫu với cùng một số. So sánh: cùng mẫu số thì so tử số, khác mẫu số thì quy đồng trước.',
+    steps: [
+      {
+        id: 'z59-s1', kind: 'story', src: 'Sáng tạo', title: 'Tình huống khởi động',
+        lines: [
+          { who: 'mika', text: 'Cháu đã học rút gọn, quy đồng và so sánh phân số. Nhưng khi gặp bài tập tổng hợp, cháu hay lúng túng.' },
+          { who: 'giaosu', text: 'Hãy nhớ lại mọi kỹ năng đã học. Mỗi bước em làm đúng là một bước gần đỉnh núi hơn đó!' }
+        ]
+      },
+      {
+        id: 'z59-s2', kind: 'explore', src: 'SGK', title: 'Khám phá: rút gọn 12/30 bằng máy',
+        goal: 'Tổng hợp rút gọn: chia cả tử và mẫu cho cùng một số cho đến khi phân số tối giản.',
+        predict: {
+          q: 'Rút gọn 12/30, em đoán ta được phân số tối giản nào?',
+          options: ['2/5', '6/15', '5/2'],
+          reveal: '12 và 30 cùng chia hết cho 6: 12 : 6 = 2 và 30 : 6 = 5, nên 12/30 = 2/5. Hai số 2 và 5 không còn số chia chung lớn hơn 1.'
+        },
+        explain: ['Vì sao chia 12/30 cho 2 rồi cho 3 cũng đến 2/5?', 'Vì sao 6/15 chưa phải phân số tối giản?'],
+        prompt: 'Bấm các nút chia để rút gọn 12/30. Dừng lại khi không chia được nữa.',
+        render: function (c, interacted) {
+          global.MML.ui.fractionMachine(c, { start: { n: 12, d: 30 } }, interacted);
+        }
+      },
+      {
+        id: 'z59-s3', kind: 'rule', src: 'SGK', title: 'Tổng kết các kỹ năng',
+        points: [
+          'Rút gọn phân số: chia cả tử số và mẫu số cho cùng một số lớn hơn 1, đến khi phân số tối giản.',
+          'Quy đồng mẫu số: nhân cả tử số và mẫu số của mỗi phân số với cùng một số để có mẫu số chung.',
+          'So sánh phân số: cùng mẫu số thì so tử số; khác mẫu số thì quy đồng trước rồi so tử số.'
+        ],
+        examples: [
+          { left: '10/25 rút gọn được: 10/25 =', n: 2, d: 5 },
+          { left: '1/3 và 1/4 quy đồng về 12: 1/3 =', n: 4, d: 12 }
+        ]
+      },
+      {
+        id: 'z59-s4', kind: 'drag', src: 'Sáng tạo', title: 'Bàn tay khéo léo: phân loại phân số',
+        goal: 'Xếp mỗi phân số vào đúng nhóm: đã tối giản hay chưa.',
+        instruction: 'Kéo từng phân số vào nhóm đúng. Hãy xem tử số và mẫu số có cùng chia hết cho số nào lớn hơn 1 không.',
+        visual: null,
+        chips: [
+          { key: 'c49', label: '4/9', required: true },
+          { key: 'c69', label: '6/9', required: true },
+          { key: 'c710', label: '7/10', required: true },
+          { key: 'c812', label: '8/12', required: true }
+        ],
+        zones: [
+          { key: 'toi', label: 'Phân số tối giản', accepts: ['c49', 'c710'], success: 'Đúng! 4 và 9, 7 và 10 không cùng chia hết cho số nào lớn hơn 1.', target: { n: 1, d: 1 } },
+          { key: 'chua', label: 'Chưa tối giản', accepts: ['c69', 'c812'], success: 'Đúng! 6/9 = 2/3 và 8/12 = 2/3, nên hai phân số này chưa tối giản.', target: { n: 1, d: 1 } }
+        ],
+        successText: 'Hoàn thành! Em đã phân loại đúng các phân số.',
+        diagnose: function (chip, zone) {
+          const c = Z7_CHIPS[chip];
+          const z = Z7_DRAG_ZONES[zone];
+          const s = global.MML.math.simplest(c.n, c.d);
+          return c.label + ' rút gọn được ' + s.n + '/' + s.d + ' nên ' + (s.n === c.n && s.d === c.d ? 'đã là phân số tối giản' : 'chưa tối giản') + '. Em thử xếp lại nhé! (Nhóm đang chọn: ' + z.label + ')';
+        }
+      },
+      {
+        id: 'z59-s5', kind: 'typein', src: 'SGK', mode: 'Luyện tập', title: 'Luyện tập tổng hợp',
+        items: [
+          { id: 'z59-t1', prompt: 'Rút gọn 10/25 đến phân số tối giản. Viết tử số của phân số tối giản.', expect: { n: 2, d: 5 }, hint1: 'Hai số 10 và 25 cùng chia hết cho 5.', hint2: '10 : 5 = ?', why: '10/25 = 2/5.' },
+          { id: 'z59-t2', prompt: 'Quy đồng 1/3 và 1/4 về mẫu số chung 12. Viết tử số mới của 1/3.', expect: { n: 4, d: 12 }, hint1: 'Mẫu số 3 nhân với số nào thì được 12?', hint2: '1 × 4 = ?', why: '1/3 = 4/12.' },
+          { id: 'z59-t3', prompt: 'Quy đồng 5/8 và 2/3 về mẫu số chung 24. Viết tử số mới của 2/3.', expect: { n: 16, d: 24 }, hint1: 'Mẫu số 3 nhân với 8 được 24.', hint2: '2 × 8 = ?', why: '2/3 = 16/24, lớn hơn 15/24 = 5/8.' },
+          { id: 'z59-t4', prompt: 'Rút gọn 15/18 đến phân số tối giản. Viết tử số của phân số tối giản.', expect: { n: 5, d: 6 }, hint1: 'Hai số 15 và 18 cùng chia hết cho 3.', hint2: '15 : 3 = ?', why: '15/18 = 5/6.' }
+        ]
+      },
+      {
+        id: 'z59-s6', kind: 'quiz', src: 'Sáng tạo', mode: 'Thử thách', title: 'Thử thách: kết hợp các kỹ năng',
+        questions: [
+          {
+            id: 'z59-q1', prompt: 'Rút gọn 12/16 đến phân số tối giản, ta được phân số nào?',
+            target: { n: 3, d: 4 },
+            options: [
+              fracOpt(3, 4),
+              fracOpt(12, 8, 'Em đã chia mẫu số 16 cho 2 nhưng tử số 12 lại không chia. Hai số phải được chia cùng một số.', 'non-equivalent'),
+              fracOpt(4, 16, 'Em chỉ chia tử số 12 cho 3, mẫu số 16 vẫn giữ nguyên. Hai số phải được chia cùng một số.', 'one-sided-scale'),
+              fracOpt(6, 16, 'Em chỉ chia tử số 12 cho 2, mẫu số 16 vẫn giữ nguyên. Hai số phải được chia cùng một số.', 'one-sided-scale')
+            ],
+            why: '12/16 = 3/4. Chia cả tử và mẫu cho 4.',
+            hints: {
+              l1: 'Hãy tìm một số chia hết cả 12 và 16.',
+              l2: '12 : 4 = ? và 16 : 4 = ?',
+              visual: null,
+              l3: ['12 : 4 = 3.', '16 : 4 = 4.', 'Vậy 12/16 = 3/4.']
+            }
+          },
+          {
+            id: 'z59-q2', prompt: 'Quy đồng 2/5 về mẫu số 15, ta được phân số nào?',
+            target: { n: 6, d: 15 },
+            options: [
+              fracOpt(6, 15),
+              fracOpt(2, 15, 'Em chỉ đổi mẫu số thành 15 mà tử số vẫn là 2. Phải nhân cả tử và mẫu với cùng một số.', 'one-sided-scale'),
+              fracOpt(15, 6, 'Em đã đảo tử số và mẫu số của phân số.', 'swap-num-den'),
+              fracOpt(7, 15, 'Em đã cộng 1 vào tử số. Khi quy đồng, ta nhân cả tử và mẫu với cùng một số.', 'non-equivalent')
+            ],
+            why: '2/5 = 6/15, vì nhân cả tử và mẫu với 3.',
+            hints: {
+              l1: 'Mẫu số 5 nhân với số nào thì được 15?',
+              l2: '5 × 3 = 15.',
+              visual: null,
+              l3: ['Nhân mẫu số 5 với 3 được 15.', 'Nhân tử số 2 với 3 được 6.', 'Vậy 2/5 = 6/15.']
+            }
+          },
+          {
+            id: 'z59-q3', prompt: 'Rút gọn 18/27 đến phân số tối giản, ta được phân số nào?',
+            target: { n: 2, d: 3 },
+            options: [
+              fracOpt(2, 3),
+              fracOpt(9, 27, 'Em chỉ chia tử số 18 cho 2, mẫu số 27 vẫn giữ nguyên. Hai số phải được chia cùng một số.', 'one-sided-scale'),
+              fracOpt(18, 9, 'Em đã đảo tử số và mẫu số của phân số.', 'swap-num-den'),
+              fracOpt(1, 9, 'Em chia 18 cho 2 và 27 cho 3. Hai số phải được chia cùng một số.', 'non-equivalent')
+            ],
+            why: '18/27 = 2/3. Chia cả tử và mẫu cho 9.',
+            hints: {
+              l1: 'Hãy tìm một số chia hết cả 18 và 27.',
+              l2: '18 : 9 = ? và 27 : 9 = ?',
+              visual: null,
+              l3: ['18 : 9 = 2.', '27 : 9 = 3.', 'Vậy 18/27 = 2/3.']
+            }
+          }
+        ]
+      },
+      {
+        id: 'z59-s7', kind: 'quiz', src: 'Sáng tạo', mode: 'Vận dụng', title: 'Vận dụng: phân số trong đời sống',
+        questions: [
+          {
+            id: 'z59-q4', prompt: 'Một hộp có 30 viên bi, trong đó 12 viên màu đỏ. Phân số chỉ số viên bi đỏ, rút gọn đến phân số tối giản, là:',
+            target: { n: 2, d: 5 },
+            options: [
+              fracOpt(2, 5),
+              fracOpt(5, 2, 'Em đã đảo tử số và mẫu số. Tử số phải là số bi đỏ, mẫu số là tổng số bi.', 'swap-num-den'),
+              fracOpt(2, 30, 'Em chỉ chia tử số 12 cho 6, mẫu số 30 vẫn giữ nguyên. Hai số phải được chia cùng một số.', 'one-sided-scale'),
+              fracOpt(3, 5, 'Em đã chia nhầm. 3/5 không bằng 12/30 vì 3/5 = 18/30.', 'non-equivalent')
+            ],
+            why: '12/30 = 2/5. Chia cả tử và mẫu cho 6.',
+            hints: {
+              l1: 'Hãy tìm một số chia hết cả 12 và 30.',
+              l2: '12 : 6 = ? và 30 : 6 = ?',
+              visual: null,
+              l3: ['12 : 6 = 2.', '30 : 6 = 5.', 'Vậy 12/30 = 2/5.']
+            }
+          },
+          {
+            id: 'z59-q5', prompt: 'Quy đồng 5/6 về mẫu số 12 để so sánh với 3/4, ta được phân số nào?',
+            target: { n: 10, d: 12 },
+            options: [
+              fracOpt(10, 12),
+              fracOpt(5, 12, 'Em chỉ đổi mẫu số thành 12 mà tử số vẫn là 5. Phải nhân cả tử và mẫu với cùng một số.', 'one-sided-scale'),
+              fracOpt(12, 10, 'Em đã đảo tử số và mẫu số của phân số.', 'swap-num-den'),
+              fracOpt(15, 12, 'Em đã nhân tử số với 3 nhưng mẫu số nhân với 2. Hai số phải được nhân cùng một số.', 'non-equivalent')
+            ],
+            why: '5/6 = 10/12, vì nhân cả tử và mẫu với 2. Khi đó 10/12 lớn hơn 9/12 = 3/4.',
+            hints: {
+              l1: 'Mẫu số 6 nhân với số nào thì được 12?',
+              l2: '6 × 2 = 12.',
+              visual: null,
+              l3: ['Nhân mẫu số 6 với 2 được 12.', 'Nhân tử số 5 với 2 được 10.', 'Vậy 5/6 = 10/12.']
+            }
+          }
+        ]
+      },
+      {
+        id: 'z59-s8', kind: 'reflect', src: 'Sáng tạo', title: 'Tự đánh giá cả chủ đề',
+        prompts: [
+          'Em có rút gọn được phân số đến phân số tối giản không?',
+          'Em có quy đồng được hai phân số khác mẫu số không?',
+          'Em có so sánh được hai phân số và giải thích được cách làm không?'
+        ]
+      }
+    ],
+    badge: { id: 'bac-thay', name: 'Bậc thầy phân số', icon: '🏆', desc: 'Hoàn thành Đỉnh Luyện Tập.' },
+    teacher: {
+      expectedErrors: [
+        'Chia tử số nhưng không chia mẫu số khi rút gọn (viết 2/9 cho 6/9).',
+        'Quên quy đồng trước khi so sánh (viết 2/5 lớn hơn 1/3 vì 2 lớn hơn 1).',
+        'Đổi tử số hoặc mẫu số nhưng không đổi cả hai (viết 2/12 cho 2/3).'
+      ],
+      organize: [
+        'Khởi động: để học sinh tự nêu lại ba kỹ năng của chủ đề trước khi đọc tổng kết.',
+        'Luyện tập: cho học sinh làm theo nhóm, mỗi nhóm một kỹ năng, rồi đổi chéo.',
+        'Kết luận: để học sinh tự đánh giá kỹ năng nào còn yếu rồi mới xem lại phần ghi nhớ.'
+      ],
+      questions: [
+        'Khi nào em rút gọn phân số, khi nào em quy đồng mẫu số?',
+        'Vì sao cần quy đồng trước khi so sánh hai phân số khác mẫu số?',
+        'Làm sao kiểm tra một phân số đã tối giản chưa?'
+      ],
+      support: [
+        'Lập bảng tóm tắt ba kỹ năng để học sinh tra cứu khi làm bài.',
+        'Gợi ý từng bước: hỏi "hai mẫu số này có giống nhau không?" trước khi so sánh.'
+      ],
+      extension: [
+        'Yêu cầu học sinh sắp xếp 3/4, 5/6, 7/12 từ bé đến lớn và giải thích cách làm.',
+        'Học sinh tự tạo một bài toán rút gọn rồi quy đồng để đố bạn trong lớp.'
+      ]
+    }
+  };
+
   const Z3_DRAG_ZONES = {
     g23: { label: '2/3' },
     g12: { label: '1/2' }
@@ -6997,6 +8321,26 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
       prep: ['Bánh giấy hoặc hình tròn chia sẵn để chia cho 4 bạn.', 'Thẻ ghi các phép chia (3 : 4, 4 : 3, …).', 'Phiếu luyện tập Bài 54 từ Kho phiếu.'],
       observe: ['Nêu được số bánh là tử số, số bạn là mẫu số.', 'Giải thích được vì sao 3 : 4 viết thành 3/4.', 'Nhận ra 4 : 3 không cho cùng kết quả với 3 : 4.']
     },
+    z56: {
+      duration: 'Đề xuất: 40–45 phút cho một tiết.',
+      prep: ['Hình tròn chia sẵn để gộp và so sánh diện tích.', 'Thẻ phân số 20/35, 6/8, 12/18 để rút gọn.', 'Phiếu luyện tập Bài 56 từ Kho phiếu.'],
+      observe: ['Nêu được số chia chung của tử số và mẫu số.', 'Nhận ra phân số tối giản khi không còn số chia chung lớn hơn 1.', 'Rút gọn đúng đến phân số tối giản.']
+    },
+    z59: {
+      duration: 'Đề xuất: 45–50 phút cho một tiết.',
+      prep: ['Thẻ tổng hợp ba kỹ năng: rút gọn, quy đồng, so sánh.', 'Băng giấy để kiểm tra kết quả khi cần.', 'Phiếu luyện tập Bài 59 từ Kho phiếu.'],
+      observe: ['Rút gọn đúng đến phân số tối giản.', 'Quy đồng đúng hai phân số khác mẫu số.', 'Giải thích được cách so sánh hai phân số.']
+    },
+    z58: {
+      duration: 'Đề xuất: 40–45 phút cho một tiết.',
+      prep: ['Băng giấy chia 5 phần và 4 phần bằng nhau để so sánh.', 'Thẻ phân số 3/5, 2/5, 3/4, 2/3, 5/8, 3/10 để phân loại.', 'Phiếu luyện tập Bài 58 từ Kho phiếu.'],
+      observe: ['Nêu được: cùng mẫu số thì so tử số.', 'Quy đồng đúng hai phân số khác mẫu số trước khi so sánh.', 'Phân loại đúng phân số so với 1/2.']
+    },
+    z57: {
+      duration: 'Đề xuất: 40–45 phút cho một tiết.',
+      prep: ['Băng giấy chia 6 phần bằng nhau để so sánh 1/2 và 2/3.', 'Thẻ phân số 1/2, 2/3, 3/4, 5/8 để chọn mẫu số chung.', 'Phiếu luyện tập Bài 57 từ Kho phiếu.'],
+      observe: ['Nêu được: nhân cả tử và mẫu với cùng một số thì giá trị phân số không đổi.', 'Chọn được mẫu số chung là số chia hết cho cả hai mẫu số ban đầu.', 'Quy đồng đúng hai phân số về cùng mẫu số.']
+    },
     z55: {
       duration: 'Đề xuất: 40–45 phút cho một tiết.',
       prep: ['Băng giấy chia đều để so sánh phân số.', 'Phiếu máy biến đổi phân số in sẵn.', 'Phiếu luyện tập Bài 55 từ Kho phiếu.'],
@@ -7006,7 +8350,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 
   /* ---------- Hợp nhất ---------- */
 
-  const ZONES = [Z1, Z2, Z3];
+  const ZONES = [Z1, Z2, Z3, Z4, Z5, Z6, Z7];
   ZONES.forEach(function (z) { Object.assign(z.teacher, ZONE_EXTRA[z.id] || {}); });
 
   /* Câu chuyện của bản đồ (Stage 9.3): chương mở đầu hiện khi vùng mở; đoạn kết hiện khi vùng hoàn thành.
@@ -7022,6 +8366,26 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
       story: 'Trên đồi, Bốt Bốp đang chia bánh cho các bạn nhỏ. Chia đều một số cho một số cũng là một phân số: 3 : 4 chính là 3/4.',
       storyEnd: 'Mọi người đã được chia đều. Con đường tới Xưởng Chế Tạo đã mở.'
     },
+    z56: {
+      chapter: 'Chương 4 · Hồ Tối Giản',
+      story: 'Mặt hồ đầy những phân số dài dòng, làm mờ cây cầu dẫn sang vùng tiếp theo. Muốn hồ trong lại, em phải rút gọn từng phân số về dạng đơn giản nhất.',
+      storyEnd: 'Mặt hồ trong xanh. Cây cầu dẫn sang vùng tiếp theo đã hiện ra.'
+    },
+    z59: {
+      chapter: 'Chương 7 · Đỉnh Luyện Tập',
+      story: 'Đỉnh núi cuối cùng là nơi tập hợp mọi kỹ năng đã học. Để mở cổng về vương quốc, em phải dùng cả rút gọn, quy đồng và so sánh.',
+      storyEnd: 'Cổng vương quốc đã mở. Em đã chinh phục cả Chủ đề 10!'
+    },
+    z58: {
+      chapter: 'Chương 6 · Núi Cân Bằng',
+      story: 'Trên đỉnh núi là chiếc cân khổng lồ. Muốn cân bằng các quả cân, em phải biết phân số nào lớn hơn, phân số nào bé hơn.',
+      storyEnd: 'Chiếc cân đã cân bằng. Con đường lên đỉnh núi đã mở.'
+    },
+    z57: {
+      chapter: 'Chương 5 · Đầm Mẫu Chung',
+      story: 'Bên kia hồ là đầm lầy, nơi các phân số có mẫu số khác nhau nằm lẫn lộn. Muốn đi qua đầm, em phải đưa chúng về cùng một mẫu số chung.',
+      storyEnd: 'Các phân số đã cùng mẫu số. Con đường sang vùng tiếp theo đã mở.'
+    },
     z55: {
       chapter: 'Chương 3 · Xưởng Chế Tạo',
       story: 'Xưởng cần chế tạo những chiếc cổng phép thuật. Muốn cổng hoạt động, em phải nhớ: nhân cả tử và mẫu với cùng một số khác 0 thì giá trị phân số không đổi.',
@@ -7035,7 +8399,11 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
     piece1: { id: 'piece1', name: 'Mảnh ghép bản đồ 1', icon: '🧩', desc: 'Hoàn thành Thung lũng Phân số.' },
     piece2: { id: 'piece2', name: 'Mảnh ghép bản đồ 2', icon: '🧩', desc: 'Hoàn thành Đồi Phép Chia.' },
     piece3: { id: 'piece3', name: 'Mảnh ghép bản đồ 3', icon: '🧩', desc: 'Hoàn thành Xưởng Chế Tạo.' },
-    key: { id: 'key', name: 'Chìa khóa vàng', icon: '🗝️', desc: 'Mở khóa cả ba vùng đất của Chặng 1.' },
+    piece4: { id: 'piece4', name: 'Mảnh ghép bản đồ 4', icon: '🧩', desc: 'Hoàn thành Hồ Tối Giản.' },
+    piece5: { id: 'piece5', name: 'Mảnh ghép bản đồ 5', icon: '🧩', desc: 'Hoàn thành Đầm Mẫu Chung.' },
+    piece6: { id: 'piece6', name: 'Mảnh ghép bản đồ 6', icon: '🧩', desc: 'Hoàn thành Núi Cân Bằng.' },
+    piece7: { id: 'piece7', name: 'Mảnh ghép bản đồ 7', icon: '🧩', desc: 'Hoàn thành Đỉnh Luyện Tập.' },
+    key: { id: 'key', name: 'Chìa khóa vàng', icon: '🗝️', desc: 'Mở khóa các vùng đất của Chặng 1.' },
     crystal: { id: 'crystal', name: 'Pha lê toán học', icon: '💎', desc: 'Hoàn thành một vùng đất không dùng gợi ý và không sai lần nào.' }
   };
 
@@ -7215,6 +8583,7 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
     assessment: ASSESSMENT,
     bopStates: BOP_STATES,
     botLine: botLine,
+    SPEECH: SPEECH,
     worksheetItems: worksheetItems,
     zoneStory: ZONE_STORY,
     wsGroups: WS_GROUPS,
@@ -7227,8 +8596,6 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
-</script>
-  <script>
 /*!
  * Math Magic Lab – Giao diện Kho trò chơi và Luyện tập thích ứng (Stage 10). Chỉ chạy trên trình duyệt.
  * Toàn bộ luật và điểm nằm trong js/games.js. Nơi này chỉ vẽ màn hình và gọi máy trạng thái.
@@ -7267,6 +8634,30 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
 
   function fracSpan(n, d, cls) {
     return h('span', { class: 'frac ' + (cls || ''), 'aria-label': n + ' phần ' + d }, h('span', { class: 'frac-n', text: String(n) }), h('span', { class: 'frac-d', text: String(d) }));
+  }
+
+  /* Lời khen chỉ dùng khi học sinh trả lời đúng; không bao giờ khen đáp án sai. */
+  const PRAISE_OK = ['Giỏi lắm! Em đã chọn đúng.', 'Tuyệt vời, em làm đúng rồi!', 'Chính xác, em giỏi quá!'];
+  /* Chùm sao nhỏ bay ra từ đáp án đúng. Tắt khi học sinh bật giảm chuyển động. */
+  function starBurst(anchorEl) {
+    if (!anchorEl || (global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    for (let k = 0; k < 7; k++) {
+      const angle = (Math.PI * 2 * k) / 7 + Math.random() * 0.4;
+      const dist = 46 + Math.random() * 26;
+      const star = document.createElement('span');
+      star.className = 'star-pop';
+      star.setAttribute('aria-hidden', 'true');
+      star.textContent = '★';
+      const dx = (Math.cos(angle) * dist).toFixed(1);
+      const dy = (Math.sin(angle) * dist).toFixed(1);
+      anchorEl.appendChild(star);
+      /* Chuyển động bằng transition (không dùng biến CSS): sao bay ra rồi mờ dần. */
+      requestAnimationFrame(function () {
+        star.style.transform = 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(1.1)';
+        star.style.opacity = '0';
+      });
+      setTimeout(function () { if (star.parentNode) star.parentNode.removeChild(star); }, 1300);
+    }
   }
 
   function feedback(text, ok) {
@@ -7500,7 +8891,8 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
         if (res.ok) btn.classList.add('right');
         fb.className = 'feedback ' + (res.ok ? 'good' : 'bad');
         const reveal = !res.ok && res.revealed ? ' Đáp án đúng: ' + correctLabel() + '.' : '';
-        fb.textContent = (res.ok ? 'Đúng! ' : 'Hết lượt. ') + (res.why || '') + reveal;
+        fb.textContent = (res.ok ? PRAISE_OK[i % PRAISE_OK.length] + ' ' : 'Hết lượt. ') + (res.why || '') + reveal;
+        if (res.ok) starBurst(btn);
         hintBtn.disabled = true;
         nextRow.replaceChildren(h('button', { class: 'btn primary', type: 'button', text: 'Tiếp →', on: { click: opts.onNext } }));
       });
@@ -7692,8 +9084,6 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
   global.MML.gamesView = { init: init, renderHub: renderHub, renderGame: renderGame, clearTimer: clearTimer };
 })(typeof window !== 'undefined' ? window : globalThis);
 
-</script>
-  <script>
 /*!
  * Math Magic Lab – ứng dụng chính: điều hướng, bản đồ, tiến trình, phần thưởng.
  * Tiến trình chỉ được lưu trên thiết bị (localStorage), không gửi đi đâu.
@@ -8245,7 +9635,11 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
           h('p', { class: 'desc', text: ch.desc }));
       })),
       h('div', { class: 'tip' }, h('b', { text: 'Mẹo học tập: ' }),
-        'Đừng vội ghi nhớ quy tắc. Hãy quan sát hình, thao tác và giải thích điều em nhận ra.')));
+        'Đừng vội ghi nhớ quy tắc. Hãy quan sát hình, thao tác và giải thích điều em nhận ra.'),
+      h('div', { class: 'credit' },
+        h('span', { class: 'credit-kicker', text: 'Trò chơi được xây dựng bởi' }),
+        h('span', { class: 'credit-name', text: 'Cô Phạm Thị Ngọc Bích' }),
+        h('span', { class: 'credit-school', text: 'Trường Tiểu học Đỗ Thúc Tịnh · Xã Hòa Tiến · Thành phố Đà Nẵng' }))));
   }
 
   function renderIntro(i) {
@@ -8317,6 +9711,8 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
     '<ellipse class="isle isle-1" cx="200" cy="404" rx="168" ry="104"/>' +
     '<ellipse class="isle isle-2" cx="480" cy="236" rx="182" ry="92"/>' +
     '<ellipse class="isle isle-3" cx="830" cy="404" rx="164" ry="100"/>' +
+    '<ellipse class="isle isle-4" cx="500" cy="548" rx="470" ry="46"/>' +
+    '<g class="forest forest-7"><circle cx="700" cy="250" r="20"/><circle cx="732" cy="236" r="24"/><circle cx="766" cy="256" r="18"/></g>' +
     '<polygon class="peak" points="30,200 90,70 150,200"/><polygon class="peak peak-b" points="120,200 180,90 240,200"/>' +
     '<polygon class="peak" points="790,150 850,50 910,150"/><polygon class="peak peak-b" points="860,150 920,80 980,150"/>' +
     '<g class="forest"><circle cx="50" cy="520" r="24"/><circle cx="88" cy="506" r="28"/><circle cx="128" cy="526" r="24"/><circle cx="164" cy="510" r="22"/></g>' +
@@ -8535,6 +9931,7 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
         h('p', { class: 'eyebrow', text: 'Vùng ' + zone.num + ' hoàn thành' }),
         h('h1', { id: 'zone-done-title', tabindex: -1, text: zone.name + ' đã sáng lên!' }),
         h('p', { class: 'lead', text: zone.storyEnd }),
+        C.SPEECH && C.SPEECH.praise[zone.id] ? bubble(C.SPEECH.praise[zone.id].who, C.SPEECH.praise[zone.id].text) : null,
         h('p', { text: 'Đã hoàn thành ' + zs.done.length + '/' + zone.steps.length + ' bước · ' + zs.hints + ' lần dùng gợi ý' }),
         chips.length ? h('ul', { class: 'zone-done-items', 'aria-label': 'Vật phẩm nhận được' },
           chips.map(function (c) { return h('li', { text: c.icon + ' ' + c.label }); })) : null,
@@ -8543,7 +9940,7 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
     bopSay(C.botLine('celebrate', celebrateRotor), 'cheer', { force: true, expand: !isCompactDock(), state: 'celebrate', stayMs: 9000 });
   }
 
-  /* Màn hình chiến thắng: chỉ khi cả ba vùng đã hoàn thành. Mọi con số lấy từ tiến trình đã lưu. */
+  /* Màn hình chiến thắng: chỉ khi mọi vùng trong bản đồ đã hoàn thành. Mọi con số lấy từ tiến trình đã lưu. */
   function renderVictory() {
     Fireworks.run(5);
     markNav('map');
@@ -8559,7 +9956,8 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
         mikaLive('victory-char'),
         h('div', { class: 'victory-sparkles', 'aria-hidden': 'true' })),
       h('h1', { id: 'victory-title', tabindex: -1, text: 'Vương quốc Phân số đã được giải cứu!' }),
-      h('p', { class: 'lead', text: 'Em đã đi qua cả ba vùng đất: Thung lũng Phân số, Đồi Phép Chia và Xưởng Chế Tạo.' }),
+      h('p', { class: 'lead', text: 'Em đã đi qua mọi vùng đất trong bản đồ, từ Thung lũng Phân số đến vùng đất cuối cùng.' }),
+      C.SPEECH ? h('div', { class: 'stage-bg victory-speech' }, C.SPEECH.victory.map(function (v) { return bubble(v.who, v.text); })) : null,
       h('div', { class: 'victory-badge', role: 'img', 'aria-label': 'Huy hiệu Nhà thám hiểm Toán học', text: '🏅 Nhà thám hiểm Toán học' }),
       h('dl', { class: 'victory-stats' },
         h('div', null, h('dt', { text: 'Vùng hoàn thành' }), h('dd', { text: C.zones.filter(function (z) { return zoneState(z.id).complete; }).length + '/' + C.zones.length })),
@@ -8581,7 +9979,7 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
         h('button', { class: 'btn secondary', type: 'button', text: 'Xem lại hành trình', on: { click: renderMap } }),
         h('button', { class: 'btn gold', type: 'button', text: 'Luyện tập thêm', on: { click: function () { renderZone((weakest || C.zones[0]).id, 0); } } }),
         h('button', { class: 'btn secondary', type: 'button', text: 'Quay về bản đồ', on: { click: renderMap } }))));
-    bopSay('Chúc mừng em! Em đã chinh phục cả ba vùng của Vương quốc Phân số!', 'cheer', { force: true, expand: !isCompactDock(), state: 'celebrate', stayMs: 9000 });
+    bopSay('Chúc mừng em! Em đã chinh phục mọi vùng đất của Vương quốc Phân số!', 'cheer', { force: true, expand: !isCompactDock(), state: 'celebrate', stayMs: 9000 });
   }
 
   function renderMap() {
@@ -8633,7 +10031,7 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
     });
 
     /* Nhân vật: MIKA ở điểm xuất phát; BỐT BỐP đứng cạnh vùng đang là nhiệm vụ tiếp theo (hoặc cạnh vùng cuối khi đã xong). */
-    const bopZone = nextZone ? nextZone.num : 3;
+    const bopZone = nextZone ? nextZone.num : C.zones.length;
     /* MIKA đứng cạnh bài đã hoàn thành gần nhất; khi vị trí đổi, MIKA có một nhịp "đi tới" một lần. */
     const doneZones = C.zones.filter(function (z) { return zoneState(z.id).complete; });
     const mikaPos = doneZones.length ? 'at-z' + doneZones[doneZones.length - 1].num : 'at-start';
@@ -8664,7 +10062,7 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
     const art = document.createElement('div');
     art.innerHTML = MAP_ART_DESK + MAP_ART_MOB;
     addRouteWaypoints(art, { 'road-a': zdone[0], 'road-b': zdone[1] });
-    const world = h('div', { class: worldCls, role: 'group', 'aria-label': 'Bản đồ Vương quốc Phân số: ba vùng đất, nhân vật và cổng phép thuật' },
+    const world = h('div', { class: worldCls, role: 'group', 'aria-label': 'Bản đồ Vương quốc Phân số: các vùng đất, nhân vật và cổng phép thuật' },
       h('div', { class: 'world-cards' }, nodes),
       h('div', { class: 'world-scene' }, art.firstElementChild, art.lastElementChild, mika, bop, key));
 
@@ -8781,7 +10179,7 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
 
   /* ---------- Giai đoạn D: pháo hoa ở các mốc lớn (hoàn thành vùng, trang chiến thắng) ----------
      Không bắn khi trả lời từng câu. Có nút bỏ qua; tắt hẳn khi học sinh bật giảm chuyển động. */
-  const FX_COLORS = ['#e7be72', '#fbf8f1', '#c8702a', '#1f7a5c', '#ffe49a', '#8fd3b6'];
+  const FX_COLORS = ['#e6c27f', '#faf6ec', '#c8702a', '#1f7a5c', '#ffe49a', '#8fd3b6'];
   const Fireworks = {
     raf: null, overlay: null, timers: [],
     run: function (bursts) {
@@ -8833,6 +10231,9 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
 
   /* Lộ hàm để kiểm thử trình duyệt; hai điểm gọi thật là hoàn thành vùng và trang chiến thắng. */
   global.MML.fireworks = { run: function (n) { Fireworks.run(n); }, stop: function () { Fireworks.stop(); }, isOpen: function () { return !!Fireworks.overlay; } };
+
+  /* Vùng nào đã chào trong phiên này (chỉ nhớ trên bộ nhớ, không lưu). */
+  const greetedZones = {};
 
   function renderZone(zoneId, stepIdx) {
     Speech.stop(true);
@@ -8954,6 +10355,13 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
 
     function setFooter(enabled) {
       footer.replaceChildren(prevBtn, nextBtnFor(enabled || stepIsDone));
+    }
+
+    /* Lời giới thiệu vùng nằm ngay trong trang bài (không tự bật khung lời thoại của Bốt Bốp). */
+    if (idx === 0 && !zs.complete && !greetedZones[zone.id] && C.SPEECH && C.SPEECH.entry[zone.id]) {
+      greetedZones[zone.id] = true;
+      const ent = C.SPEECH.entry[zone.id];
+      body.append(bubble(ent.who, ent.text));
     }
 
     switch (step.kind) {
@@ -9845,7 +11253,7 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
     const holder = h('div', { class: 'ov-holder' });
     const body = h('div', { class: 'ov-body' });
     const sel = h('select', { id: 'ovLessonFilter', 'aria-label': 'Lọc tổng quan theo bài' },
-      h('option', { value: 'all', text: 'Cả ba bài' }),
+      h('option', { value: 'all', text: 'Tất cả các bài' }),
       h('option', { value: '53', text: 'Bài 53' }),
       h('option', { value: '54', text: 'Bài 54' }),
       h('option', { value: '55', text: 'Bài 55' }));
