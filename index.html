@@ -1892,6 +1892,91 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 .map-char.bop.at-z7 { left: 96%; top: 36%; }
 .map-char.mika.at-z7 { left: 66%; top: 36%; }
 
+/* Quà bất ngờ: popup không chặn thao tác, pháo giấy tắt khi bật giảm chuyển động. */
+.surprise-pop { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 60;
+  display: flex; align-items: center; gap: 12px; max-width: min(92vw, 460px); padding: 12px 18px;
+  background: #fffdf6; border: 2px solid #e6c27f; border-radius: 16px; box-shadow: 0 10px 28px rgba(11,63,48,.22);
+  pointer-events: none; animation: sp-in .35s ease-out both; overflow: visible; }
+.surprise-pop .sp-icon { font-size: 2.1rem; line-height: 1; }
+.surprise-pop .sp-body { display: flex; flex-direction: column; gap: 2px; color: #17271f; font-size: .95rem; }
+.surprise-pop .sp-body strong { color: #9a4c1a; }
+.surprise-pop .confetti { position: absolute; top: -6px; width: 8px; height: 12px; border-radius: 2px;
+  animation: confetti-fall 1.8s ease-in forwards; opacity: .95; }
+@keyframes sp-in { from { opacity: 0; transform: translate(-50%, -12px) scale(.96); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+@keyframes confetti-fall { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(150px) rotate(540deg); opacity: 0; } }
+
+/* Trò chơi mới: lật thẻ và đua sắp xếp */
+.memory-grid { display: grid; grid-template-columns: repeat(4, minmax(64px, 1fr)); gap: 10px; max-width: 520px; margin: 12px auto; }
+.memory-card { min-height: 84px; border-radius: 12px; border: 2px solid #12594a; background: linear-gradient(160deg, #12594a, #0b3f30);
+  color: #fff; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.memory-card.open { background: #fffdf6; color: #17271f; border-color: #e6c27f; }
+.memory-card.matched { background: #e6c27f; color: #17271f; border-color: #9a4c1a; cursor: default; opacity: .85; }
+.memory-card:disabled { cursor: default; }
+.order-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 16px 0; }
+.order-card.done { opacity: .45; }
+@media (prefers-reduced-motion: reduce) { .surprise-pop, .surprise-pop .confetti { animation: none; } .surprise-pop .confetti { display: none; } }
+
+/* Rương quà hoàn thành vùng */
+@keyframes chest-in { from { opacity: 0; transform: translate(-50%, -50%) scale(.9); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.chest-card { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 70;
+  width: min(92vw, 380px); padding: 18px 20px 16px; border-radius: 20px; text-align: center;
+  background: linear-gradient(170deg, #fffdf6 0%, #f6ead0 100%); border: 3px solid #e6c27f;
+  box-shadow: 0 16px 40px rgba(11,63,48,.28); animation: chest-in .4s ease-out both; overflow: visible; }
+.chest-icon { font-size: 4rem; line-height: 1; animation: chest-shake 1.2s ease-in-out infinite; transform-origin: 50% 80%; }
+.chest-card.opened .chest-icon { animation: chest-pop .6s ease-out both; }
+.chest-body { display: flex; flex-direction: column; gap: 8px; align-items: center; margin-top: 6px; color: #17271f; }
+.chest-body strong { color: #9a4c1a; font-size: 1.1rem; }
+.chest-sub { color: #5a6b63; font-size: .95rem; }
+.chest-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.chest-items li { background: #fff; border: 1px solid #e6c27f; border-radius: 10px; padding: 6px 10px; font-weight: 600; color: #17271f;
+  animation: sp-in .45s ease-out both; }
+.chest-items li:nth-child(2) { animation-delay: .12s; } .chest-items li:nth-child(3) { animation-delay: .24s; } .chest-items li:nth-child(n+4) { animation-delay: .36s; }
+.confetti.burst { --dx: 0px; top: 40%; width: 9px; height: 14px; animation: confetti-burst 1.6s ease-out forwards; }
+.chest-card .confetti { position: absolute; }
+@keyframes chest-shake { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-8deg); } 40% { transform: rotate(8deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(4deg); } }
+@keyframes chest-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes confetti-burst { 0% { transform: translate(0,0) rotate(0); opacity: 1; } 100% { transform: translate(var(--dx,0px), 190px) rotate(620deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .chest-icon, .chest-items li, .confetti.burst { animation: none; } }
+
+/* Nhân vật đứng yên vẫn thở nhẹ; khi đi, nhảy hoặc chiến thắng thì dùng chuyển động riêng đã có. */
+.map-char:not(.hop):not(.walk):not(.walking) .map-char-svg { animation: char-idle 3.2s ease-in-out infinite; }
+.world.victory .map-char .map-char-svg { animation: char-idle 1.6s ease-in-out infinite; }
+@keyframes char-idle { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-4px) scale(1.02); } }
+@media (prefers-reduced-motion: reduce) { .map-char:not(.hop):not(.walk):not(.walking) .map-char-svg, .world.victory .map-char .map-char-svg { animation: none; } }
+
+/* Danh hiệu */
+.titles-block { margin: 18px 0; }
+.titles-list { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.title-chip { background: #fff; border: 2px solid #e6c27f; border-radius: 999px; padding: 6px 14px; font-weight: 700; color: #17271f; }
+.title-chip.top { background: linear-gradient(120deg, #fff6dc, #f2d48f); border-color: #9a4c1a; color: #6b2f0d; box-shadow: 0 4px 12px rgba(154,76,26,.25); }
+
+/* Giấy chứng nhận */
+.cert-page { max-width: 880px; margin: 0 auto; }
+.cert-controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
+.cert-label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; color: #17271f; }
+.cert-input { padding: 10px 12px; border-radius: 10px; border: 2px solid #12594a; font-size: 1rem; max-width: 420px; }
+.certificate { position: relative; background: #fffdf6; border-radius: 6px; padding: 14px; box-shadow: 0 14px 38px rgba(11,63,48,.22); }
+.cert-border { border: 3px double #9a4c1a; border-radius: 4px; padding: 34px 38px; text-align: center;
+  background: radial-gradient(circle at 50% 0%, #fff8e4 0%, #fffdf6 60%); }
+.cert-kicker { letter-spacing: .18em; font-size: .78rem; color: #12594a; font-weight: 700; margin: 0; }
+.cert-title { font-family: Georgia, 'Times New Roman', serif; font-size: 2.6rem; color: #9a4c1a; margin: 10px 0 4px; letter-spacing: .08em; }
+.cert-lead { font-style: italic; color: #12594a; font-size: 1.1rem; margin: 0 0 16px; }
+.cert-text { color: #17271f; margin: 8px 0; font-size: 1.02rem; }
+.cert-student { font-family: Georgia, 'Times New Roman', serif; font-size: 1.9rem; color: #0b3f30; margin: 10px 0; border-bottom: 1px dashed #9a4c1a; display: inline-block; padding: 0 16px 4px; min-width: 300px; }
+.cert-sign { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 26px; gap: 16px; text-align: left; }
+.cert-sign > div { display: flex; flex-direction: column; gap: 2px; color: #17271f; }
+.cert-sub { color: #5a6b63; font-size: .85rem; }
+.cert-seal { font-size: 3.6rem; }
+.certificate.excellent .cert-border { border-color: #e6c27f; box-shadow: inset 0 0 0 6px #fff6dc; }
+
+@media print {
+  body * { visibility: hidden !important; }
+  .certificate, .certificate * { visibility: visible !important; }
+  .certificate { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; border-radius: 0; }
+  .no-print { display: none !important; }
+  .surprise-pop, .chest-card, .toast, .bop-dock, #toast { display: none !important; }
+}
+
 </style>
 </head>
 <body>
@@ -2004,6 +2089,9 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 
   <div id="toast" role="status" aria-live="polite"></div>
 
+  
+  
+  
   
   
   
@@ -5389,13 +5477,15 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
  * Mọi đáp án được kiểm bằng M.equal (so tích chéo), không dùng khóa đáp án cứng.
  * Trò chơi chỉ dùng kiến thức và phân số của Bài 53, 54, 55. Điểm và kết quả được lưu qua recordGame.
  *
- * Sáu trò chơi:
+ * Tám trò chơi:
  *   ghep    – Ghép phân số: chọn tử số và mẫu số khớp với hình (tương đương cũng được chấp nhận).
  *   cuu     – Giải cứu Bốt Bốp: trả lời câu hỏi để mở đường, cần đủ số cầu.
  *   kho     – Kho báu phân số: tìm đúng rương ứng với phần đã tô trong hình.
  *   chuong  – Vượt chướng ngại vật: mỗi câu sai mất một tim; hết tim thì thua.
  *   thongthai – Nhà thông thái: phân loại nhận định Đúng hoặc Sai.
  *   tocdo   – Thử thách tốc độ: trả lời trong thời gian giới hạn (đồng hồ do giao diện quản lý).
+ *   lat     – Lật thẻ ghi nhớ (Bài 56–57): ghép hai thẻ có cùng giá trị.
+ *   sapxep  – Đua sắp xếp phân số (Bài 58–59): sắp xếp từ bé đến lớn.
  */
 (function (global) {
   'use strict';
@@ -5414,7 +5504,11 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
     { id: 'thongthai', intro: 'Cú Thông Thái muốn kiểm tra hiểu biết của em. Nhận định này đúng hay sai?', name: 'Nhà thông thái', icon: '🦉', lesson: 'Bài 53–55',
       rules: ['Đọc từng nhận định về phân số.', 'Bấm "Đúng" nếu nhận định đúng, "Sai" nếu nhận định sai.', 'Mỗi nhận định phân loại đúng: 10 điểm.', 'Cuối trò chơi có phần giải thích cho các nhận định.'] },
     { id: 'tocdo', intro: 'Đồng hồ cát bắt đầu chảy! Em có 30 giây để làm thật nhanh và thật chính xác.', name: 'Thử thách tốc độ', icon: '⏱️', lesson: 'Bài 53–55',
-      rules: ['Trong 30 giây, chọn phân số bằng phân số đề bài.', 'Mỗi câu đúng: 10 điểm, cộng thêm điểm chuỗi đúng liên tiếp (tối đa 5).', 'Sai một câu thì chuỗi về 0 nhưng vẫn làm tiếp.', 'Hết giờ là kết thúc và xem kết quả.'] }
+      rules: ['Trong 30 giây, chọn phân số bằng phân số đề bài.', 'Mỗi câu đúng: 10 điểm, cộng thêm điểm chuỗi đúng liên tiếp (tối đa 5).', 'Sai một câu thì chuỗi về 0 nhưng vẫn làm tiếp.', 'Hết giờ là kết thúc và xem kết quả.'] },
+    { id: 'lat', intro: 'Các thẻ phân số đang úp mặt. Em hãy lật hai thẻ có cùng giá trị để ghép đôi nhé!', name: 'Lật thẻ ghi nhớ', icon: '🃏', lesson: 'Bài 56–57',
+      rules: ['Lật lần lượt hai thẻ.', 'Hai thẻ có cùng giá trị (ví dụ 1/2 và 2/4) là một cặp.', 'Ghép đúng ngay lần đầu: 10 điểm. Ghép sau khi đã lật sai: 5 điểm.', 'Ghép hết mọi cặp để hoàn thành trò chơi.'] },
+    { id: 'sapxep', intro: 'Đường đua có bốn phân số. Em hãy sắp xếp chúng từ bé đến lớn để về đích đầu tiên!', name: 'Đua sắp xếp phân số', icon: '🏎️', lesson: 'Bài 58–59',
+      rules: ['Bấm phân số bé nhất trước, rồi đến phân số bé thứ hai, và cứ như vậy.', 'Chọn đúng ngay lần đầu: 10 điểm. Chọn đúng sau khi đã chọn sai: 5 điểm.', 'Sắp xếp đủ bốn phân số để về đích.'] }
   ];
 
   const GAME_BY_ID = {};
@@ -5796,12 +5890,109 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
     return out;
   }
 
+  /* ---------- Lật thẻ ghi nhớ (Bài 56–57) ----------
+     Mỗi giá trị có đúng hai thẻ (hai dạng tương đương khác nhau), nên hai thẻ ghép được khi M.equal đúng. */
+  const MEMORY_POOL = [
+    [{ n: 1, d: 2 }, { n: 2, d: 4 }],
+    [{ n: 1, d: 3 }, { n: 2, d: 6 }],
+    [{ n: 2, d: 3 }, { n: 4, d: 6 }],
+    [{ n: 1, d: 4 }, { n: 2, d: 8 }],
+    [{ n: 3, d: 4 }, { n: 6, d: 8 }],
+    [{ n: 2, d: 5 }, { n: 4, d: 10 }],
+    [{ n: 1, d: 5 }, { n: 3, d: 15 }]
+  ];
+
+  function createMemory(rng, pairCount) {
+    const count = Math.max(2, Math.min(pairCount || 6, MEMORY_POOL.length));
+    const chosen = shuffle(MEMORY_POOL, rng).slice(0, count);
+    let cards = [];
+    chosen.forEach(function (pair, idx) {
+      pair.forEach(function (f) { cards.push({ n: f.n, d: f.d, pair: idx }); });
+    });
+    cards = shuffle(cards, rng);
+    const cfg = { points: 10, retryPoints: 5 };
+    const m = { id: 'lat', cards: cards, open: [], matched: {}, mistakes: {}, correctFirst: 0,
+      score: 0, maxScore: count * cfg.points, finished: false, log: [] };
+    m.flip = function (i) {
+      if (m.finished) return { ok: false, text: 'Trò chơi đã kết thúc.' };
+      const c = m.cards[i];
+      if (!c) return { ok: false, text: 'Thẻ không tồn tại.' };
+      if (m.matched[c.pair] || m.open.indexOf(i) >= 0) return { ok: false, valid: false, text: 'Thẻ này đã lật rồi.' };
+      if (m.open.length >= 2) return { ok: false, valid: false, text: 'Chờ hai thẻ đang mở úp lại.' };
+      m.open.push(i);
+      if (m.open.length < 2) return { ok: true, pending: true, text: 'Lật thêm một thẻ nữa nhé.' };
+      const a = m.cards[m.open[0]], b = m.cards[m.open[1]];
+      if (M.equal(a.n, a.d, b.n, b.d)) {
+        const first = !m.mistakes[a.pair];
+        const gained = first ? cfg.points : cfg.retryPoints;
+        m.matched[a.pair] = true;
+        if (first) m.correctFirst++;
+        m.score += gained;
+        m.open = [];
+        if (Object.keys(m.matched).length === count) m.finished = true;
+        m.log.push({ pair: a.pair, ok: true, first: first });
+        return { ok: true, match: true, points: gained, text: 'Đúng rồi! Hai thẻ cùng giá trị.' };
+      }
+      m.mistakes[a.pair] = (m.mistakes[a.pair] || 0) + 1;
+      m.mistakes[b.pair] = (m.mistakes[b.pair] || 0) + 1;
+      m.log.push({ pair: a.pair, ok: false, first: false });
+      return { ok: false, match: false, points: 0, text: 'Chưa cùng giá trị. Hai thẻ sẽ úp lại.' };
+    };
+    /* Giao diện gọi hàm này sau khi úp lại hai thẻ không khớp. */
+    m.hide = function () { if (m.open.length >= 2) m.open = []; };
+    m.summary = function () { return { game: 'lat', score: m.score, maxScore: m.maxScore, correctFirst: m.correctFirst, rounds: count, stars: stars(m.score, m.maxScore) }; };
+    return m;
+  }
+
+  /* ---------- Đua sắp xếp phân số (Bài 58–59) ----------
+     Bốn phân số có giá trị khác nhau. Em bấm theo thứ tự từ bé đến lớn. */
+  const ORDER_POOL = [[1, 2], [1, 3], [2, 3], [3, 4], [1, 4], [2, 5], [3, 5], [4, 5], [5, 6], [3, 8], [5, 8], [1, 5], [4, 7], [7, 10]];
+
+  function createOrder(rng) {
+    const cfg = { points: 10, retryPoints: 5 };
+    const picked = [];
+    shuffle(ORDER_POOL, rng).forEach(function (f) {
+      if (picked.length === 4) return;
+      const v = M.value(f[0], f[1]);
+      if (picked.every(function (p) { return Math.abs(M.value(p.n, p.d) - v) > 1e-9; })) picked.push({ n: f[0], d: f[1] });
+    });
+    const items = shuffle(picked, rng).map(function (p, i) { return Object.assign({ key: i }, p); });
+    const sorted = picked.slice().sort(function (x, y) { return M.value(x.n, x.d) - M.value(y.n, y.d); });
+    const m = { id: 'sapxep', items: items, sorted: sorted, k: 0, done: {}, attempts: 0, score: 0,
+      maxScore: sorted.length * cfg.points, correctFirst: 0, finished: sorted.length === 0, log: [] };
+    m.pick = function (i) {
+      if (m.finished) return { ok: false, text: 'Trò chơi đã kết thúc.' };
+      const it = items[i];
+      if (!it) return { ok: false, valid: false, text: 'Phân số không tồn tại.' };
+      if (m.done[i]) return { ok: false, valid: false, text: 'Phân số này đã được chọn.' };
+      const target = sorted[m.k];
+      if (M.equal(it.n, it.d, target.n, target.d)) {
+        const first = m.attempts === 0;
+        const gained = first ? cfg.points : cfg.retryPoints;
+        m.score += gained;
+        if (first) m.correctFirst++;
+        m.done[i] = true;
+        m.k++;
+        m.attempts = 0;
+        if (m.k >= sorted.length) m.finished = true;
+        m.log.push({ ok: true, first: first });
+        return { ok: true, points: gained, text: 'Đúng! Phân số tiếp theo.' };
+      }
+      m.attempts++;
+      m.log.push({ ok: false, first: false });
+      return { ok: false, points: 0, text: 'Chưa đúng. Hãy so sánh lại giá trị của các phân số còn lại.' };
+    };
+    m.summary = function () { return { game: 'sapxep', score: m.score, maxScore: m.maxScore, correctFirst: m.correctFirst, rounds: sorted.length, stars: stars(m.score, m.maxScore) }; };
+    return m;
+  }
+
   const api = {
     GAMES: GAMES, GAME_BY_ID: GAME_BY_ID,
     bankToItems: bankToItems, checkFraction: checkFraction,
     createMatch: createMatch, createRescue: createRescue, createTreasure: createTreasure,
     createObstacles: createObstacles, createWise: createWise, createSpeedGame: createSpeedGame,
     makeStatement: makeStatement, makeSpeedQuestion: makeSpeedQuestion,
+    createMemory: createMemory, createOrder: createOrder,
     stars: stars, recordGame: recordGame, sanitizeGames: sanitizeGames
   };
 
@@ -5811,6 +6002,202 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
     global.MML = global.MML || {};
     global.MML.games = api;
   }
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/*!
+ * Math Magic Lab – Quà bất ngờ (lõi thuần túy, kiểm thử được bằng Node).
+ * Mỗi lần học sinh hoàn thành lần đầu một bước (khám phá hoặc nhiệm vụ) sẽ nhận một món quà ngẫu nhiên.
+ * Quà chỉ mang tính trang trí, không cộng sao hay điểm học tập, nên không làm sai lệch kết quả.
+ * Chỉ lưu mã quà (chuỗi ngắn) trong tiến trình. Không lưu thông tin cá nhân.
+ */
+(function (global) {
+  'use strict';
+
+  const POOL = [
+    { id: 'bong', icon: '🎈', name: 'Chùm bóng bay', msg: 'Bốt Bốp thả một chùm bóng bay đầy màu sắc!' },
+    { id: 'sao', icon: '🌟', name: 'Ngôi sao lấp lánh', msg: 'Một ngôi sao rơi xuống ngay bên em!' },
+    { id: 'phao', icon: '🎆', name: 'Pháo hoa', msg: 'Pháo hoa nở rực rỡ trên bầu trời Vương quốc Phân số!' },
+    { id: 'hop', icon: '🎁', name: 'Hộp quà bí ẩn', msg: 'Em mở được một hộp quà bí ẩn. Thật tuyệt!' },
+    { id: 'thu', icon: '🐾', name: 'Thú cưng nhảy múa', msg: 'Chú thú cưng của em nhảy mừng vì em làm đúng!' },
+    { id: 'ngoc', icon: '💎', name: 'Viên ngọc sáng', msg: 'Em tìm được một viên ngọc sáng trong thung lũng!' },
+    { id: 'cauvong', icon: '🌈', name: 'Cầu vồng', msg: 'Một cầu vồng vừa xuất hiện trên bầu trời!' },
+    { id: 'xu', icon: '🪙', name: 'Đồng xu vàng', msg: 'Đồng xu vàng rơi đúng vào túi quà của em!' }
+  ];
+  const MAX_KEPT = 200;
+
+  function rngOr(rng) { return typeof rng === 'function' ? rng : Math.random; }
+
+  /* Chọn một quà, tránh lặp lại các quà vừa nhận gần nhất (recent). */
+  function pick(rng, recent) {
+    const skip = Array.isArray(recent) ? recent : [];
+    const avail = POOL.filter(function (p) { return skip.indexOf(p.id) < 0; });
+    const list = avail.length ? avail : POOL;
+    return list[Math.floor(rngOr(rng)() * list.length)];
+  }
+
+  function byId(id) { return POOL.find(function (p) { return p.id === id; }) || null; }
+
+  /* Giữ lại các mã quà đã nhận (kể cả mã của phiên bản khác), chỉ bỏ dữ liệu không phải chuỗi ngắn. */
+  function sanitize(x) {
+    if (!Array.isArray(x)) return [];
+    return x.filter(function (v) { return typeof v === 'string' && v.length > 0 && v.length <= 40; }).slice(-MAX_KEPT);
+  }
+
+  const api = { POOL: POOL, MAX_KEPT: MAX_KEPT, pick: pick, byId: byId, sanitize: sanitize };
+  if (typeof module === 'object' && module.exports) {
+    module.exports = api;
+  } else {
+    global.MML = global.MML || {};
+    global.MML.surprise = api;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/*!
+ * Math Magic Lab – Danh hiệu và giấy chứng nhận (lõi thuần túy, kiểm thử được bằng Node).
+ * Danh hiệu được tính từ tiến trình thật của học sinh (số vùng đã xong, số lần gợi ý và số lần sai).
+ * Không lưu thêm dữ liệu. Giấy chứng nhận không lưu tên học sinh: tên chỉ dùng để in trên màn hình.
+ */
+(function (global) {
+  'use strict';
+
+  const TITLES = [
+    { id: 'tap-su', name: 'Nhà thám hiểm tập sự', icon: '🧭', need: 'Hoàn thành ít nhất 1 vùng.' },
+    { id: 'ban-dong-hanh', name: 'Người bạn đồng hành của Bốt Bốp', icon: '🤖', need: 'Hoàn thành ít nhất 3 vùng.' },
+    { id: 'bac-thay', name: 'Bậc thầy phân số', icon: '🏆', need: 'Hoàn thành cả 7 vùng.' },
+    { id: 'xuat-sac', name: 'Nhà thám hiểm xuất sắc', icon: '🌟', need: 'Hoàn thành cả 7 vùng và không dùng gợi ý, không sai lần nào.' }
+  ];
+
+  /* zones: [{ complete: bool, hints: n, wrong: n }] cho từng vùng. */
+  function compute(zones, totalZones) {
+    const list = Array.isArray(zones) ? zones : [];
+    const done = list.filter(function (z) { return z && z.complete === true; }).length;
+    const clean = list.length > 0 && list.every(function (z) { return z && z.complete === true && !(z.hints > 0) && !(z.wrong > 0); });
+    const earned = TITLES.filter(function (t) {
+      if (t.id === 'tap-su') return done >= 1;
+      if (t.id === 'ban-dong-hanh') return done >= 3;
+      if (t.id === 'bac-thay') return done >= totalZones && totalZones > 0;
+      if (t.id === 'xuat-sac') return done >= totalZones && totalZones > 0 && clean;
+      return false;
+    });
+    return { earned: earned, top: earned.length ? earned[earned.length - 1] : null, done: done };
+  }
+
+  const api = { TITLES: TITLES, compute: compute };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else { global.MML = global.MML || {}; global.MML.titles = api; }
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/*!
+ * Math Magic Lab – Giọng đọc lời thoại (VBee).
+ * Mỗi câu có mã (BB… là Bốp Bốp, DC… là bạn đồng hành), tên file mp3 và nội dung gốc.
+ * Khi có file trong thư mục audio/voice/ thì phát file. Khi không có file thì dùng giọng đọc của thiết bị với đúng nội dung.
+ * Chỉ phát khi học sinh bật âm thanh.
+ */
+(function (global) {
+  'use strict';
+
+  const FOLDER = 'audio/voice/';
+  const LINES = {
+    BB001: { file: 'BB001-welcome.mp3', speaker: 'bop', text: 'Xin chào các bạn! Bốp Bốp đã chờ các bạn lâu lắm rồi đấy!' },
+    BB002: { file: 'BB002-adventure.mp3', speaker: 'bop', text: 'Oa! Một cuộc phiêu lưu Toán học kỳ diệu đang chờ chúng mình phía trước!' },
+    BB003: { file: 'BB003-kingdom.mp3', speaker: 'bop', text: 'Các bạn ơi! Vương quốc Phân số đang cần chúng mình giúp đỡ!' },
+    BB004: { file: 'BB004-ready.mp3', speaker: 'bop', text: 'Các bạn đã sẵn sàng cùng Bốp Bốp khám phá chưa nào?' },
+    BB005: { file: 'BB005-start.mp3', speaker: 'bop', text: 'Đi thôi! Chúng mình cùng bắt đầu nhiệm vụ đầu tiên nhé!' },
+    DC001: { file: 'DC001-companion_welcome.mp3', speaker: 'companion', text: 'Chào các bạn! Mình sẽ đồng hành cùng các bạn trên hành trình khám phá thế giới Toán học nhé!' },
+    DC002: { file: 'DC002-mission.mp3', speaker: 'companion', text: 'Mỗi thử thách sẽ giúp chúng mình khám phá thêm một điều thú vị về phân số.' },
+    DC003: { file: 'DC003-encouragement.mp3', speaker: 'companion', text: 'Đừng lo lắng nhé! Chúng mình cứ bình tĩnh suy nghĩ, từng bước một là sẽ tìm được lời giải.' },
+    BB006: { file: 'BB006-discover.mp3', speaker: 'bop', text: 'Ồ! Các bạn nhìn kìa! Có điều gì thú vị đang ẩn giấu ở đây!' },
+    BB007: { file: 'BB007-question.mp3', speaker: 'bop', text: 'Theo các bạn, chúng ta cần làm gì để vượt qua thử thách này nhỉ?' },
+    BB008: { file: 'BB008-curious.mp3', speaker: 'bop', text: 'Khoan đã! Mình muốn thử suy nghĩ thêm một chút!' },
+    BB009: { file: 'BB009-explore.mp3', speaker: 'bop', text: 'Cùng quan sát thật kỹ nào! Biết đâu đáp án đang ở ngay trước mắt!' },
+    DC004: { file: 'DC004-explain_fraction.mp3', speaker: 'companion', text: 'Các bạn hãy nhớ nhé! Phân số gồm tử số và mẫu số. Tử số cho biết số phần bằng nhau được lấy, còn mẫu số cho biết tổng số phần bằng nhau.' },
+    DC005: { file: 'DC005-numerator.mp3', speaker: 'companion', text: 'Tử số nằm ở phía trên vạch phân số. Các bạn hãy quan sát xem có bao nhiêu phần được lấy nhé!' },
+    DC006: { file: 'DC006-denominator.mp3', speaker: 'companion', text: 'Mẫu số nằm ở phía dưới vạch phân số. Mẫu số cho biết đơn vị được chia thành bao nhiêu phần bằng nhau.' },
+    DC007: { file: 'DC007-observe.mp3', speaker: 'companion', text: 'Trước khi trả lời, các bạn hãy quan sát hình vẽ và đọc thật kỹ yêu cầu nhé!' },
+    DC008: { file: 'DC008-think.mp3', speaker: 'companion', text: 'Hãy thử suy nghĩ xem: Đâu là thông tin đã cho và chúng mình cần tìm điều gì?' },
+    DC009: { file: 'DC009-guide.mp3', speaker: 'companion', text: 'Không cần vội vàng đâu. Chúng mình hãy phân tích từng bước để tìm ra đáp án chính xác.' },
+    BB010: { file: 'BB010-correct.mp3', speaker: 'bop', text: 'Yê! Chính xác rồi! Các bạn giỏi quá!' },
+    BB011: { file: 'BB011-excellent.mp3', speaker: 'bop', text: 'Quá tuyệt vời! Chúng mình đã vượt qua thử thách rồi!' },
+    BB012: { file: 'BB012-almost.mp3', speaker: 'bop', text: 'Sắp đúng rồi! Cố thêm một chút nữa thôi!' },
+    BB013: { file: 'BB013-try_again.mp3', speaker: 'bop', text: 'Ôi! Chưa chính xác mất rồi! Không sao, chúng mình thử lại nhé!' },
+    BB014: { file: 'BB014-surprise.mp3', speaker: 'bop', text: 'Oa! Các bạn nhanh thật đấy! Bốp Bốp bất ngờ quá!' },
+    BB015: { file: 'BB015-victory.mp3', speaker: 'bop', text: 'Hoan hô! Một nhiệm vụ nữa đã được chinh phục!' },
+    DC010: { file: 'DC010-correct.mp3', speaker: 'companion', text: 'Chính xác! Các bạn đã biết vận dụng kiến thức để tìm ra đáp án.' },
+    DC011: { file: 'DC011-incorrect.mp3', speaker: 'companion', text: 'Chưa đúng rồi, nhưng không sao nhé. Sai sót cũng giúp chúng mình học được điều mới.' },
+    DC012: { file: 'DC012-hint.mp3', speaker: 'companion', text: 'Mình có một gợi ý nhỏ: Hãy quan sát kỹ các phần bằng nhau trong hình nhé!' },
+    DC013: { file: 'DC013-retry.mp3', speaker: 'companion', text: 'Các bạn hãy thử lại một lần nữa. Hãy nhớ những kiến thức chúng mình vừa khám phá.' },
+    DC014: { file: 'DC014-praise.mp3', speaker: 'companion', text: 'Rất tốt! Các bạn đã có tiến bộ qua từng thử thách.' },
+    DC015: { file: 'DC015-independent.mp3', speaker: 'companion', text: 'Thật tuyệt! Các bạn đã tự mình tìm ra cách giải quyết vấn đề.' },
+    BB016: { file: 'BB016-dialogue_01.mp3', speaker: 'bop', text: 'Bạn đồng hành ơi! Mình thấy những con số này thật thú vị! Nhưng làm thế nào để đọc chúng nhỉ?' },
+    DC016: { file: 'DC016-dialogue_02.mp3', speaker: 'companion', text: 'Đó là những phân số đấy! Chúng mình hãy cùng tìm hiểu tử số và mẫu số nhé!' },
+    BB017: { file: 'BB017-dialogue_03.mp3', speaker: 'bop', text: 'A! Mình hiểu rồi! Tử số ở trên, mẫu số ở dưới, đúng không?' },
+    DC017: { file: 'DC017-dialogue_04.mp3', speaker: 'companion', text: 'Chính xác! Và các phần của đơn vị phải được chia thành những phần bằng nhau.' },
+    BB018: { file: 'BB018-dialogue_05.mp3', speaker: 'bop', text: 'Thế thì mình muốn thử sức ngay với một câu đố!' },
+    DC018: { file: 'DC018-dialogue_06.mp3', speaker: 'companion', text: 'Tuyệt lắm! Các bạn học sinh cũng hãy cùng Bốp Bốp suy nghĩ và tìm đáp án nhé!' },
+    BB019: { file: 'BB019-dialogue_07.mp3', speaker: 'bop', text: 'Oa! Chúng mình đã làm được rồi! Mình vui quá!' },
+    DC019: { file: 'DC019-dialogue_08.mp3', speaker: 'companion', text: 'Đúng vậy! Khi biết quan sát, suy luận và kiên trì, chúng mình có thể chinh phục được nhiều thử thách.' },
+    BB020: { file: 'BB020-dialogue_09.mp3', speaker: 'bop', text: 'Chúng mình cùng tiến đến thử thách tiếp theo thôi nào!' },
+    DC020: { file: 'DC020-dialogue_10.mp3', speaker: 'companion', text: 'Mình tin rằng các bạn sẽ tiếp tục làm thật tốt. Cùng cố gắng nhé!' },
+    BB021: { file: 'BB021-next_level.mp3', speaker: 'bop', text: 'Phía trước còn nhiều điều kỳ diệu đang chờ chúng mình khám phá!' },
+    BB022: { file: 'BB022-unlock.mp3', speaker: 'bop', text: 'Oa! Một cánh cửa bí mật đã mở ra rồi!' },
+    BB023: { file: 'BB023-celebration.mp3', speaker: 'bop', text: 'Hoan hô! Các bạn đã hoàn thành nhiệm vụ xuất sắc!' },
+    BB024: { file: 'BB024-goodbye.mp3', speaker: 'bop', text: 'Tạm biệt các bạn nhé! Hẹn gặp lại trong cuộc phiêu lưu tiếp theo!' },
+    DC021: { file: 'DC021-transition.mp3', speaker: 'companion', text: 'Chúng mình đã hoàn thành thử thách này. Bây giờ, hãy cùng khám phá nhiệm vụ tiếp theo nhé!' },
+    DC022: { file: 'DC022-summary.mp3', speaker: 'companion', text: 'Qua hoạt động vừa rồi, các bạn đã biết cách quan sát, nhận biết và vận dụng kiến thức về phân số.' },
+    DC023: { file: 'DC023-final_mission.mp3', speaker: 'companion', text: 'Đây là thử thách cuối cùng của chặng đường. Các bạn hãy thật bình tĩnh và tự tin nhé!' },
+    DC024: { file: 'DC024-goodbye.mp3', speaker: 'companion', text: 'Cảm ơn các bạn đã cùng mình học tập hôm nay. Chúc các bạn luôn yêu thích và khám phá những điều kỳ diệu của Toán học!' },
+    BB025: { file: 'BB025-wow.mp3', speaker: 'bop', text: 'Oa! Thú vị quá!' },
+    BB026: { file: 'BB026-lets_go.mp3', speaker: 'bop', text: 'Tiến lên nào!' },
+    BB027: { file: 'BB027-thinking.mp3', speaker: 'bop', text: 'Để mình nghĩ xem nào!' },
+    BB028: { file: 'BB028-amazing.mp3', speaker: 'bop', text: 'Không thể tin được! Tuyệt quá!' },
+    BB029: { file: 'BB029-cheer.mp3', speaker: 'bop', text: 'Cố lên! Cố lên!' },
+    BB030: { file: 'BB030-thank_you.mp3', speaker: 'bop', text: 'Cảm ơn các bạn nhiều nhé!' },
+    DC025: { file: 'DC025-remember.mp3', speaker: 'companion', text: 'Các bạn hãy ghi nhớ kiến thức này nhé!' },
+    DC026: { file: 'DC026-careful.mp3', speaker: 'companion', text: 'Chúng mình hãy đọc kỹ đề bài nào!' },
+    DC027: { file: 'DC027-take_time.mp3', speaker: 'companion', text: 'Hãy dành một chút thời gian để suy nghĩ nhé!' },
+    DC028: { file: 'DC028-well_done.mp3', speaker: 'companion', text: 'Các bạn đã hoàn thành rất tốt!' },
+    DC029: { file: 'DC029-keep_going.mp3', speaker: 'companion', text: 'Tiếp tục phát huy nhé!' },
+    DC030: { file: 'DC030-focus.mp3', speaker: 'companion', text: 'Chúng mình cùng tập trung vào thử thách nhé!' }
+  };
+
+  let enabled = function () { return false; };
+  let current = null;
+
+  function setEnabled(fn) { enabled = typeof fn === 'function' ? fn : function () { return false; }; }
+
+  function stop() {
+    if (current) { try { current.pause(); } catch (e) { /* bỏ qua */ } current = null; }
+    if (global.speechSynthesis) { try { global.speechSynthesis.cancel(); } catch (e) { /* bỏ qua */ } }
+  }
+
+  /* Giọng đọc của thiết bị, dùng khi chưa có file mp3 hoặc file không tải được. */
+  function speakFallback(text) {
+    if (!global.speechSynthesis || typeof global.SpeechSynthesisUtterance === 'undefined') return false;
+    const u = new global.SpeechSynthesisUtterance(text);
+    u.lang = 'vi-VN';
+    u.rate = 1;
+    global.speechSynthesis.speak(u);
+    return true;
+  }
+
+  /* Phát một câu theo mã. Trả về true nếu có phát (file hoặc giọng máy). */
+  function play(id) {
+    const line = LINES[id];
+    if (!line || !enabled()) return false;
+    stop();
+    if (typeof global.Audio !== 'function') return speakFallback(line.text);
+    const a = new global.Audio(FOLDER + line.file);
+    current = a;
+    a.onerror = function () { if (current === a) { current = null; speakFallback(line.text); } };
+    a.onended = function () { if (current === a) current = null; };
+    const p = a.play();
+    if (p && typeof p.catch === 'function') p.catch(function () { if (current === a) { current = null; speakFallback(line.text); } });
+    return true;
+  }
+
+  const api = { LINES: LINES, FOLDER: FOLDER, setEnabled: setEnabled, play: play, stop: stop };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else { global.MML = global.MML || {}; global.MML.voice = api; }
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* Xuất và sao lưu dữ liệu: hàm thuần, kiểm thử được bằng Node.
@@ -5869,6 +6256,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
   /* Stage 10: nhật ký học tập thích ứng và kết quả trò chơi là trường tùy chọn, không đổi khóa lưu trữ. */
   const AD = (typeof module === 'object' && module.exports) ? require('./adaptive.js') : global.MML.adaptive;
   const GM = (typeof module === 'object' && module.exports) ? require('./games.js') : global.MML.games;
+  const SU = (typeof module === 'object' && module.exports) ? require('./surprise.js') : global.MML.surprise;
 
   function isObj(x) { return x && typeof x === 'object' && !Array.isArray(x); }
   function isNum(x) { return typeof x === 'number' && isFinite(x) && x >= 0; }
@@ -5940,7 +6328,8 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
         obs: sanitizeObservations(d.obs),
         cycle: CY.sanitizeCycle(d.cycle),
         log: AD.sanitizeLog(d.log),
-        games: GM.sanitizeGames(d.games)
+        games: GM.sanitizeGames(d.games),
+        surprises: SU.sanitize(d.surprises)
       }
     };
   }
@@ -6299,12 +6688,13 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
       review: CY.sanitizeReview(src.review),
       log: AD.sanitizeLog(src.log),
       games: GM.sanitizeGames(src.games),
+      surprises: SU.sanitize(src.surprises),
       errorHistory: sanitizeErrorHistory(src.errorHistory),
       session: sanitizeSession(src.session)
     };
     state.zones = sanitizeZones(state.zones);
     if (src.zones !== undefined && !isObj(src.zones)) state.zones = {};
-    const known = ['v', 'introSeen', 'sound', 'stars', 'zones', 'badges', 'pieces', 'key', 'weak', 'assess', 'explanations', 'obs', 'cycle', 'review', 'log', 'games', 'errorHistory', 'teacherNotes', 'session'];
+    const known = ['v', 'surprises', 'introSeen', 'sound', 'stars', 'zones', 'badges', 'pieces', 'key', 'weak', 'assess', 'explanations', 'obs', 'cycle', 'review', 'log', 'games', 'errorHistory', 'teacherNotes', 'session'];
     const unknown = Object.keys(src).filter(function (k) { return known.indexOf(k) < 0; });
     if (unknown.length) issues.push('Có ' + unknown.length + ' trường không nhận biết (có thể từ phiên bản khác). Bản gốc đã được giữ lại.');
     return { state: state, issues: issues };
@@ -6371,7 +6761,7 @@ footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18
 
   function defaultState() {
     return { v: 1, introSeen: false, sound: false, stars: 0, zones: {}, badges: [], pieces: [], key: false, weak: [],
-      assess: { pre: null, post: null }, explanations: {}, obs: {}, cycle: {}, review: {}, log: [], games: {}, errorHistory: [], teacherNotes: {} };
+      assess: { pre: null, post: null }, explanations: {}, obs: {}, cycle: {}, review: {}, log: [], games: {}, surprises: [], errorHistory: [], teacherNotes: {} };
   }
 
   /* Chặng B: lọc tổng quan theo bài. filter: 'all' | 53 | 54 | 55 (số hoặc chuỗi).
@@ -8760,6 +9150,8 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
       return playObstacles(GM.createObstacles(bank(), Math.random, 5, 3));
     }
     if (id === 'thongthai') return playWise(GM.createWise(Math.random, 8));
+    if (id === 'lat') return playMemory(GM.createMemory(Math.random, 6));
+    if (id === 'sapxep') return playOrder(GM.createOrder(Math.random));
     if (id === 'tocdo') return playSpeed(GM.createSpeedGame(Math.random));
   }
 
@@ -9039,6 +9431,63 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
     paint();
   }
 
+  /* ---------- 7. Lật thẻ ghi nhớ (Bài 56–57) ---------- */
+
+  function playMemory(m) {
+    const area = h('div', { class: 'game-area' });
+    function paint(fb) {
+      if (m.finished) return finish(m, 'lat');
+      const grid = h('div', { class: 'memory-grid', role: 'group', 'aria-label': 'Các thẻ phân số' });
+      m.cards.forEach(function (c, i) {
+        const face = m.matched[c.pair] || m.open.indexOf(i) >= 0;
+        const btn = h('button', { class: 'memory-card' + (m.matched[c.pair] ? ' matched' : '') + (face ? ' open' : ''), type: 'button',
+          'aria-label': face ? c.n + ' phần ' + c.d : 'Thẻ úp', disabled: !!m.matched[c.pair],
+          on: { click: function (ev) { flip(i, ev.currentTarget); } } });
+        btn.append(face ? fracSpan(c.n, c.d) : h('span', { class: 'memory-back', 'aria-hidden': 'true', text: '?' }));
+        grid.append(btn);
+      });
+      area.replaceChildren(
+        h('p', { class: 'sub', text: 'Đã ghép ' + Object.keys(m.matched).length + '/' + m.maxScore / 10 + ' cặp · Điểm: ' + m.score }),
+        grid,
+        feedback(fb || '', null));
+    }
+    function flip(i, el) {
+      const res = m.flip(i);
+      if (res.valid === false) return paint(res.text);
+      if (res.match) { starBurst(el); return paint(res.text); }
+      if (res.pending) return paint(res.text);
+      paint(res.text);
+      setTimeout(function () { m.hide(); paint(''); }, 900);
+    }
+    ctx.setView(h('div', { class: 'game-page' }, ctx.heading('Lật thẻ ghi nhớ', 'Lật hai thẻ có cùng giá trị để ghép đôi.'), area));
+    paint();
+  }
+
+  /* ---------- 8. Đua sắp xếp phân số (Bài 58–59) ---------- */
+
+  function playOrder(m) {
+    const area = h('div', { class: 'game-area' });
+    function paint(fb, ok) {
+      if (m.finished) return finish(m, 'sapxep');
+      const row = h('div', { class: 'order-row', role: 'group', 'aria-label': 'Các phân số cần sắp xếp' });
+      m.items.forEach(function (it, i) {
+        row.append(h('button', { class: 'answer order-card' + (m.done[i] ? ' done' : ''), type: 'button', disabled: !!m.done[i],
+          'aria-label': it.n + ' phần ' + it.d, on: { click: function (ev) {
+            const res = m.pick(i);
+            logOne({ q: 'game-sapxep-' + m.k, skill: 'game:sapxep', first: res.ok && res.points === 10, hints: 0, wrong: res.ok ? 0 : 1 });
+            if (res.ok) starBurst(ev.currentTarget);
+            paint(res.text, res.ok);
+          } } }, fracSpan(it.n, it.d)));
+      });
+      area.replaceChildren(
+        h('p', { class: 'sub', text: 'Về đích theo thứ tự từ bé đến lớn · Điểm: ' + m.score }),
+        row,
+        feedback(fb || '', ok === undefined ? null : ok));
+    }
+    ctx.setView(h('div', { class: 'game-page' }, ctx.heading('Đua sắp xếp phân số', 'Bấm phân số bé nhất trước.'), area));
+    paint();
+  }
+
   /* ---------- 6. Thử thách tốc độ ---------- */
 
   function playSpeed(m) {
@@ -9096,6 +9545,10 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
   const M = global.MML.math;
   const D = global.MML.data;
   const GM = global.MML.games;
+  const SU = global.MML.surprise;
+  const TI = global.MML.titles;
+  const VO = global.MML.voice;
+  VO.setEnabled(function () { return !!(state && state.sound); });
   const AD = global.MML.adaptive;
   const GV = global.MML.gamesView;
   const CH = global.MML.charts;
@@ -9189,17 +9642,25 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
     if (!state.sound) return;
     try {
       audioCtx = audioCtx || new (global.AudioContext || global.webkitAudioContext)();
-      const notes = kind === 'win' ? [660, 880, 1320] : [880, 1320];
+      const SETS = {
+        ok: { f: [880, 1320], gap: 0.12, len: 0.18, vol: 0.15 },
+        win: { f: [660, 880, 1320], gap: 0.12, len: 0.18, vol: 0.15 },
+        step: { f: [1046], gap: 0.1, len: 0.22, vol: 0.09 },
+        wrong: { f: [330, 262], gap: 0.14, len: 0.22, vol: 0.12 },
+        fanfare: { f: [523, 659, 784, 1046, 1318], gap: 0.11, len: 0.26, vol: 0.14 }
+      };
+      const set = SETS[kind] || SETS.ok;
+      const notes = set.f;
       notes.forEach(function (f, i) {
         const o = audioCtx.createOscillator();
         const g = audioCtx.createGain();
         o.frequency.value = f;
-        g.gain.setValueAtTime(0.0001, audioCtx.currentTime + i * 0.12);
-        g.gain.exponentialRampToValueAtTime(0.15, audioCtx.currentTime + i * 0.12 + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + i * 0.12 + 0.18);
+        g.gain.setValueAtTime(0.0001, audioCtx.currentTime + i * set.gap);
+        g.gain.exponentialRampToValueAtTime(set.vol, audioCtx.currentTime + i * set.gap + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + i * set.gap + set.len);
         o.connect(g).connect(audioCtx.destination);
-        o.start(audioCtx.currentTime + i * 0.12);
-        o.stop(audioCtx.currentTime + i * 0.12 + 0.2);
+        o.start(audioCtx.currentTime + i * set.gap);
+        o.stop(audioCtx.currentTime + i * set.gap + set.len + 0.02);
       });
     } catch (e) { /* trình duyệt không hỗ trợ âm thanh */ }
   }
@@ -9244,9 +9705,55 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
     save();
     chime('win');
     setMika('victory');
+    VO.play('BB015');
     bopSay(AS.zoneDone(zone.lesson.split('.')[0]).text, 'cheer', { force: true, expand: !isCompactDock(), state: 'celebrate' });
     // Thông báo ngắn: chi tiết phần thưởng hiện trên màn hình chuyển tiếp, không che nội dung trên điện thoại.
     toast('🎉 Hoàn thành ' + zone.name + '!');
+    showChest(zone, earned);
+  }
+
+  /* Rương quà khi hoàn thành cả vùng: bấm để mở, hiện phần thưởng nhận được, tự đóng sau một lúc.
+     Chỉ hiện một lần cho mỗi vùng, vì checkZoneComplete đã chặn việc chạy lại (zs.complete). */
+  function showChest(zone, earned) {
+    const reduce = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let opened = false;
+    const icon = h('div', { class: 'chest-icon', 'aria-hidden': 'true', text: '🎁' });
+    const list = h('ul', { class: 'chest-items' });
+    const openBtn = h('button', { class: 'btn primary chest-open', type: 'button', text: 'Mở rương quà' });
+    const body = h('div', { class: 'chest-body' },
+      h('strong', { text: 'Rương quà ' + zone.name }),
+      h('span', { class: 'chest-sub', text: 'Em đã hoàn thành cả vùng. Bấm để mở rương!' }),
+      openBtn);
+    const card = h('div', { class: 'chest-card', role: 'dialog', 'aria-label': 'Rương quà hoàn thành vùng' }, icon, body);
+    const close = function () { if (card.parentNode) card.parentNode.removeChild(card); };
+    openBtn.addEventListener('click', function () {
+      if (opened) return;
+      opened = true;
+      icon.textContent = '🎉';
+      card.classList.add('opened');
+      body.replaceChildren(
+        h('strong', { text: 'Phần thưởng của em' }),
+        list,
+        h('button', { class: 'btn primary chest-close', type: 'button', text: 'Tiếp tục', on: { click: close } }));
+      const items = earned.map(function (t) { return { icon: t === zone.badge.name ? zone.badge.icon : '✨', text: t }; });
+      items.forEach(function (it) { list.append(h('li', { text: it.icon + ' ' + it.text })); });
+      if (!reduce) burstConfetti(card, 26);
+      chime('win');
+    });
+    document.body.append(card);
+    setTimeout(close, 15000);
+  }
+
+  function burstConfetti(anchor, count) {
+    const colors = ['#e6c27f', '#12594a', '#be123c', '#1f8a8a', '#8a5cc2', '#2e9fd8', '#9a4c1a'];
+    for (let k = 0; k < count; k++) {
+      const c = h('span', { class: 'confetti burst', 'aria-hidden': 'true' });
+      c.style.left = (5 + Math.random() * 90).toFixed(1) + '%';
+      c.style.background = colors[k % colors.length];
+      c.style.animationDelay = (Math.random() * 0.25).toFixed(2) + 's';
+      c.style.setProperty('--dx', ((Math.random() - 0.5) * 220).toFixed(0) + 'px');
+      anchor.append(c);
+    }
   }
 
   function markStep(zone, stepId) {
@@ -9254,8 +9761,43 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
     if (zs.done.includes(stepId)) return false;
     zs.done.push(stepId);
     save();
+    giveSurprise();
     checkZoneComplete(zone);
     return true;
+  }
+
+  /* ---------- Quà bất ngờ: mỗi bước hoàn thành lần đầu (khám phá hoặc nhiệm vụ) ---------- */
+  function giveSurprise() {
+    if (!state) return;
+    if (!Array.isArray(state.surprises)) state.surprises = [];
+    const p = SU.pick(Math.random, state.surprises.slice(-3));
+    state.surprises.push(p.id);
+    if (state.surprises.length > SU.MAX_KEPT) state.surprises.splice(0, state.surprises.length - SU.MAX_KEPT);
+    save();
+    showSurprise(p, state.surprises.length);
+    chime('win');
+  }
+
+  /* Popup không chặn thao tác (pointer-events: none) và tự biến mất sau vài giây. Pháo giấy tắt khi học sinh bật giảm chuyển động. */
+  function showSurprise(p, total) {
+    const reduce = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const box = h('div', { class: 'surprise-pop', role: 'status', 'aria-live': 'polite' },
+      h('div', { class: 'sp-icon', 'aria-hidden': 'true', text: p.icon }),
+      h('div', { class: 'sp-body' },
+        h('strong', { text: 'Quà bất ngờ: ' + p.name }),
+        h('span', { text: p.msg + ' Em đã có ' + total + ' quà.' })));
+    document.body.append(box);
+    if (!reduce) {
+      const colors = ['#e6c27f', '#12594a', '#be123c', '#1f8a8a', '#8a5cc2', '#2e9fd8'];
+      for (let k = 0; k < 14; k++) {
+        const c = h('span', { class: 'confetti', 'aria-hidden': 'true' });
+        c.style.left = (8 + Math.random() * 84).toFixed(1) + '%';
+        c.style.background = colors[k % colors.length];
+        c.style.animationDelay = (Math.random() * 0.3).toFixed(2) + 's';
+        box.append(c);
+      }
+    }
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 4200);
   }
 
   /* ---------- Ghi nhận kết quả câu hỏi ---------- */
@@ -9643,6 +10185,7 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
   }
 
   function renderIntro(i) {
+    if (i === 0) VO.play('BB001');
     const line = C.intro[i];
     const last = i === C.intro.length - 1;
     setView(h('section', { class: 'intro' },
@@ -9945,6 +10488,8 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
     Fireworks.run(5);
     markNav('map');
     setMika('victory');
+    chime('fanfare');
+    VO.play('BB023');
     const stepsDone = C.zones.reduce(function (a, z) { return a + zoneState(z.id).done.length; }, 0);
     const stepsTotal = C.zones.reduce(function (a, z) { return a + z.steps.length; }, 0);
     const hintsUsed = C.zones.reduce(function (a, z) { return a + (zoneState(z.id).hints || 0); }, 0);
@@ -9964,6 +10509,7 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
         h('div', null, h('dt', { text: 'Bước hoàn thành' }), h('dd', { text: stepsDone + '/' + stepsTotal })),
         h('div', null, h('dt', { text: 'Sao tri thức' }), h('dd', { text: String(state.stars) })),
         h('div', null, h('dt', { text: 'Lần dùng gợi ý' }), h('dd', { text: String(hintsUsed) }))),
+      titlesBlock(),
       h('h2', { class: 'section-title', text: 'Vật phẩm đã nhận' }),
       (function () {
         const items = C.zones.reduce(function (a, z) { return a.concat(zoneItemChips(z)); }, []);
@@ -9976,10 +10522,62 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
       h('h2', { class: 'section-title', text: 'Nội dung cần luyện thêm' }),
       h('p', { text: weakest ? weakest.name + ': có ' + zoneState(weakest.id).wrong + ' lần sai và ' + zoneState(weakest.id).hints + ' lần gợi ý. Em có thể ôn lại bài này.' : 'Trong nhật ký hiện có, chưa có nội dung nào cần luyện thêm.' }),
       h('div', { class: 'victory-actions' },
+        h('button', { class: 'btn gold', type: 'button', text: '🎓 Nhận giấy chứng nhận', on: { click: renderCertificate } }),
         h('button', { class: 'btn secondary', type: 'button', text: 'Xem lại hành trình', on: { click: renderMap } }),
         h('button', { class: 'btn gold', type: 'button', text: 'Luyện tập thêm', on: { click: function () { renderZone((weakest || C.zones[0]).id, 0); } } }),
         h('button', { class: 'btn secondary', type: 'button', text: 'Quay về bản đồ', on: { click: renderMap } }))));
     bopSay('Chúc mừng em! Em đã chinh phục mọi vùng đất của Vương quốc Phân số!', 'cheer', { force: true, expand: !isCompactDock(), state: 'celebrate', stayMs: 9000 });
+  }
+
+  /* ---------- Danh hiệu và giấy chứng nhận ---------- */
+  function titleInfo() {
+    return TI.compute(C.zones.map(function (z) { const zs = zoneState(z.id); return { complete: zs.complete === true, hints: zs.hints || 0, wrong: zs.wrong || 0 }; }), C.zones.length);
+  }
+
+  function titlesBlock() {
+    const info = titleInfo();
+    return h('section', { class: 'titles-block', 'aria-label': 'Danh hiệu đã đạt' },
+      h('h2', { class: 'section-title', text: 'Danh hiệu đã đạt' }),
+      info.earned.length
+        ? h('ul', { class: 'titles-list' }, info.earned.map(function (t) { return h('li', { class: 'title-chip' + (t === info.top ? ' top' : ''), text: t.icon + ' ' + t.name }); }))
+        : h('p', { text: 'Chưa có danh hiệu nào. Hoàn thành một vùng để nhận danh hiệu đầu tiên.' }));
+  }
+
+  /* Giấy chứng nhận: chỉ hiện khi đã xong cả bảy vùng. Tên học sinh chỉ nằm trên màn hình, không được lưu. */
+  function renderCertificate() {
+    markNav('map');
+    const info = titleInfo();
+    if (info.done < C.zones.length) {
+      setView(h('section', { class: 'card' }, h('h1', { text: 'Giấy chứng nhận' }),
+        h('p', { text: 'Em cần hoàn thành cả ' + C.zones.length + ' vùng để nhận giấy chứng nhận. Hiện có ' + info.done + ' vùng.' }),
+        h('button', { class: 'btn primary', type: 'button', text: 'Quay về bản đồ', on: { click: renderMap } })));
+      return;
+    }
+    chime('fanfare');
+    const top = info.top || TI.TITLES[0];
+    const excellent = top.id === 'xuat-sac';
+    const nameEl = h('span', { class: 'cert-name', text: '……………………………………' });
+    const input = h('input', { type: 'text', class: 'cert-input', maxlength: '60', placeholder: 'Nhập họ và tên của em', 'aria-label': 'Họ và tên học sinh (không được lưu)',
+      on: { input: function (ev) { const v = ev.target.value.trim(); nameEl.textContent = v || '……………………………………'; } } });
+    const date = new Date().toLocaleDateString('vi-VN');
+    setView(h('section', { class: 'cert-page' },
+      h('div', { class: 'cert-controls no-print' },
+        h('label', { class: 'cert-label' }, 'Họ và tên: ', input),
+        h('div', { class: 'row-actions' },
+          h('button', { class: 'btn gold', type: 'button', text: '🖨️ In hoặc lưu thành PDF', on: { click: function () { global.print(); } } }),
+          h('button', { class: 'btn ghost', type: 'button', text: 'Quay về bản đồ', on: { click: renderMap } }))),
+      h('article', { class: 'certificate' + (excellent ? ' excellent' : ''), 'aria-label': 'Giấy chứng nhận' },
+        h('div', { class: 'cert-border' },
+          h('p', { class: 'cert-kicker', text: 'MATH MAGIC LAB · VƯƠNG QUỐC PHÂN SỐ' }),
+          h('h1', { class: 'cert-title', text: 'GIẤY CHỨNG NHẬN' }),
+          h('p', { class: 'cert-lead', text: excellent ? 'Danh hiệu xuất sắc' : 'Hoàn thành xuất sắc' }),
+          h('p', { class: 'cert-text', text: 'Chứng nhận học sinh' }),
+          h('p', { class: 'cert-student' }, nameEl),
+          h('p', { class: 'cert-text', text: 'đã hoàn thành cả ' + C.zones.length + ' vùng của Chủ đề 10 · Phân số (Bài 53 đến Bài 59).' }),
+          h('p', { class: 'cert-text', text: 'Danh hiệu đạt được: ' + top.icon + ' ' + top.name + '.' }),
+          h('div', { class: 'cert-sign' },
+            h('div', null, h('span', { text: 'Ngày ' + date }), h('span', { class: 'cert-sub', text: 'Giáo viên hướng dẫn' }), h('strong', { text: 'Cô Phạm Thị Ngọc Bích' })),
+            h('div', { class: 'cert-seal', 'aria-hidden': 'true', text: excellent ? '🌟' : '🏅' }))))));
   }
 
   function renderMap() {
@@ -10327,7 +10925,7 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
 
     function completeStep() {
       const firstTime = markStep(zone, step.id);
-      if (firstTime) chime('ok');
+      if (firstTime) chime('step');
       return firstTime;
     }
 
@@ -10466,6 +11064,7 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
         let firstVisit = !stepIsDone;
         footer.replaceChildren(prevBtn, nxt);
         UI.quizSteps(box, step.questions, function (result) {
+          playResultVoice(result);
           recordQuiz(zone, step, result, firstVisit, 'quiz');
           firstVisit = false;
           completeStep();
@@ -10482,6 +11081,7 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
         const nxt = nextBtnFor(stepIsDone);
         footer.replaceChildren(prevBtn, nxt);
         UI.typeInSteps(box, step.items, function (result) {
+          playResultVoice(result);
           recordQuiz(zone, step, result, firstVisit, 'typein');
           firstVisit = false;
           completeStep();
@@ -10523,6 +11123,13 @@ const VERSION = { stage: '11.6', label: 'Math Magic Lab · Chặng 1 (Bài 53–
         sideList,
         h('article', { class: 'step-card' }, stepHead, listenBar, body, footer))));
 
+  }
+
+  /* Lời khen hoặc động viên của Bốt Bốp theo kết quả bài làm. */
+  function playResultVoice(result) {
+    if (!result || !result.total) return;
+    if (result.correctFirst === result.total) VO.play('BB010');
+    else if (result.wrongAttempts > 0) VO.play('BB013');
   }
 
   function summarize(box, result) {
